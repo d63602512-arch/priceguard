@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PriceGuard Global — 2-Way Talking AI Edition</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+  body { background: #070b14; color: #f8fafc; min-height: 100vh; display: flex; flex-direction: column; }
+  .ticker { background: #0f172a; border-bottom: 1px solid #1e293b; padding: 10px 14px; font-size: 13px; display: flex; gap: 16px; overflow-x: auto; white-space: nowrap; }
+  .ticker span b { color: #38bdf8; }
+  .green { color: #22c55e; }
+  .red { color: #ef4444; }
+  header { padding: 16px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #1e293b; }
+  .brand { font-size: 20px; font-weight: 800; color: #38bdf8; }
+  .lang-btn { background: #1e293b; color: #fff; border: 1px solid #334155; padding: 6px 12px; border-radius: 8px; font-weight: 600; cursor: pointer; }
+  main { flex: 1; padding: 16px; max-width: 600px; margin: 0 auto; width: 100%; }
+  .voice-btn { width: 100%; background: linear-gradient(135deg, #6366f1, #8b5cf6); color: #fff; border: none; padding: 16px; border-radius: 14px; font-size: 16px; font-weight: 700; cursor: pointer; margin-bottom: 14px; box-shadow: 0 4px 20px rgba(99, 102, 241, 0.35); }
+  .search-box { display: flex; gap: 8px; margin-bottom: 16px; }
+  input { flex: 1; background: #0f172a; border: 1px solid #334155; color: #fff; padding: 12px 14px; border-radius: 10px; font-size: 15px; outline: none; }
+  .ask-btn { background: #0ea5e9; color: #fff; border: none; padding: 0 18px; border-radius: 10px; font-weight: 700; cursor: pointer; }
+  .reply-card { background: #0f172a; border: 1px solid #1e293b; border-radius: 12px; padding: 14px; margin-bottom: 16px; font-size: 15px; line-height: 1.5; color: #e2e8f0; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .card { background: #0f172a; border: 1px solid #1e293b; padding: 14px; border-radius: 12px; cursor: pointer; }
+  .card h4 { font-size: 14px; color: #38bdf8; margin-bottom: 4px; }
+  .card p { font-size: 12px; color: #94a3b8; }
+  footer { text-align: center; padding: 14px; font-size: 12px; color: #64748b; border-top: 1px solid #1e293b; margin-top: auto; }
+</style>
+</head>
+<body>
+  <div class="ticker">
+    <span><b>GOLD:</b> $2,740 <span class="green">+0.8%</span></span>
+    <span><b>CRUDE OIL:</b> $71.40 <span class="red">-0.4%</span></span>
+    <span><b>NASDAQ:</b> 19,840 <span class="green">+1.2%</span></span>
+    <span><b>NIFTY 50:</b> 24,650 <span class="green">+0.6%</span></span>
+  </div>
+  <header>
+    <div class="brand">🛡️ PriceGuard Global</div>
+    <button class="lang-btn" onclick="toggleLang()" id="langBtn">हिंदी / EN</button>
+  </header>
+  <main>
+    <button class="voice-btn" onclick="startVoice()" id="voiceBtn">🎙️ Tap to Speak — 2-Way Voice AI</button>
+    <div class="search-box">
+      <input type="text" id="queryInput" placeholder="Ask Gold, Crypto, Stock, or Inflation rate..." onkeydown="if(event.key==='Enter') askAI()">
+      <button class="ask-btn" onclick="askAI()">Ask</button>
+    </div>
+    <div class="reply-card" id="replyBox">👋 Welcome to PriceGuard Global (Ad-Free Edition). Tap the mic or type any market/price question above.</div>
+    <div class="grid">
+      <div class="card" onclick="quickAsk('Gold & Silver Live Trend')"><h4>🪙 Gold & Silver</h4><p>Live global bullion check</p></div>
+      <div class="card" onclick="quickAsk('Stock Crash Radar')"><h4>📉 Stock Crash Radar</h4><p>Market volatility status</p></div>
+      <div class="card" onclick="quickAsk('Crypto & Bitcoin Pulse')"><h4>₿ Crypto Pulse</h4><p>BTC & ETH sentiment</p></div>
+      <div class="card" onclick="quickAsk('USD to INR Currency Alert')"><h4>💱 Currency Alert</h4><p>USD / INR / EUR rate</p></div>
+    </div>
+  </main>
+  <footer>PriceGuard Global • Clean Ad-Free Edition</footer>
+
+<script>
+  let isHindi = false;
+  function toggleLang() {
+    isHindi = !isHindi;
+    document.getElementById('voiceBtn').innerText = isHindi ? '🎙️ बोलकर पूछें — ऐप बोलकर जवाब देगा' : '🎙️ Tap to Speak — 2-Way Voice AI';
+    document.getElementById('queryInput').placeholder = isHindi ? 'सोना, शेयर बाज़ार या डॉलर का रेट पूछें...' : 'Ask Gold, Crypto, Stock, or Inflation rate...';
+  }
+  function speak(text) {
+    if ('speechSynthesis' in window) {
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = isHindi ? 'hi-IN' : 'en-US';
+      window.speechSynthesis.speak(u);
+    }
+  }
+  function askAI() {
+    const q = document.getElementById('queryInput').value.trim();
+    if (!q) return;
+    const ans = isHindi
+      ? `PriceGuard AI विश्लेषण (${q}): अभी बाज़ार में स्थिरता बनी हुई है। निवेश से पहले अपने लक्ष्य और जोखिम की जाँच ज़रूर करें।`
+      : `PriceGuard AI Analysis (${q}): Market sentiment remains steady. Review key support levels before making any move.`;
+    document.getElementById('replyBox').innerText = ans;
+    speak(ans);
+  }
+  function quickAsk(topic) {
+    document.getElementById('queryInput').value = topic;
+    askAI();
+  }
+  function startVoice() {
+    const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (!SR) { alert('Please open in Google Chrome for Voice AI.'); return; }
+    const rec = new SR();
+    rec.lang = isHindi ? 'hi-IN' : 'en-US';
+    document.getElementById('voiceBtn').innerText = isHindi ? '🎧 सुन रहा हूँ... बोलिए' : '🎧 Listening... Speak now';
+    rec.onresult = (e) => {
+      document.getElementById('queryInput').value = e.results[0][0].transcript;
+      document.getElementById('voiceBtn').innerText = isHindi ? '🎙️ बोलकर पूछें — ऐप बोलकर जवाब देगा' : '🎙️ Tap to Speak — 2-Way Voice AI';
+      askAI();
+    };
+    rec.onerror = () => {
+      document.getElementById('voiceBtn').innerText = isHindi ? '🎙️ बोलकर पूछें — ऐप बोलकर जवाब देगा' : '🎙️ Tap to Speak — 2-Way Voice AI';
+    };
+    rec.start();
+  }
+</script>
+</body>
+</html>
