@@ -2123,8 +2123,7 @@ url: window.location.href
     }
   };
 
-  // 1. पहले से हिंदी में लिखे नीचे वाले हिस्सों का अंग्रेज़ी अनुवाद (ताकि English दबाने पर पूरा ऐप 100% English बने)
-  const hiToEnDict = {
+  const hiToEn = {
     'कोई ज़्यादा रेट ले या पैसे न लौटाए? 1 सेकंड में ऑफ़िशियल WARNING कार्ड भेजें:': 'Overcharged or denied refund? Send an official WARNING card in 1 second:',
     'दुकानदार / कंपनी / व्यक्ति का नाम': 'Shopkeeper / Company / Person Name',
     'समस्या (जैसे: ₹500 ज़्यादा वसूले / वारंटी से मुकरना)': 'Issue (e.g., Overcharged ₹500 / Warranty denied)',
@@ -2132,74 +2131,60 @@ url: window.location.href
     'नाम और समस्या लिखकर अपना कानूनी हथियार तैयार करें!': 'Enter name and issue to generate your legal notice!',
     'अपना काम या सर्विस बेचकर पैसे कमाएं — 1 सेकंड में ग्राहक का बिल और अपना Profit निकालें:': 'Sell your work or service — generate client invoice & profit in 1 second:',
     'आपका काम/सर्विस (जैसे: होम रिपेयर / डिजिटल काम)': 'Your Work/Service (e.g., Home Repair / Digital Work)',
-    'आपकी लागत (₹/$)': 'Your Cost (₹/$)',
-    'बोलकर पूछें — ऐप बोलकर जवाब देगा': 'Tap to Speak — 2-Way Voice AI',
-    '2-तरफ़ा बोलने वाला AI संस्करण': '2-WAY TALKING AI EDITION',
-    'सत्यापित ऐप': 'Verified App'
+    'आपकी लागत (₹/$)': 'Your Cost (₹/$)'
   };
 
-  // 2. किसी भी मोड में एक भी अक्षर दूसरी भाषा का न बचे (100% Pure Hindi OR 100% Pure English)
-  const superLangFix = document.getElementById('pg-force-lang').onclick;
+  const oldLangClick = document.getElementById('pg-force-lang').onclick;
   document.getElementById('pg-force-lang').onclick = function() {
-    if (superLangFix) superLangFix();
-    setTimeout(() => {
-      const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null, false);
+    if (oldLangClick) oldLangClick();
+    setTimeout(function() {
+      const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null, false);
       let n;
-      while (n = walker.nextNode()) {
+      while (n = w.nextNode()) {
         const p = n.parentElement;
         if (!p || p.tagName === 'SCRIPT' || p.tagName === 'STYLE') continue;
-        let txt = n.nodeValue;
-        if (!txt || !txt.trim()) continue;
-        if (pgLang === 'en') {
-          for (const [hiK, enV] of Object.entries(hiToEnDict)) {
-            if (txt.includes(hiK)) txt = txt.replace(hiK, enV);
-          }
-          n.nodeValue = txt;
-        } else {
-          for (const [hiK, enV] of Object.entries(hiToEnDict)) {
-            if (txt.includes(enV)) txt = txt.replace(enV, hiK);
-          }
-          n.nodeValue = txt;
+        let s = n.nodeValue;
+        for (const [h, e] of Object.entries(hiToEn)) {
+          if (pgLang === 'en' && s.includes(h)) s = s.replace(h, e);
+          if (pgLang === 'hi' && s.includes(e)) s = s.replace(e, h);
         }
+        n.nodeValue = s;
       }
-      document.querySelectorAll('input, textarea').forEach(inp => {
+      document.querySelectorAll('input').forEach(function(inp) {
         const ph = inp.getAttribute('placeholder') || '';
-        if (pgLang === 'en' && hiToEnDict[ph]) {
-          inp.setAttribute('data-hi-ph', ph);
-          inp.setAttribute('placeholder', hiToEnDict[ph]);
-        } else if (pgLang === 'hi' && inp.getAttribute('data-hi-ph')) {
-          inp.setAttribute('placeholder', inp.getAttribute('data-hi-ph'));
+        for (const [h, e] of Object.entries(hiToEn)) {
+          if (pgLang === 'en' && ph === h) inp.setAttribute('placeholder', e);
+          if (pgLang === 'hi' && ph === e) inp.setAttribute('placeholder', h);
         }
       });
     }, 100);
   };
 
-  // 3. 100% शुद्ध देसी हिंदी (hi-IN) और शुद्ध अंग्रेज़ी आवाज़ (तमिल/अजीब उच्चारण हमेशा के लिए बंद)
-  const origSpeak = window.pgSpeakNow;
+  const baseSpeak = window.pgSpeakNow;
   window.pgSpeakNow = function(text) {
     if (!text) return;
     let t = String(text);
     if (pgLang === 'hi') {
-      t = t
-        .replace(/PriceGuard Global/gi, 'प्राइस गार्ड ग्लोबल')
-        .replace(/PriceGuard/gi, 'प्राइस गार्ड')
-        .replace(/Switch to English/gi, 'अंग्रेज़ी भाषा चुनें')
-        .replace(/API Key/gi, 'ए पी आई चाबी')
-        .replace(/AI Ready/gi, 'ए आई तैयार है')
-        .replace(/WARNING/gi, 'चेतावनी')
-        .replace(/Profit/gi, 'मुनाफ़ा')
-        .replace(/EMI/gi, 'ई एम आई')
-        .replace(/OTP/gi, 'ओ टी पी')
-        .replace(/SOS/gi, 'आपातकालीन अलर्ट')
-        .replace(/AI/gi, 'ए आई')
-        .replace(/[A-Za-z_@#&*<>{}[\]|\\/]+/g, ' ')
-        .replace(/\s+/g, ' ').trim();
+      t = t.replace(/PriceGuard Global/gi, 'प्राइस गार्ड ग्लोबल')
+           .replace(/PriceGuard/gi, 'प्राइस गार्ड')
+           .replace(/Switch to English/gi, 'अंग्रेज़ी भाषा चुनें')
+           .replace(/API Key/gi, 'ए पी आई चाबी')
+           .replace(/AI Ready/gi, 'ए आई तैयार है')
+           .replace(/WARNING/gi, 'चेतावनी')
+           .replace(/Profit/gi, 'मुनाफ़ा')
+           .replace(/EMI/gi, 'ई एम आई')
+           .replace(/OTP/gi, 'ओ टी पी')
+           .replace(/SOS/gi, 'आपातकालीन अलर्ट')
+           .replace(/AI/gi, 'ए आई')
+           .replace(/[A-Za-z_@#&*]+/g, ' ')
+           .replace(/\s+/g, ' ').trim();
     } else {
       t = t.replace(/[\u0900-\u097F]+/g, ' ').replace(/\s+/g, ' ').trim();
     }
-    if (t) origSpeak(t);
+    if (t) baseSpeak(t);
   };
 })();
 </script>
 </body>
 </html>
+  
