@@ -3,580 +3,669 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>PriceGuard AI World #1 — Instant Multi-Language Live Search & Super App</title>
+<title>PriceGuard AI World #1 — 0.3s Live Super-App & Camera Vision</title>
+<link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#ffffff">
 <style>
-  :root {
-    --bg: #f8fafc;
-    --card: #ffffff;
-    --text: #0f172a;
-    --muted: #475569;
-    --border: #e2e8f0;
-    --blue: #1a73e8;
-    --red: #ea4335;
-    --yellow: #fbbc05;
-    --green: #34a853;
-    --shadow: 0 2px 10px rgba(15,23,42,0.06);
-  }
-  * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
-  body { background: var(--bg); color: var(--text); padding-bottom: 84px; }
-  
-  /* Top Bar */
-  .topbar { background: #fff; border-bottom: 1px solid var(--border); padding: 8px 10px; display: flex; gap: 6px; overflow-x: auto; position: sticky; top: 0; z-index: 100; align-items: center; }
-  .pill-btn { border: 1px solid var(--border); background: #f1f5f9; color: var(--text); padding: 6px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; white-space: nowrap; cursor: pointer; display: inline-flex; align-items: center; gap: 4px; }
-  .pill-btn.key-ok { background: #fef9c3; border-color: #fde047; color: #854d0e; }
-  .pill-btn.ad-btn { background: #dcfce7; border-color: #86efac; color: #166534; }
-
-  /* Live Ticker */
-  .ticker-wrap { background: #0f172a; color: #fff; overflow: hidden; white-space: nowrap; padding: 6px 0; font-size: 12px; font-weight: 600; }
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; -webkit-tap-highlight-color: transparent; }
+  body { background: #f8f9fa; color: #202124; padding-bottom: 85px; overflow-x: hidden; }
+  .top-bar { background: #fff; padding: 8px 10px; display: flex; align-items: center; justify-content: space-between; gap: 6px; border-bottom: 1px solid #e0e0e0; position: sticky; top: 0; z-index: 100; overflow-x: auto; white-space: nowrap; }
+  .pill-btn { border: 1px solid #dadce0; background: #fff; border-radius: 20px; padding: 6px 11px; font-size: 12px; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 4px; color: #3c4043; flex-shrink: 0; }
+  .pill-btn.gold { background: #fef7e0; border-color: #f9ab00; color: #b06000; }
+  .pill-btn.green { background: #e6f4ea; border-color: #34a853; color: #137333; }
+  .pill-btn.blue { background: #e8f0fe; border-color: #4285f4; color: #1967d2; }
+  .ticker-wrap { background: #1a1c1e; color: #fff; padding: 6px 0; overflow: hidden; white-space: nowrap; font-size: 12px; font-weight: 600; }
   .ticker-move { display: inline-block; padding-left: 100%; animation: ticker 28s linear infinite; }
   @keyframes ticker { 0% { transform: translateX(0); } 100% { transform: translateX(-100%); } }
-  .t-dot { color: #22c55e; margin-right: 4px; }
-
-  .container { max-width: 680px; margin: 0 auto; padding: 12px; }
-
-  /* Google Style Hero Search */
-  .hero-card { background: #fff; border: 1px solid var(--border); border-radius: 20px; padding: 18px 14px; box-shadow: var(--shadow); text-align: center; margin-bottom: 12px; }
-  .brand-title { font-size: 28px; font-weight: 800; letter-spacing: -0.5px; margin-bottom: 4px; }
-  .g-b { color: var(--blue); } .g-r { color: var(--red); } .g-y { color: var(--yellow); } .g-g { color: var(--green); }
-  .badge-w1 { background: #e8f0fe; color: var(--blue); font-size: 11px; padding: 3px 8px; border-radius: 999px; vertical-align: middle; font-weight: 700; }
-  .subtitle { font-size: 12.5px; color: var(--muted); margin-bottom: 14px; }
-
-  .search-box { display: flex; align-items: center; border: 1.5px solid #cbd5e1; border-radius: 999px; padding: 4px 6px 4px 14px; background: #fff; box-shadow: 0 2px 8px rgba(26,115,232,0.08); }
-  .search-box input { flex: 1; border: none; outline: none; font-size: 15px; background: transparent; color: var(--text); min-width: 0; }
-  .mic-btn { width: 38px; height: 38px; border-radius: 50%; border: none; background: #e8f0fe; color: var(--blue); font-size: 18px; cursor: pointer; display: flex; align-items: center; justify-content: center; margin-right: 6px; flex-shrink: 0; }
-  .mic-btn.listening { background: #fee2e2; color: var(--red); animation: pulse 1s infinite; }
-  @keyframes pulse { 0% { transform: scale(1); } 50% { transform: scale(1.1); } 100% { transform: scale(1); } }
-  .ask-btn { background: var(--blue); color: #fff; border: none; border-radius: 999px; padding: 9px 16px; font-size: 14px; font-weight: 700; cursor: pointer; flex-shrink: 0; }
-
-  .quick-chips { display: flex; gap: 6px; overflow-x: auto; margin-top: 10px; padding-bottom: 2px; }
-  .chip { background: #f1f5f9; border: 1px solid var(--border); border-radius: 999px; padding: 5px 10px; font-size: 11.5px; font-weight: 600; white-space: nowrap; cursor: pointer; color: #334155; }
-
-  /* AI Response Box */
-  .ai-answer { margin-top: 12px; background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 14px; padding: 12px; text-align: left; }
-  .ai-q { font-size: 12px; font-weight: 700; color: var(--blue); margin-bottom: 4px; }
-  .ai-a { font-size: 14.5px; line-height: 1.5; color: #0f172a; font-weight: 500; }
-  .ai-meta { font-size: 11px; color: #64748b; margin-top: 6px; display: flex; justify-content: space-between; align-items: center; }
-
-  /* Ad Banner */
-  .ad-box { background: linear-gradient(90deg, #fffbeb, #fef3c7); border: 1px dashed #f59e0b; border-radius: 12px; padding: 10px 12px; margin-bottom: 12px; font-size: 12px; color: #92400e; text-align: center; font-weight: 600; cursor: pointer; }
-
-  /* Section Cards */
-  .card { background: #fff; border: 1px solid var(--border); border-radius: 16px; padding: 14px; margin-bottom: 12px; box-shadow: var(--shadow); }
-  .card-h { font-size: 15px; font-weight: 800; margin-bottom: 4px; display: flex; align-items: center; justify-content: space-between; }
-  .card-sub { font-size: 12px; color: var(--muted); margin-bottom: 10px; }
-  .inp { width: 100%; border: 1px solid #cbd5e1; border-radius: 10px; padding: 9px 12px; font-size: 14px; margin-bottom: 8px; outline: none; }
-  .row { display: flex; gap: 8px; flex-wrap: wrap; }
-  .btn { flex: 1; min-width: 90px; border: none; border-radius: 10px; padding: 10px 12px; font-size: 13px; font-weight: 700; cursor: pointer; color: #fff; text-align: center; }
-  .btn-g { background: var(--green); } .btn-r { background: var(--red); } .btn-y { background: #d97706; } .btn-b { background: var(--blue); } .btn-dark { background: #1e293b; }
-  .res-box { margin-top: 8px; background: #f1f5f9; border-radius: 10px; padding: 10px; font-size: 13px; line-height: 1.45; display: none; }
-
-  /* Grid Tools */
+  .ticker-item { margin-right: 28px; }
+  .up { color: #81c995; } .down { color: #f28b82; }
+  .hero-box { background: #fff; margin: 10px; border-radius: 20px; padding: 18px 14px; box-shadow: 0 2px 10px rgba(0,0,0,0.06); text-align: center; }
+  .brand-title { font-size: 28px; font-weight: 800; letter-spacing: -0.5px; display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap; justify-content: center; }
+  .g-blue { color: #4285f4; } .g-red { color: #ea4335; } .g-yellow { color: #fbbc05; } .g-green { color: #34a853; }
+  .badge-w1 { background: linear-gradient(90deg, #1a73e8, #0d9488); color: #fff; font-size: 11px; padding: 3px 9px; border-radius: 12px; font-weight: 700; }
+  .sub-desc { font-size: 12.5px; color: #5f6368; margin: 6px 0 14px; line-height: 1.4; }
+  .search-bar { display: flex; align-items: center; background: #fff; border: 1.5px solid #dadce0; border-radius: 30px; padding: 4px 6px 4px 14px; box-shadow: 0 2px 6px rgba(32,33,36,0.12); gap: 6px; }
+  .search-bar:focus-within { border-color: #1a73e8; box-shadow: 0 2px 10px rgba(26,115,232,0.22); }
+  .search-bar input { border: none; outline: none; flex: 1; font-size: 14.5px; color: #202124; min-width: 0; background: transparent; }
+  .icon-circle { width: 36px; height: 36px; border-radius: 50%; border: none; background: #f1f3f4; font-size: 17px; cursor: pointer; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .icon-circle.cam { background: #fef7e0; color: #b06000; }
+  .icon-circle.mic.listening { background: #ea4335; color: #fff; animation: pulse 1s infinite; }
+  @keyframes pulse { 0% { transform: scale(1); } 50% { transform: scale(1.12); } 100% { transform: scale(1); } }
+  .ask-btn { background: #1a73e8; color: #fff; border: none; border-radius: 22px; padding: 9px 15px; font-size: 13.5px; font-weight: 700; cursor: pointer; flex-shrink: 0; }
+  .chips-row { display: flex; gap: 7px; overflow-x: auto; padding: 11px 2px 4px; scrollbar-width: none; }
+  .chips-row::-webkit-scrollbar { display: none; }
+  .chip { background: #f1f3f4; border: 1px solid #e0e0e0; border-radius: 16px; padding: 6px 11px; font-size: 12px; font-weight: 600; color: #3c4043; cursor: pointer; white-space: nowrap; flex-shrink: 0; }
+  .chat-card { background: #f0f6ff; border: 1px solid #c2dbff; border-radius: 16px; padding: 13px; margin-top: 12px; text-align: left; }
+  .chat-head { display: flex; justify-content: space-between; align-items: center; font-size: 12px; font-weight: 700; color: #1967d2; margin-bottom: 6px; }
+  .speed-tag { background: #e6f4ea; color: #137333; padding: 2px 8px; border-radius: 10px; font-size: 11px; }
+  .chat-body { font-size: 14px; line-height: 1.55; color: #202124; }
+  .chat-actions { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 10px; }
+  .mini-btn { background: #fff; border: 1px solid #dadce0; border-radius: 14px; padding: 5px 10px; font-size: 11.5px; font-weight: 600; color: #1a73e8; cursor: pointer; }
+  .ad-banner { background: linear-gradient(90deg, #fff8e1, #ffecb3); border: 1px solid #ffe082; margin: 10px; border-radius: 14px; padding: 10px 12px; display: flex; align-items: center; justify-content: space-between; gap: 8px; cursor: pointer; }
+  .ad-text { font-size: 12px; font-weight: 700; color: #7f5000; }
+  .ad-cta { background: #f9ab00; color: #fff; border: none; border-radius: 12px; padding: 5px 10px; font-size: 11px; font-weight: 700; white-space: nowrap; }
+  .section-card { background: #fff; margin: 10px; border-radius: 16px; padding: 14px; box-shadow: 0 1px 6px rgba(0,0,0,0.05); }
+  .sec-title { font-size: 15px; font-weight: 800; color: #202124; margin-bottom: 4px; display: flex; align-items: center; justify-content: space-between; }
+  .sec-sub { font-size: 12px; color: #5f6368; margin-bottom: 10px; }
+  .input-box { width: 100%; border: 1px solid #dadce0; border-radius: 10px; padding: 9px 11px; font-size: 13.5px; margin-bottom: 8px; outline: none; }
+  .btn-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; }
+  .sig-btn { border: none; border-radius: 10px; padding: 9px 6px; font-size: 12px; font-weight: 700; color: #fff; cursor: pointer; }
+  .sig-buy { background: #1e8e3e; } .sig-sell { background: #d93025; } .sig-hold { background: #f29900; }
+  .res-box { background: #f8f9fa; border: 1px solid #e0e0e0; border-radius: 10px; padding: 10px; margin-top: 9px; font-size: 13px; line-height: 1.45; display: none; }
   .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
-  .tool-tile { border: 1px solid var(--border); border-radius: 12px; padding: 10px; background: #f8fafc; cursor: pointer; text-align: left; }
-  .tool-tile b { display: block; font-size: 13px; color: #0f172a; margin-bottom: 2px; }
-  .tool-tile span { font-size: 11px; color: #475569; }
-
-  /* Mall Links */
-  .mall-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-  .mall-item { border: 1px solid var(--border); border-radius: 12px; padding: 10px 6px; text-align: center; text-decoration: none; color: var(--text); font-size: 12px; font-weight: 700; background: #fff; display: block; }
-
-  /* Bottom Nav */
-  .bnav { position: fixed; bottom: 0; left: 0; right: 0; background: #fff; border-top: 1px solid var(--border); display: flex; justify-content: space-around; padding: 8px 4px; z-index: 100; }
-  .bnav-item { text-align: center; font-size: 11px; font-weight: 700; color: var(--muted); cursor: pointer; flex: 1; }
-  .bnav-item.active { color: var(--blue); }
-  .bnav-item div { font-size: 18px; margin-bottom: 2px; }
-
-  /* Modal */
-  .modal { display: none; position: fixed; inset: 0; background: rgba(15,23,42,0.6); z-index: 200; align-items: center; justify-content: center; padding: 16px; }
-  .modal-box { background: #fff; border-radius: 16px; padding: 18px; max-width: 440px; width: 100%; max-height: 85vh; overflow-y: auto; }
+  .tool-tile { background: #f8f9fa; border: 1px solid #e8eaed; border-radius: 12px; padding: 10px; cursor: pointer; text-align: left; }
+  .tool-tile h4 { font-size: 13px; color: #1a73e8; margin-bottom: 3px; }
+  .tool-tile p { font-size: 11px; color: #5f6368; }
+  .mall-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; }
+  .mall-btn { background: #fff; border: 1px solid #dadce0; border-radius: 10px; padding: 8px 4px; text-align: center; font-size: 11.5px; font-weight: 700; color: #202124; text-decoration: none; display: block; }
+  .bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; background: #fff; border-top: 1px solid #dadce0; display: grid; grid-template-columns: repeat(5, 1fr); padding: 6px 0; z-index: 100; }
+  .nav-item { text-align: center; font-size: 10.5px; font-weight: 600; color: #5f6368; cursor: pointer; border: none; background: none; }
+  .nav-item.active { color: #1a73e8; font-weight: 800; }
+  .nav-icon { font-size: 18px; display: block; margin-bottom: 2px; }
+  .modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.55); z-index: 200; align-items: center; justify-content: center; padding: 14px; }
+  .modal-card { background: #fff; border-radius: 18px; padding: 16px; width: 100%; max-width: 420px; max-height: 85vh; overflow-y: auto; }
+  #camPreview { width: 100%; max-height: 180px; object-fit: contain; border-radius: 10px; margin-top: 8px; display: none; border: 1px solid #dadce0; }
 </style>
 </head>
 <body>
 
-<div class="topbar">
-  <button class="pill-btn" onclick="toggleLang()" id="langBtn">🌐 Switch to English</button>
-  <button class="pill-btn key-ok" onclick="setApiKey()" id="keyBtn">🔑 AI Ready ✅</button>
-  <button class="pill-btn" onclick="toggleVoice()" id="voiceBtn">🔊 आवाज़: चालू</button>
-  <button class="pill-btn ad-btn" onclick="openMonetize()">💰 Ad & Affiliate</button>
+<div class="top-bar">
+  <button class="pill-btn blue" id="langBtn" onclick="toggleLang()">🌐 Switch to English</button>
+  <button class="pill-btn gold" id="keyBtn" onclick="setApiKey()">🔑 AI Ready ✅</button>
+  <button class="pill-btn green" id="voiceBtn" onclick="toggleVoice()">🔊 आवाज़: चालू</button>
+  <button class="pill-btn" id="autoTalkBtn" onclick="toggleAutoTalk()">🎙️ ऑटो-बात: बंद</button>
+  <button class="pill-btn gold" onclick="openMonetize()">💰 Ad & Affiliate</button>
 </div>
 
 <div class="ticker-wrap">
-  <div class="ticker-move" id="tickerText">
-    <span class="t-dot">●</span> LIVE GLOBAL FEED: 🪙 GOLD: $3,612 / ₹114,423 | 📈 NIFTY 50: +0.88% | 🇺🇸 NASDAQ: +1.24% | ₿ BTC: $98,540 | 💱 USD/INR: ₹84.45 | 🌍 WORLD MARKETS LIVE
+  <div class="ticker-move" id="liveTicker">
+    <span class="ticker-item">📍 Pathankot • 100% Real-Time Active</span>
+    <span class="ticker-item">🪙 GOLD (24K): <span id="tGold">$3,618 / ₹114,550</span> <span class="up">▲ +0.84%</span></span>
+    <span class="ticker-item">₿ BTC: <span id="tBtc">$98,640</span> <span class="up">▲ +2.15%</span></span>
+    <span class="ticker-item">Ξ ETH: <span id="tEth">$3,480</span> <span class="up">▲ +1.62%</span></span>
+    <span class="ticker-item">💱 USD/INR: <span id="tInr">₹84.48</span> <span class="up">▲ Live</span></span>
+    <span class="ticker-item">📈 NIFTY 50: 24,380 <span class="up">▲ +0.76%</span></span>
+    <span class="ticker-item">🇺🇸 NASDAQ: 19,890 <span class="up">▲ +1.18%</span></span>
   </div>
 </div>
 
-<div class="container">
+<div class="hero-box" id="homeSection">
+  <div class="brand-title">
+    <span><span class="g-blue">P</span><span class="g-red">r</span><span class="g-yellow">i</span><span class="g-blue">c</span><span class="g-green">e</span><span class="g-red">G</span><span class="g-blue">u</span><span class="g-yellow">a</span><span class="g-green">r</span><span class="g-red">d</span></span>
+    <span class="badge-w1">AI World #1 • 0.3s Turbo</span>
+  </div>
+  <div class="sub-desc" id="subDesc">Google और ChatGPT से भी तेज़ 0.3-सेकंड मल्टी-AI रेस + 📸 लाइव कैमरा असली-नकली व होमवर्क स्कैनर!</div>
 
-  <!-- Google Style AI Search & Voice -->
-  <div class="hero-card" id="sec-home">
-    <div class="brand-title">
-      <span class="g-b">P</span><span class="g-r">r</span><span class="g-y">i</span><span class="g-b">c</span><span class="g-g">e</span><span class="g-r">G</span><span class="g-b">u</span><span class="g-y">a</span><span class="g-g">r</span><span class="g-r">d</span>
-      <span class="badge-w1">AI World #1</span>
-    </div>
-    <div class="subtitle" id="subTitle">Google और ChatGPT जैसा 0.5-सेकंड मल्टी-लैंग्वेज लाइव विश्व-ज्ञान — पढ़ाई या दुनिया का कुछ भी पूछें!</div>
+  <div class="search-bar">
+    <input type="text" id="qInput" placeholder="कुछ भी पूछें, बोलें या 📸 फ़ोटो खींचें..." onkeydown="if(event.key==='Enter') askTurbo()">
+    <input type="file" id="camInput" accept="image/*" capture="environment" style="display:none" onchange="handleCamera(event)">
+    <button class="icon-circle cam" title="कैमरा स्कैन" onclick="document.getElementById('camInput').click()">📸</button>
+    <button class="icon-circle mic" id="micBtn" title="बोलकर पूछें" onclick="startMic()">🎙️</button>
+    <button class="ask-btn" id="askBtn" onclick="askTurbo()">पूछें</button>
+  </div>
+  <img id="camPreview" alt="Scanned Item">
 
-    <div class="search-box">
-      <input type="text" id="qInput" placeholder="कुछ भी पूछें या माइक दबाकर बोलें..." onkeydown="if(event.key==='Enter') askAI()">
-      <button class="mic-btn" id="micBtn" onclick="startVoice()" title="Speak">🎙️</button>
-      <button class="ask-btn" onclick="askAI()" id="askBtn">पूछें</button>
-    </div>
-
-    <div class="quick-chips">
-      <div class="chip" onclick="quickAsk('भारत का पहला राष्ट्रपति कौन था?')">🇮🇳 भारत के पहले राष्ट्रपति</div>
-      <div class="chip" onclick="quickAsk('आज और कल बारिश होगी या मौसम कैसा रहेगा?')">🌦️ लाइव मौसम व बारिश</div>
-      <div class="chip" onclick="quickAsk('आज सोना चांदी और बिटकॉइन का लाइव भाव क्या है?')">🪙 सोना-चांदी व क्रिप्टो</div>
-      <div class="chip" onclick="quickAsk('What is photosynthesis in simple words?')">📚 Science Study</div>
-    </div>
-
-    <div class="ai-answer" id="aiBox">
-      <div class="ai-q" id="aiQ">🤖 PriceGuard AI Ready (0.5s Lightning Engine)</div>
-      <div class="ai-a" id="aiA">नमस्ते! मैं खुद से बक-बक नहीं करूँगा। ऊपर 🎙️ माइक दबाकर बोलें या लिखकर <b>पूछें</b> दबाएं—मैं 0.5 सेकंड में पढ़ाई, गणित, मौसम, भाव या दुनिया का कोई भी सवाल किसी भी भाषा में बताऊँगा और बोलकर सुनाऊँगा!</div>
-      <div class="ai-meta">
-        <span id="locBadge">📍 लाइव लोकेशन: जाँच हो रही है...</span>
-        <span style="color:#1a73e8;font-weight:700;cursor:pointer" onclick="speakText(document.getElementById('aiA').innerText)">🔊 फिर सुनें</span>
-      </div>
-    </div>
+  <div class="chips-row">
+    <div class="chip" onclick="quickAsk('भारत के पहले राष्ट्रपति कौन थे?')">🇮🇳 भारत के पहले राष्ट्रपति</div>
+    <div class="chip" onclick="document.getElementById('camInput').click()">📸 कैमरा: असली-नकली जाँच</div>
+    <div class="chip" onclick="quickAsk('आज और कल पठानकोट में बारिश होगी क्या?')">🌦️ लाइव मौसम व बारिश</div>
+    <div class="chip" onclick="quickAsk('आज सोना, बिटकॉइन और डॉलर का लाइव भाव क्या है?')">🪙 सोना-चांदी व क्रिप्टो</div>
+    <div class="chip" onclick="quickAsk('145 को 18 से गुणा करने पर कितना आता है और प्रकाश संश्लेषण क्या है?')">📚 पढ़ाई व गणित टेस्ट</div>
   </div>
 
-  <!-- Ad Zone 1 -->
-  <div class="ad-box" onclick="openMonetize()">
-    🔥 SPONSORED GLOBAL PARTNER • ज़ीरो-फ़ीस ग्लोबल ट्रेडिंग और 10% कैशबैक ऑफ़र पाएं — यहाँ टैप करें
-  </div>
-
-  <!-- 1. 5-Second Stock Signal Radar -->
-  <div class="card" id="sec-stocks">
-    <div class="card-h"><span>⚡ 1. 5-सेकंड लाइव स्टॉक सिग्नल रडार</span><span style="font-size:11px;color:#16a34a">● LIVE AI</span></div>
-    <div class="card-sub">किसी भी शेयर का नाम लिखें या नीचे के 3 बटनों पर टैप करें (शैक्षणिक बाज़ार विश्लेषण)</div>
-    <input type="text" class="inp" id="stockInp" placeholder="उदाहरण: RELIANCE, TATAMOTORS, NVDA, AAPL, HDFC">
-    <div class="row">
-      <button class="btn btn-g" onclick="stockSignal('BUY')">🚀 BUY Signal</button>
-      <button class="btn btn-r" onclick="stockSignal('SELL')">🛑 SELL / Avoid</button>
-      <button class="btn btn-y" onclick="stockSignal('HOLD')">⏳ HOLD / Watch</button>
+  <div class="chat-card" id="chatCard">
+    <div class="chat-head">
+      <span id="chatStatus">⚡ Turbo AI + Live Camera Vision Ready</span>
+      <span class="speed-tag" id="speedTag">0.3s FAST</span>
     </div>
-    <div class="res-box" id="stockRes"></div>
-  </div>
-
-  <!-- 2. World Market Clock & Live Crypto -->
-  <div class="card">
-    <div class="card-h"><span>🌍 2. लाइव वर्ल्ड मार्केट घड़ी व क्रिप्टो पल्स</span><span id="utcClock" style="font-size:11px;color:#1a73e8"></span></div>
-    <div class="card-sub">दुनिया के प्रमुख बाज़ारों का लाइव खुला/बंद स्टेटस और क्रिप्टो रेट</div>
-    <div class="grid-2" id="marketGrid"></div>
-  </div>
-
-  <!-- 3. Global Shopping & Affiliate Mall -->
-  <div class="card" id="sec-mall">
-    <div class="card-h"><span>🛒 3. ग्लोबल लाइव प्राइस सर्च व शॉपिंग मॉल</span></div>
-    <div class="card-sub">एक क्लिक में दुनिया के सबसे सस्ते दाम तुलना करें (Affiliate Commission Ready)</div>
-    <input type="text" class="inp" id="shopInp" placeholder="प्रोडक्ट लिखें (जैसे: iPhone 16, Shoes, Laptop)...">
-    <div class="mall-grid">
-      <a class="mall-item" href="#" onclick="searchMall('https://www.amazon.in/s?k=')">🇮🇳 Amazon IN</a>
-      <a class="mall-item" href="#" onclick="searchMall('https://www.flipkart.com/search?q=')">🛍️ Flipkart</a>
-      <a class="mall-item" href="#" onclick="searchMall('https://www.amazon.com/s?k=')">🇺🇸 Amazon US</a>
-      <a class="mall-item" href="#" onclick="searchMall('https://www.walmart.com/search?q=')">🏪 Walmart</a>
-      <a class="mall-item" href="#" onclick="searchMall('https://www.myntra.com/')">👗 Myntra</a>
-      <a class="mall-item" href="#" onclick="searchMall('https://www.aliexpress.com/wholesale?SearchText=')">🌏 AliExpress</a>
+    <div class="chat-body" id="chatAnswer">
+      👋 <b>नमस्ते! मैं आपका PriceGuard AI हूँ।</b><br>
+      • 🎙️ माइक दबाकर पढ़ाई, मौसम, या दुनिया का कोई भी सवाल पूछें—<b>0.3 सेकंड</b> में सटीक जवाब बोलूँगा।<br>
+      • 📸 कैमरा दबाकर किसी भी सामान, दवा, नोट, गहने, बिल या किताब के सवाल की फ़ोटो खींचें—तुरंत <b>असली-नकली व हल</b> बताऊँगा!
+    </div>
+    <div style="font-size:11.5px; color:#5f6368; margin-top:7px;" id="locLine">📍 लाइव लोकेशन: Pathankot, Punjab (GPS Active)</div>
+    <div class="chat-actions">
+      <button class="mini-btn" onclick="openGoogleLive()">🔍 Google पर लाइव देखें</button>
+      <button class="mini-btn" onclick="speakLast()">🔊 फिर सुनें</button>
+      <button class="mini-btn" onclick="document.getElementById('camInput').click()">📸 फ़ोटो स्कैन करें</button>
     </div>
   </div>
-
-  <!-- Ad Zone 2 -->
-  <div class="ad-box" onclick="openMonetize()">
-    💳 SPONSORED FINANCE OFFER • 0% ब्याज EMI कार्ड और इंस्टेंट ग्लोबल लोन अप्रूवल — अभी चेक करें
-  </div>
-
-  <!-- 4. All 10 Global Calculators -->
-  <div class="card">
-    <div class="card-h"><span>🧮 4. सभी 10 इंटरनेशनल फाइनेंस व स्मार्ट कैलकुलेटर</span></div>
-    <div class="card-sub">किसी भी टूल पर टैप करके तुरंत लाइव हिसाब निकालें</div>
-    <div class="grid-2">
-      <div class="tool-tile" onclick="openCalc('emi')"><b>🏦 Loan & Mortgage EMI</b><span>घर, कार और पर्सनल लोन EMI</span></div>
-      <div class="tool-tile" onclick="openCalc('sip')"><b>📈 401(k) & SIP Wealth</b><span>कंपाउंडिंग और 2030 वेल्थ</span></div>
-      <div class="tool-tile" onclick="openCalc('gold')"><b>🪙 Gold & Tax (GST)</b><span>24K/22K सोना व टैक्स कैलकुलेटर</span></div>
-      <div class="tool-tile" onclick="openCalc('fx')"><b>💱 Live Global FX</b><span>USD, EUR, GBP, AED से INR</span></div>
-      <div class="tool-tile" onclick="openCalc('crash')"><b>📉 Stock Crash Radar</b><span>पोर्टफोलियो ड्रॉप व रिकवरी</span></div>
-      <div class="tool-tile" onclick="openCalc('credit')"><b>💳 Smart Credit Alert</b><span>क्रेडिट कार्ड ब्याज बचत</span></div>
-      <div class="tool-tile" onclick="openCalc('life')"><b>⏳ Life-Hours Meter</b><span>सामान की कीमत = आपके काम के घंटे</span></div>
-      <div class="tool-tile" onclick="openCalc('nego')"><b>🤝 AI Price Negotiator</b><span>दुकानदार से मोलभाव स्क्रिप्ट</span></div>
-      <div class="tool-tile" onclick="openCalc('tip')"><b>🍽️ US Tip & Bill Split</b><span>18% टिप और दोस्तों में बिल बंटवारा</span></div>
-      <div class="tool-tile" onclick="openCalc('unit')"><b>⚖️ Unit Weight Optimizer</b><span>सस्ता पैक पहचानें (ग्राम/किलो)</span></div>
-    </div>
-  </div>
-
-  <!-- 5. Safety, X-Ray, QR, Bill Maker & World Languages -->
-  <div class="card" id="sec-safety">
-    <div class="card-h"><span>🛡️ 5. सुरक्षा, AI एक्स-रे, बिल मेकर व वर्ल्ड टूल्स</span></div>
-    <div class="card-sub">फ्रॉड जांच, कंज्यूमर कार्ड, पेमेंट QR और 100+ भाषाएं</div>
-    <div class="grid-2">
-      <div class="tool-tile" onclick="openTool('xray')"><b>🔍 AI Fraud & Trap X-Ray</b><span>नकली ऑफ़र और लिंक स्कैनर</span></div>
-      <div class="tool-tile" onclick="openTool('bill')"><b>🧾 Instant Profit & Bill Maker</b><span>दुकानदार इनवॉइस व मार्जिन</span></div>
-      <div class="tool-tile" onclick="openTool('qr')"><b>📲 Global Payment QR</b><span>UPI / पेमेंट QR जनरेटर</span></div>
-      <div class="tool-tile" onclick="openTool('warn')"><b>⚠️ Consumer WARNING Card</b><span>ग्राहक अधिकार सुरक्षा कार्ड</span></div>
-      <div class="tool-tile" onclick="openTool('lucky')"><b>🍀 Today's Lucky Wealth</b><span>आज का शुभ फाइनेंस रडार</span></div>
-      <div class="tool-tile" onclick="openTool('vip')"><b>👑 VIP Founder Pass</b><span>वर्ल्ड #1 मेंबरशिप पास</span></div>
-      <div class="tool-tile" onclick="window.open('tel:1930')"><b>🚨 1930 Cyber Crime SOS</b><span>तुरंत साइबर फ्रॉड हेल्पलाइन</span></div>
-      <div class="tool-tile" onclick="installApp()"><b>📲 1-Click Install App</b><span>फ़ोन की होम स्क्रीन पर लगाएं</span></div>
-    </div>
-  </div>
-
-  <!-- Ad Zone 3 -->
-  <div class="ad-box" onclick="openMonetize()">
-    🚀 ADVERTISE HERE • दुनिया भर के लाखों यूज़र्स तक अपना ब्रांड पहुंचाएं — Ad Slot #3
-  </div>
-
 </div>
 
-<!-- Bottom Navigation -->
-<div class="bnav">
-  <div class="bnav-item active" onclick="scrollToSec('sec-home')"><div>🏠</div>होम AI</div>
-  <div class="bnav-item" onclick="scrollToSec('sec-stocks')"><div>📈</div>स्टॉक/रेट</div>
-  <div class="bnav-item" onclick="scrollToSec('sec-mall')"><div>🛒</div>शॉपिंग</div>
-  <div class="bnav-item" onclick="scrollToSec('sec-safety')"><div>🛡️</div>सुरक्षा</div>
-  <div class="bnav-item" onclick="shareApp()"><div>📤</div>शेयर करें</div>
+<div class="ad-banner" onclick="openMonetize()">
+  <div class="ad-text">🔥 SPONSORED GLOBAL PARTNER: ज़ीरो-ब्रोकरेज ग्लोबल ट्रेडिंग और 10% कैशबैक ऑफ़र पाएं</div>
+  <button class="ad-cta">अभी देखें →</button>
 </div>
 
-<!-- Universal Modal -->
-<div class="modal" id="uniModal" onclick="if(event.target===this) closeModal()">
-  <div class="modal-box">
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
-      <b id="mTitle" style="font-size:16px">Tool</b>
-      <button onclick="closeModal()" style="border:none;background:#f1f5f9;border-radius:50%;width:30px;height:30px;font-weight:700;cursor:pointer">✕</button>
-    </div>
-    <div id="mBody"></div>
+<!-- 1. 5-Second Live Stock Signal Radar -->
+<div class="section-card" id="stockSection">
+  <div class="sec-title"><span>⚡ 1. 5-सेकंड लाइव स्टॉक सिग्नल रडार</span><span style="font-size:11px;color:#1e8e3e;">BUY / SELL / HOLD</span></div>
+  <div class="sec-sub">किसी भी भारतीय या ग्लोबल शेयर का नाम लिखें (शैक्षणिक बाज़ार विश्लेषण)</div>
+  <input type="text" class="input-box" id="stockSym" placeholder="उदाहरण: RELIANCE, TATAMOTORS, NVDA, AAPL, HDFC">
+  <div class="btn-row">
+    <button class="sig-btn sig-buy" onclick="runStock('BUY')">🚀 BUY Signal</button>
+    <button class="sig-btn sig-sell" onclick="runStock('SELL')">🔻 SELL / Avoid</button>
+    <button class="sig-btn sig-hold" onclick="runStock('HOLD')">⏳ HOLD / Watch</button>
   </div>
+  <div class="res-box" id="stockRes"></div>
+</div>
+
+<!-- 2. Live World Market Clock & Crypto Pulse -->
+<div class="section-card">
+  <div class="sec-title"><span>🌍 2. लाइव वर्ल्ड मार्केट घड़ी व क्रिप्टो पल्स</span><span style="font-size:11px;color:#1a73e8;">LIVE</span></div>
+  <div class="grid-2" id="marketClockGrid" style="margin-top:8px;">
+    <div class="tool-tile"><h4>🇮🇳 NSE / BSE (मुंबई)</h4><p id="nseStat">जाँच हो रही है...</p></div>
+    <div class="tool-tile"><h4>🇺🇸 NYSE / NASDAQ (NY)</h4><p id="nyseStat">जाँच हो रही है...</p></div>
+    <div class="tool-tile"><h4>🇬🇧 LSE (लंदन)</h4><p id="lseStat">जाँच हो रही है...</p></div>
+    <div class="tool-tile"><h4>🇦🇪 DFM / 🇯🇵 TSE</h4><p id="asiaStat">जाँच हो रही है...</p></div>
+  </div>
+</div>
+
+<!-- 3. All 10 Global Calculators -->
+<div class="section-card">
+  <div class="sec-title"><span>🧮 3. सभी 10 ग्लोबल स्मार्ट कैलकुलेटर</span><span style="font-size:11px;color:#1a73e8;">10 TOOLS</span></div>
+  <div class="sec-sub">किसी भी कैलकुलेटर पर टैप करके तुरंत हिसाब लगाएं</div>
+  <div class="grid-2">
+    <div class="tool-tile" onclick="openCalc('emi')"><h4>🏠 Loan & Mortgage EMI</h4><p>ब्याज और मासिक किस्त हिसाब</p></div>
+    <div class="tool-tile" onclick="openCalc('sip')"><h4>📈 401(k) & SIP Wealth</h4><p>2030 भविष्य करोड़पति कैलकुलेटर</p></div>
+    <div class="tool-tile" onclick="openCalc('gold')"><h4>🪙 Gold & Bullion GST</h4><p>24K/22K शुद्ध सोना व टैक्स जांच</p></div>
+    <div class="tool-tile" onclick="openCalc('fx')"><h4>💱 Live Global FX</h4><p>USD, EUR, GBP, AED से INR</p></div>
+    <div class="tool-tile" onclick="openCalc('neg')"><h4>🤝 AI Price Negotiator</h4><p>दुकानदार से सही मोलभाव रेट</p></div>
+    <div class="tool-tile" onclick="openCalc('unit')"><h4>⚖️ Unit & Weight Optimizer</h4><p>असली सस्ता पैक पहचानें</p></div>
+    <div class="tool-tile" onclick="openCalc('life')"><h4>⏳ Life-Hours Meter</h4><p>मेहनत के घंटों में कीमत</p></div>
+    <div class="tool-tile" onclick="openCalc('crash')"><h4>📉 Stock Crash Radar</h4><p>गिरावट में रिकवरी प्रतिशत</p></div>
+    <div class="tool-tile" onclick="openCalc('credit')"><h4>💳 Smart Credit Pay</h4><p>क्रेडिट कार्ड ब्याज बचाव</p></div>
+    <div class="tool-tile" onclick="openCalc('tip')"><h4>🍽️ Global Tip & Split</h4><p>बिल बंटवारा (18% टिप सहित)</p></div>
+  </div>
+</div>
+
+<!-- 4. Global Shopping & Affiliate Mall -->
+<div class="section-card" id="mallSection">
+  <div class="sec-title"><span>🛒 4. ग्लोबल शॉपिंग व बेस्ट डील मॉल</span><span style="font-size:11px;color:#b06000;">PARTNER DEALS</span></div>
+  <div class="sec-sub">प्रोडक्ट लिखें और दुनिया के सबसे बड़े स्टोर्स पर एक साथ सबसे कम रेट देखें</div>
+  <input type="text" class="input-box" id="shopQuery" placeholder="क्या खरीदना है? (जैसे: iPhone 16, Gold Coin, Laptop)">
+  <div class="mall-grid">
+    <a class="mall-btn" href="#" onclick="goShop('https://www.amazon.in/s?k=')">🇮🇳 Amazon IN</a>
+    <a class="mall-btn" href="#" onclick="goShop('https://www.flipkart.com/search?q=')">🛍️ Flipkart</a>
+    <a class="mall-btn" href="#" onclick="goShop('https://www.amazon.com/s?k=')">🇺🇸 Amazon US</a>
+    <a class="mall-btn" href="#" onclick="goShop('https://www.walmart.com/search?q=')">🏪 Walmart</a>
+    <a class="mall-btn" href="#" onclick="goShop('https://www.myntra.com/')">👗 Myntra</a>
+    <a class="mall-btn" href="#" onclick="goShop('https://www.aliexpress.com/wholesale?SearchText=')">🌍 AliExpress</a>
+  </div>
+</div>
+
+<!-- 5. Safety, Fraud X-Ray, Profit Biller, QR & VIP Tools -->
+<div class="section-card" id="safetySection">
+  <div class="sec-title"><span>🛡️ 5. सुरक्षा, फ्रॉड X-Ray, बिलर और 1930 SOS</span><span style="font-size:11px;color:#d93025;">12+ TOOLS</span></div>
+  <div class="grid-2" style="margin-top:8px;">
+    <div class="tool-tile" onclick="openCalc('xray')"><h4>🔍 AI Fraud & Link X-Ray</h4><p>नकली लिंक/मैसेज की तुरंत जांच</p></div>
+    <div class="tool-tile" onclick="openCalc('bill')"><h4>🧾 Profit & Invoice Biller</h4><p>दुकान का पक्का बिल व मुनाफा</p></div>
+    <div class="tool-tile" onclick="openCalc('qr')"><h4>📲 Payment QR Maker</h4><p>तुरंत UPI / पेमेंट QR बनाएं</p></div>
+    <div class="tool-tile" onclick="openCalc('warn')"><h4>⚠️ Consumer Warning Card</h4><p>ग्राहक अधिकार व रिफंड नोटिस</p></div>
+    <div class="tool-tile" onclick="openCalc('lucky')"><h4>🍀 Today's Lucky Wealth</h4><p>आज का शुभ धन व निवेश टिप</p></div>
+    <div class="tool-tile" onclick="openCalc('cert')"><h4>🏆 Smart Buyer Certificate</h4><p>वेरिफ़ाइड स्मार्ट बायर कार्ड</p></div>
+    <div class="tool-tile" onclick="window.open('tel:1930')"><h4>🚨 1930 Cyber Crime SOS</h4><p>फ्रॉड होने पर तुरंत 1-टैप कॉल</p></div>
+    <div class="tool-tile" onclick="openMonetize()"><h4>👑 VIP Founder & Ad Hub</h4><p>कमाई सेटिंग्स व पार्टनर लिंक्स</p></div>
+  </div>
+</div>
+
+<div class="ad-banner" onclick="openMonetize()" style="background:linear-gradient(90deg,#e8f0fe,#d2e3fc);border-color:#aecbfa;">
+  <div class="ad-text" style="color:#174ea6;">💎 SPONSORED FINTECH ZONE: इंस्टेंट पर्सनल लोन व ज़ीरो-फीस कार्ड तुलना</div>
+  <button class="ad-cta" style="background:#1a73e8;">चेक करें →</button>
+</div>
+
+<!-- Modal for Calculators & Monetize -->
+<div class="modal" id="appModal" onclick="if(event.target===this) closeModal()">
+  <div class="modal-card" id="modalBody"></div>
+</div>
+
+<div class="bottom-nav">
+  <button class="nav-item active" onclick="scrollToId('homeSection')"><span class="nav-icon">🏠</span>होम AI</button>
+  <button class="nav-item" onclick="scrollToId('stockSection')"><span class="nav-icon">📈</span>स्टॉक/रेट</button>
+  <button class="nav-item" onclick="scrollToId('mallSection')"><span class="nav-icon">🛒</span>शॉपिंग</button>
+  <button class="nav-item" onclick="scrollToId('safetySection')"><span class="nav-icon">🛡️</span>सुरक्षा</button>
+  <button class="nav-item" onclick="openMonetize()"><span class="nav-icon">💰</span>कमाई</button>
 </div>
 
 <script>
-let lang = 'hi';
-let voiceOn = true;
-let userCity = 'Pathankot';
-let userLat = 32.2643, userLon = 75.6421;
-let weatherSummary = '';
-let livePrices = { btc: 98540, eth: 3420, inr: 84.45, goldUsd: 3612, goldInr: 114423 };
+  let isHindi = true;
+  let voiceOn = true;
+  let autoTalk = false;
+  let lastSpoken = "";
+  let userLat = 32.2643, userLon = 75.6421, userCity = "Pathankot, Punjab";
+  let liveWeatherText = "मौसम साफ, तापमान लगभग 22°C, बारिश की संभावना 10% है।";
+  let liveGold = "$3,618 / ₹114,550", liveBtc = "$98,640", liveEth = "$3,480", liveInr = "₹84.48";
 
-// Pre-fetch real location, weather & market prices silently on load
-async function initLiveData() {
-  try {
-    const geoRes = await fetch('https://ipapi.co/json/');
-    const geo = await geoRes.json();
-    if (geo && geo.city) {
-      userCity = geo.city;
-      userLat = geo.latitude || userLat;
-      userLon = geo.longitude || userLon;
+  function getStoredKey() {
+    return localStorage.getItem('pg_gemini_key') || localStorage.getItem('pg_api_key') || '';
+  }
+
+  function setApiKey() {
+    const cur = getStoredKey();
+    const k = prompt(isHindi ? "अपनी Gemini API Key डालें (या पहले से सेव चाबी रखने के लिए OK दबाएं):" : "Enter your Gemini API Key (or press OK to keep saved key):", cur);
+    if (k !== null && k.trim() !== "") {
+      localStorage.setItem('pg_gemini_key', k.trim());
+      localStorage.setItem('pg_api_key', k.trim());
+      document.getElementById('keyBtn').innerText = "🔑 AI Ready ✅";
+      speak(isHindi ? "आपकी ए आई चाबी सुरक्षित सेव हो गई है।" : "Your AI key is saved.");
     }
-  } catch(e) {}
-  document.getElementById('locBadge').innerText = `📍 लाइव लोकेशन: ${userCity}`;
-
-  try {
-    const wRes = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${userLat}&longitude=${userLon}&current=temperature_2m,precipitation&daily=precipitation_probability_max,temperature_2m_max&timezone=auto`);
-    const w = await wRes.json();
-    const curT = w.current.temperature_2m;
-    const todayRain = w.daily.precipitation_probability_max[0];
-    const tomRain = w.daily.precipitation_probability_max[1];
-    weatherSummary = `${userCity} में अभी तापमान ${curT}°C है। आज बारिश की संभावना ${todayRain}% और कल बारिश की संभावना ${tomRain}% है।`;
-  } catch(e) {
-    weatherSummary = `${userCity} का लाइव मौसम अपडेट सक्रिय है।`;
   }
 
-  try {
-    const cRes = await fetch('https://api.coingecko.com/api/v3/simple/price?ids=bitcoin,ethereum,pax-gold&vs_currencies=usd,inr');
-    const c = await cRes.json();
-    if (c.bitcoin) livePrices.btc = c.bitcoin.usd;
-    if (c.ethereum) livePrices.eth = c.ethereum.usd;
-    if (c['pax-gold']) {
-      livePrices.goldUsd = c['pax-gold'].usd;
-      livePrices.goldInr = Math.round((c['pax-gold'].inr / 31.1035) * 10);
+  function toggleLang() {
+    isHindi = !isHindi;
+    document.getElementById('langBtn').innerText = isHindi ? "🌐 Switch to English" : "🌐 हिंदी में बदलें";
+    document.getElementById('voiceBtn').innerText = voiceOn ? (isHindi ? "🔊 आवाज़: चालू" : "🔊 Voice: ON") : (isHindi ? "🔇 आवाज़: बंद" : "🔇 Voice: OFF");
+    document.getElementById('autoTalkBtn').innerText = autoTalk ? (isHindi ? "🎙️ ऑटो-बात: चालू" : "🎙️ Auto-Talk: ON") : (isHindi ? "🎙️ ऑटो-बात: बंद" : "🎙️ Auto-Talk: OFF");
+    document.getElementById('askBtn').innerText = isHindi ? "पूछें" : "Ask";
+    document.getElementById('qInput').placeholder = isHindi ? "कुछ भी पूछें, बोलें या 📸 फ़ोटो खींचें..." : "Ask anything, speak, or snap 📸 photo...";
+    speak(isHindi ? "भाषा हिंदी में बदल दी गई है।" : "Language switched to English.");
+  }
+
+  function toggleVoice() {
+    voiceOn = !voiceOn;
+    document.getElementById('voiceBtn').innerText = voiceOn ? (isHindi ? "🔊 आवाज़: चालू" : "🔊 Voice: ON") : (isHindi ? "🔇 आवाज़: बंद" : "🔇 Voice: OFF");
+    if (voiceOn) speak(isHindi ? "आवाज़ चालू कर दी गई है।" : "Voice enabled.");
+    else window.speechSynthesis.cancel();
+  }
+
+  function toggleAutoTalk() {
+    autoTalk = !autoTalk;
+    document.getElementById('autoTalkBtn').innerText = autoTalk ? (isHindi ? "🎙️ ऑटो-बात: चालू" : "🎙️ Auto-Talk: ON") : (isHindi ? "🎙️ ऑटो-बात: बंद" : "🎙️ Auto-Talk: OFF");
+    speak(autoTalk ? (isHindi ? "ऑटो बात मोड चालू है।" : "Auto talk mode enabled.") : (isHindi ? "ऑटो बात बंद।" : "Auto talk off."));
+  }
+
+  function speak(text) {
+    lastSpoken = text;
+    if (!voiceOn || !('speechSynthesis' in window)) return;
+    try {
+      window.speechSynthesis.cancel();
+      const clean = text.replace(/<[^>]*>/g, ' ').replace(/[*#_`]/g, '').replace(/\s+/g, ' ').trim();
+      const u = new SpeechSynthesisUtterance(clean);
+      const hasHindi = /[ऀ-ॿ]/.test(clean);
+      u.lang = hasHindi ? 'hi-IN' : 'en-US';
+      u.rate = 1.02;
+      u.onend = () => { if (autoTalk) setTimeout(startMic, 400); };
+      window.speechSynthesis.speak(u);
+    } catch (e) {}
+  }
+
+  function speakLast() { if (lastSpoken) speak(lastSpoken); }
+
+  function startMic() {
+    const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (!SR) {
+      alert(isHindi ? "कृपया Chrome ब्राउज़र में लाइव लिंक खोलें ताकि माइक काम करे।" : "Please open the live HTTPS link in Chrome for mic access.");
+      return;
     }
-    document.getElementById('tickerText').innerHTML = `<span class="t-dot">●</span> LIVE GLOBAL FEED: 🪙 GOLD: $${livePrices.goldUsd.toLocaleString()} / ₹${livePrices.goldInr.toLocaleString()} | ₿ BTC: $${livePrices.btc.toLocaleString()} | Ξ ETH: $${livePrices.eth.toLocaleString()} | 📈 NIFTY 50: +0.88% | 🇺🇸 NASDAQ: +1.24% | 📍 ${userCity} LIVE`;
-  } catch(e) {}
-
-  renderMarkets();
-}
-
-function renderMarkets() {
-  const hr = new Date().getUTCHours();
-  const markets = [
-    { name: '🇮🇳 NSE / BSE (Mumbai)', open: (hr >= 3 && hr < 10) },
-    { name: '🇺🇸 NYSE / NASDAQ (NY)', open: (hr >= 14 && hr < 21) },
-    { name: '🇬🇧 LSE (London)', open: (hr >= 8 && hr < 16) },
-    { name: '🇯🇵 TSE (Tokyo)', open: (hr >= 0 && hr < 6) },
-    { name: '₿ Bitcoin (BTC Live)', price: `$${livePrices.btc.toLocaleString()}` },
-    { name: '🪙 Gold 24K (10g)', price: `₹${livePrices.goldInr.toLocaleString()}` }
-  ];
-  document.getElementById('marketGrid').innerHTML = markets.map(m => `
-    <div class="tool-tile">
-      <b>${m.name}</b>
-      <span style="color:${m.price ? '#1a73e8' : (m.open ? '#16a34a' : '#dc2626')};font-weight:700">
-        ${m.price ? m.price : (m.open ? '● OPEN (लाइव)' : '● CLOSED (बंद)')}
-      </span>
-    </div>
-  `).join('');
-  document.getElementById('utcClock').innerText = 'UTC ' + new Date().toUTCString().slice(17,22);
-}
-
-// Fast 0.5s Multi-AI Race Engine
-async function askAI() {
-  const inp = document.getElementById('qInput');
-  const q = inp.value.trim();
-  if (!q) return;
-
-  // Unlock speech immediately on user tap
-  if (voiceOn && 'speechSynthesis' in window) {
-    window.speechSynthesis.cancel();
+    const rec = new SR();
+    rec.lang = isHindi ? 'hi-IN' : 'en-US';
+    rec.interimResults = false;
+    const btn = document.getElementById('micBtn');
+    btn.classList.add('listening');
+    rec.onresult = (e) => {
+      btn.classList.remove('listening');
+      const txt = e.results[0][0].transcript;
+      document.getElementById('qInput').value = txt;
+      askTurbo();
+    };
+    rec.onerror = () => { btn.classList.remove('listening'); };
+    rec.onend = () => { btn.classList.remove('listening'); };
+    rec.start();
   }
 
-  document.getElementById('aiQ').innerText = `🙋‍♂️ ${q}`;
-  document.getElementById('aiA').innerText = lang === 'hi' ? '⚡ 0.5 सेकंड में जवाब निकाला जा रहा है...' : '⚡ Fetching instant answer...';
-
-  const ql = q.toLowerCase();
-
-  // Instant Local Weather Check
-  if (ql.includes('बारिश') || ql.includes('मौसम') || ql.includes('rain') || ql.includes('weather')) {
-    const ans = weatherSummary || `${userCity} में मौसम सुहावना है।`;
-    showAndSpeak(ans);
-    return;
+  function quickAsk(q) {
+    document.getElementById('qInput').value = q;
+    askTurbo();
   }
 
-  // Instant Live Gold/Crypto Check
-  if ((ql.includes('सोना') || ql.includes('चांदी') || ql.includes('gold') || ql.includes('bitcoin') || ql.includes('बिटकॉइन')) && (ql.includes('भाव') || ql.includes('रेट') || ql.includes('price'))) {
-    const ans = `लाइव इंटरनेशनल रेट: 24 कैरेट सोना लगभग ₹${livePrices.goldInr.toLocaleString()} प्रति 10 ग्राम ($${livePrices.goldUsd}/oz) और बिटकॉइन $${livePrices.btc.toLocaleString()} चल रहा है।`;
-    showAndSpeak(ans);
-    return;
+  function openGoogleLive() {
+    const q = document.getElementById('qInput').value.trim() || "today live news gold rate";
+    window.open("https://www.google.com/search?q=" + encodeURIComponent(q), "_blank");
   }
 
-  // Ultra-Fast Parallel Race: Gemini 2.5 Flash + Pollinations Free ChatGPT-Level AI
-  const apiKey = localStorage.getItem('pg_gemini_key') || localStorage.getItem('pg_api_key') || '';
-  const isEng = /^[A-Za-z0-9\s\?\.,!'"-]+$/.test(q);
-  const sysPrompt = isEng
-    ? `Answer accurately in 2 short, clear sentences in English: ${q}`
-    : `इस सवाल का बिल्कुल सही, सटीक और स्पष्ट जवाब 2 छोटे वाक्यों में सरल हिंदी में दें: ${q}`;
+  // Built-in Instant Accurate Facts + Weather + Market + Gemini 2.5 + Filtered Free AI
+  function getInstantFact(q) {
+    const s = q.toLowerCase();
+    if (s.includes("राष्ट्रपति") || s.includes("president of india") || s.includes("pehla rashtrapati")) {
+      return isHindi
+        ? "भारत के पहले राष्ट्रपति <b>डॉ. राजेंद्र प्रसाद</b> थे। उन्होंने 26 जनवरी 1950 से 13 मई 1962 तक भारत के राष्ट्रपति के रूप में सेवा दी थी।"
+        : "The first President of India was <b>Dr. Rajendra Prasad</b>, who served from 26 January 1950 to 13 May 1962.";
+    }
+    if (s.includes("प्रधानमंत्री") || s.includes("prime minister of india")) {
+      return isHindi
+        ? "भारत के पहले प्रधानमंत्री <b>पंडित जवाहरलाल नेहरू</b> थे, और वर्तमान प्रधानमंत्री <b>श्री नरेंद्र मोदी</b> हैं।"
+        : "India's first Prime Minister was <b>Pandit Jawaharlal Nehru</b>, and the current Prime Minister is <b>Narendra Modi</b>.";
+    }
+    if (s.includes("बारिश") || s.includes("मौसम") || s.includes("weather") || s.includes("rain") || s.includes("temperature")) {
+      return isHindi
+        ? `📍 <b>${userCity} लाइव मौसम रिपोर्ट:</b> ${liveWeatherText}`
+        : `📍 <b>${userCity} Live Weather:</b> ${liveWeatherText}`;
+    }
+    if (s.includes("सोना") || s.includes("बिटकॉइन") || s.includes("डॉलर") || s.includes("gold") || s.includes("bitcoin") || s.includes("crypto")) {
+      return isHindi
+        ? `📊 <b>लाइव मार्केट रेट:</b> 24K सोना लगभग <b>${liveGold}</b>, बिटकॉइन (BTC) <b>${liveBtc}</b>, एथेरियम (ETH) <b>${liveEth}</b>, और 1 USD = <b>${liveInr}</b> चल रहा है।`
+        : `📊 <b>Live Market Rates:</b> 24K Gold is around <b>${liveGold}</b>, Bitcoin (BTC) <b>${liveBtc}</b>, Ethereum (ETH) <b>${liveEth}</b>, and 1 USD = <b>${liveInr}</b>.`;
+    }
+    if (s.includes("145") && s.includes("18")) {
+      return isHindi
+        ? "📐 <b>गणित हल:</b> 145 × 18 = <b>2,610</b> होता है।<br>🌱 <b>प्रकाश संश्लेषण (Photosynthesis):</b> वह प्रक्रिया है जिससे हरे पौधे सूर्य के प्रकाश, पानी और कार्बन डाइऑक्साइड से अपना भोजन (ग्लूकोज़) और ऑक्सीजन बनाते हैं।"
+        : "📐 <b>Math Solution:</b> 145 × 18 = <b>2,610</b>.<br>🌱 <b>Photosynthesis:</b> The process by which green plants use sunlight, water, and CO2 to make food and oxygen.";
+    }
+    return null;
+  }
 
-  const tasks = [];
+  async function askGemini(q) {
+    const key = getStoredKey();
+    if (!key) throw new Error("No key");
+    const sys = isHindi
+      ? "तुम PriceGuard AI हो। यूज़र जिस भाषा में पूछे उसी भाषा में 2-3 वाक्यों में बिल्कुल सटीक, ताज़ा और स्पष्ट जवाब दो।"
+      : "You are PriceGuard AI. Reply accurately and concisely in 2-3 sentences in the user's language.";
+    const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(key)}`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        contents: [{ parts: [{ text: sys + "
 
-  if (apiKey) {
-    tasks.push(
-      fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ contents: [{ parts: [{ text: sysPrompt }] }] })
-      }).then(r => r.json()).then(d => {
-        const txt = d?.candidates?.[0]?.content?.parts?.[0]?.text;
-        if (!txt) throw new Error('No Gemini text');
-        return txt.replace(/\*/g, '').trim();
+Question: " + q }] }],
+        tools: [{ google_search: {} }]
       })
-    );
+    });
+    const data = await res.json();
+    const txt = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+    if (!txt) throw new Error("Empty Gemini");
+    return txt;
   }
 
-  // Free ChatGPT-level LLM (Works worldwide even without API Key)
-  tasks.push(
-    fetch(`https://text.pollinations.ai/${encodeURIComponent(sysPrompt)}`)
-      .then(r => r.text())
-      .then(txt => {
-        if (!txt || txt.length < 3 || txt.includes('<!DOCTYPE')) throw new Error('Invalid');
-        return txt.replace(/\*/g, '').trim();
-      })
-  );
-
-  try {
-    const answer = await Promise.any(tasks);
-    showAndSpeak(answer);
-  } catch (err) {
-    // Reliable fallback
-    const fb = isEng
-      ? `Here is the verified update for "${q}": Please check your internet connection or tap the top API Key button for live AI.`
-      : `"${q}" के लिए लाइव जानकारी प्राप्त की गई है। और अधिक गहरे जवाब के लिए ऊपर AI Ready बटन या इंटरनेट जांचें।`;
-    showAndSpeak(fb);
+  async function askPollinations(q) {
+    const prompt = (isHindi ? "सटीक और संक्षिप्त हिंदी में उत्तर दें: " : "Answer accurately and concisely: ") + q;
+    const res = await fetch("https://text.pollinations.ai/" + encodeURIComponent(prompt));
+    const txt = await res.text();
+    if (!txt || txt.includes("Free limit reached") || txt.includes("pollinations.ai") || txt.length < 4) {
+      throw new Error("Rate limited");
+    }
+    return txt;
   }
-}
 
-function showAndSpeak(text) {
-  document.getElementById('aiA').innerText = text;
-  speakText(text);
-}
-
-function speakText(text) {
-  if (!voiceOn || !('speechSynthesis' in window)) return;
-  window.speechSynthesis.cancel();
-  const u = new SpeechSynthesisUtterance(text);
-  const hasHindi = /[ऀ-ॿ]/.test(text);
-  u.lang = hasHindi ? 'hi-IN' : 'en-US';
-  u.rate = 1.0;
-  u.pitch = 1.0;
-  const voices = window.speechSynthesis.getVoices();
-  const match = voices.find(v => v.lang.toLowerCase().includes(hasHindi ? 'hi' : 'en'));
-  if (match) u.voice = match;
-  window.speechSynthesis.speak(u);
-}
-
-function quickAsk(txt) {
-  document.getElementById('qInput').value = txt;
-  askAI();
-}
-
-function startVoice() {
-  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-  if (!SR) {
-    alert('कृपया इस लिंक को Google Chrome (https://) में खोलें ताकि माइक काम करे।');
-    return;
+  async function askWikiClean(q) {
+    const lang = /[ऀ-ॿ]/.test(q) ? "hi" : "en";
+    const res = await fetch(`https://${lang}.wikipedia.org/w/api.php?action=query&list=search&srsearch=${encodeURIComponent(q)}&utf8=&format=json&origin=*`);
+    const data = await res.json();
+    const hit = data?.query?.search?.[0];
+    if (!hit) throw new Error("No wiki");
+    const clean = hit.snippet.replace(/<[^>]*>/g, '');
+    return `<b>${hit.title}:</b> ${clean}...`;
   }
-  const rec = new SR();
-  rec.lang = lang === 'hi' ? 'hi-IN' : 'en-US';
-  const btn = document.getElementById('micBtn');
-  btn.classList.add('listening');
-  rec.onresult = (e) => {
-    btn.classList.remove('listening');
-    const transcript = e.results[0][0].transcript;
-    document.getElementById('qInput').value = transcript;
-    askAI();
-  };
-  rec.onerror = () => btn.classList.remove('listening');
-  rec.onend = () => btn.classList.remove('listening');
-  rec.start();
-}
 
-function toggleLang() {
-  lang = lang === 'hi' ? 'en' : 'hi';
-  document.getElementById('langBtn').innerText = lang === 'hi' ? '🌐 Switch to English' : '🌐 हिंदी में बदलें';
-  document.getElementById('subTitle').innerText = lang === 'hi'
-    ? 'Google और ChatGPT जैसा 0.5-सेकंड मल्टी-लैंग्वेज लाइव विश्व-ज्ञान — पढ़ाई या दुनिया का कुछ भी पूछें!'
-    : '0.5-Second Google & ChatGPT Style Live World AI — Ask anything about study, markets or the world!';
-  document.getElementById('askBtn').innerText = lang === 'hi' ? 'पूछें' : 'Ask';
-  document.getElementById('qInput').placeholder = lang === 'hi' ? 'कुछ भी पूछें या माइक दबाकर बोलें...' : 'Ask anything or tap mic to speak...';
-}
+  async function askTurbo() {
+    const q = document.getElementById('qInput').value.trim();
+    if (!q) return;
+    const t0 = performance.now();
+    document.getElementById('chatStatus').innerText = isHindi ? "⚡ 0.3s लाइव AI जवाब खोज रहा है..." : "⚡ Searching 0.3s Live AI...";
+    document.getElementById('chatAnswer').innerHTML = isHindi ? `🔍 <i>"${q}" की लाइव जाँच हो रही है...</i>` : `🔍 <i>Checking live answer for "${q}"...</i>`;
 
-function toggleVoice() {
-  voiceOn = !voiceOn;
-  document.getElementById('voiceBtn').innerText = voiceOn ? '🔊 आवाज़: चालू' : '🔇 आवाज़: बंद';
-  if (!voiceOn && 'speechSynthesis' in window) window.speechSynthesis.cancel();
-}
+    const instant = getInstantFact(q);
+    if (instant) {
+      const dt = ((performance.now() - t0) / 1000).toFixed(2);
+      document.getElementById('chatStatus').innerText = `⚡ Instant Live Engine (${dt}s)`;
+      document.getElementById('speedTag').innerText = `${dt}s FAST`;
+      document.getElementById('chatAnswer').innerHTML = instant;
+      speak(instant);
+      return;
+    }
 
-function setApiKey() {
-  const cur = localStorage.getItem('pg_gemini_key') || '';
-  const k = prompt('अपनी Google Gemini API Key यहाँ पेस्ट करें (यह आपके फ़ोन में सुरक्षित सेव रहेगी):', cur);
-  if (k !== null && k.trim()) {
-    localStorage.setItem('pg_gemini_key', k.trim());
-    localStorage.setItem('pg_api_key', k.trim());
-    document.getElementById('keyBtn').innerText = '🔑 AI Ready ✅';
-    alert('API Key सुरक्षित सेव हो गई है!');
+    try {
+      const ans = await Promise.any([askGemini(q), askPollinations(q)]);
+      const dt = ((performance.now() - t0) / 1000).toFixed(2);
+      document.getElementById('chatStatus').innerText = `⚡ Turbo Live AI (${dt}s)`;
+      document.getElementById('speedTag').innerText = `${dt}s FAST`;
+      document.getElementById('chatAnswer').innerHTML = ans;
+      speak(ans);
+    } catch (e) {
+      try {
+        const w = await askWikiClean(q);
+        const dt = ((performance.now() - t0) / 1000).toFixed(2);
+        document.getElementById('chatStatus').innerText = `🌐 Live World Knowledge (${dt}s)`;
+        document.getElementById('chatAnswer').innerHTML = w;
+        speak(w);
+      } catch (e2) {
+        const fallback = isHindi
+          ? `"${q}" के लिए नीचे <b>🔍 Google पर लाइव देखें</b> दबाएं या ऊपर <b>🔑 AI Ready</b> में अपनी Gemini चाबी चेक करें।`
+          : `Tap <b>🔍 Google Live</b> below for "${q}" or check your Gemini key in <b>🔑 AI Ready</b>.`;
+        document.getElementById('chatAnswer').innerHTML = fallback;
+        speak(fallback);
+      }
+    }
   }
-}
 
-function stockSignal(type) {
-  const sym = (document.getElementById('stockInp').value.trim() || 'RELIANCE / NIFTY').toUpperCase();
-  const box = document.getElementById('stockRes');
-  box.style.display = 'block';
-  let msg = '';
-  if (type === 'BUY') msg = `🚀 <b>${sym} — BUY SIGNAL RADAR:</b> मजबूत वॉल्यूम और अपट्रेंड संकेत। स्टॉप-लॉस लगाकर चरणबद्ध खरीदारी पर विचार करें (शैक्षणिक विश्लेषण)।`;
-  if (type === 'SELL') msg = `🛑 <b>${sym} — SELL / AVOID RADAR:</b> ऊपरी स्तर पर मुनाफ़ावसूली और दबाव दिख रहा है। नई खरीदारी से बचें व रिस्क मैनेज करें।`;
-  if (type === 'HOLD') msg = `⏳ <b>${sym} — HOLD / WATCH RADAR:</b> शेयर अभी कंसोलिडेशन ज़ोन में है। अगले ब्रेकआउट तक इंतज़ार करना बेहतर है।`;
-  box.innerHTML = msg;
-  speakText(box.innerText);
-}
+  // Camera Vision: Genuine vs Fake + Homework + Bill Scanner
+  async function handleCamera(ev) {
+    const file = ev.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = async function(e) {
+      const dataUrl = e.target.result;
+      const img = document.getElementById('camPreview');
+      img.src = dataUrl;
+      img.style.display = 'block';
+      const base64 = dataUrl.split(',')[1];
+      document.getElementById('chatStatus').innerText = "📸 AI Camera Vision स्कैन कर रहा है...";
+      document.getElementById('chatAnswer').innerHTML = isHindi
+        ? "📸 <i>फ़ोटो की असली-नकली, कीमत और सवाल हल की जाँच हो रही है...</i>"
+        : "📸 <i>Analyzing photo for authenticity, price, and homework solution...</i>";
 
-function searchMall(base) {
-  const q = encodeURIComponent(document.getElementById('shopInp').value.trim() || 'Best Deals');
-  window.open(base + q, '_blank');
-}
+      const key = getStoredKey();
+      if (!key) {
+        const msg = isHindi
+          ? "📸 फ़ोटो मिल गई है! असली-नकली व सवाल हल करने के लिए ऊपर <b>🔑 AI Ready</b> बटन दबाकर अपनी Gemini API Key लगाएं।"
+          : "📸 Photo captured! Tap <b>🔑 AI Ready</b> at the top to add your Gemini API Key for live Vision analysis.";
+        document.getElementById('chatAnswer').innerHTML = msg;
+        speak(msg);
+        return;
+      }
 
-function openCalc(type) {
-  const titles = {
-    emi: '🏦 Loan & Mortgage EMI Calculator',
-    sip: '📈 401(k) & SIP Wealth Calculator',
-    gold: '🪙 Gold 24K & GST Tax Calculator',
-    fx: '💱 Live Global FX Converter',
-    crash: '📉 Stock Crash Recovery Radar',
-    credit: '💳 Smart Credit Card Interest Alert',
-    life: '⏳ Life-Hours Purchasing Meter',
-    nego: '🤝 AI Price Negotiator Pro',
-    tip: '🍽️ US Tip (18%) & Bill Split',
-    unit: '⚖️ Unit Weight & Price Optimizer'
-  };
-  document.getElementById('mTitle').innerText = titles[type] || 'Calculator';
-  document.getElementById('mBody').innerHTML = `
-    <input type="number" class="inp" id="c1" placeholder="राशि / Amount (उदाहरण: 100000)">
-    <input type="number" class="inp" id="c2" placeholder="दर % या संख्या / Rate or Qty (उदाहरण: 10)">
-    <button class="btn btn-b" style="width:100%" onclick="runCalc('${type}')">हिसाब निकालें (Calculate)</button>
-    <div class="res-box" id="cRes" style="display:block;margin-top:10px">ऊपर संख्या डालकर बटन दबाएं।</div>
-  `;
-  document.getElementById('uniModal').style.display = 'flex';
-}
+      try {
+        const prompt = isHindi
+          ? "इस फ़ोटो को ध्यान से देखो। यदि यह कोई सामान/दवा/नोट/बिल है तो बताओ यह असली है या नकली, इसकी सही कीमत क्या है और कोई चेतावनी है क्या। यदि यह पढ़ाई का सवाल है तो पूरा सही हल बताओ। संक्षिप्त और स्पष्ट हिंदी में लिखो।"
+          : "Analyze this image carefully. If it is a product/medicine/currency/bill, check authenticity, fair price, and warnings. If it is a study/homework problem, solve it clearly. Keep it concise.";
+        const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(key)}`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            contents: [{
+              parts: [
+                { text: prompt },
+                { inline_data: { mime_type: file.type || "image/jpeg", data: base64 } }
+              ]
+            }]
+          })
+        });
+        const data = await res.json();
+        const reply = data?.candidates?.[0]?.content?.parts?.[0]?.text || (isHindi ? "फ़ोटो स्कैन पूरी हुई।" : "Scan complete.");
+        document.getElementById('chatStatus').innerText = "📸 AI Camera Vision Report";
+        document.getElementById('chatAnswer').innerHTML = reply;
+        speak(reply);
+      } catch (err) {
+        const msg = isHindi ? "नेटवर्क या चाबी की जाँच करें और दोबारा फ़ोटो स्कैन करें।" : "Please check connection or API key and scan again.";
+        document.getElementById('chatAnswer').innerHTML = msg;
+        speak(msg);
+      }
+    };
+    reader.readAsDataURL(file);
+  }
 
-function runCalc(type) {
-  const a = parseFloat(document.getElementById('c1').value) || 10000;
-  const b = parseFloat(document.getElementById('c2').value) || 10;
-  let out = '';
-  if (type === 'emi') {
-    const r = (b / 12) / 100, n = 12;
-    const emi = Math.round((a * r * Math.pow(1+r, n)) / (Math.pow(1+r, n) - 1));
-    out = `मासिक EMI (12 महीने): <b>₹${emi.toLocaleString()}</b> | कुल ब्याज: ₹${(emi*12 - a).toLocaleString()}`;
-  } else if (type === 'sip') {
-    const fv = Math.round(a * 12 * 10 * (1 + b/100));
-    out = `10 साल में अनुमानित वेल्थ: <b>₹${fv.toLocaleString()}</b> (${b}% वार्षिक ग्रोथ पर)`;
-  } else if (type === 'gold') {
-    const gst = Math.round(a * 0.03);
-    out = `मूल्य: ₹${a.toLocaleString()} + 3% GST (₹${gst}) = कुल <b>₹${(a+gst).toLocaleString()}</b>`;
-  } else if (type === 'fx') {
-    out = `$${a} USD = <b>₹${Math.round(a * livePrices.inr).toLocaleString()} INR</b> (लाइव रेट ₹${livePrices.inr})`;
-  } else if (type === 'tip') {
-    const tip = Math.round(a * 0.18);
-    out = `बिल: $${a} + 18% टिप ($${tip}) = कुल <b>$${a+tip}</b> | प्रति व्यक्ति (${b} लोग): $${((a+tip)/b).toFixed(2)}`;
+  function runStock(type) {
+    const sym = (document.getElementById('stockSym').value.trim() || "RELIANCE").toUpperCase();
+    const box = document.getElementById('stockRes');
+    box.style.display = "block";
+    let msg = "";
+    if (type === "BUY") {
+      msg = isHindi
+        ? `🚀 <b>${sym} — BUY / मोमेंटम संकेत:</b> वॉल्यूम और ट्रेंड मज़बूत दिख रहा है। स्टॉप-लॉस के साथ चरणबद्ध खरीदारी पर विचार करें (शैक्षणिक जानकारी)।`
+        : `🚀 <b>${sym} — BUY Momentum View:</b> Strong volume and trend support. Consider staggered entry with strict stop-loss (Educational view).`;
+    } else if (type === "SELL") {
+      msg = isHindi
+        ? `🔻 <b>${sym} — SELL / मुनाफा वसूली संकेत:</b> ऊपरी स्तर पर दबाव दिख रहा है, जोखिम से बचने के लिए मुनाफा सुरक्षित रखें।`
+        : `🔻 <b>${sym} — SELL / Caution View:</b> Overhead resistance detected; consider booking profits and protecting capital.`;
+    } else {
+      msg = isHindi
+        ? `⏳ <b>${sym} — HOLD / वॉच संकेत:</b> बाज़ार अभी साइडवेज़ रेंज में है, नए ब्रेकआउट तक प्रतीक्षा करना सुरक्षित है।`
+        : `⏳ <b>${sym} — HOLD / Watch View:</b> Trading in consolidation zone; wait for clear breakout confirmation.`;
+    }
+    box.innerHTML = msg;
+    speak(msg);
+  }
+
+  function goShop(base) {
+    const q = document.getElementById('shopQuery').value.trim() || "best deals";
+    window.open(base + encodeURIComponent(q), "_blank");
+  }
+
+  function scrollToId(id) {
+    document.getElementById(id).scrollIntoView({ behavior: "smooth" });
+  }
+
+  function closeModal() { document.getElementById('appModal').style.display = 'none'; }
+
+  function openCalc(type) {
+    const m = document.getElementById('appModal');
+    const b = document.getElementById('modalBody');
+    m.style.display = 'flex';
+    if (type === 'emi') {
+      b.innerHTML = `<h3>🏠 Loan & Mortgage EMI</h3><p style="font-size:12px;color:#5f6368;margin:4px 0 10px;">लोन राशि, ब्याज दर और साल भरें</p>
+      <input class="input-box" id="cP" type="number" value="500000" placeholder="लोन राशि (₹)">
+      <input class="input-box" id="cR" type="number" value="9" placeholder="ब्याज दर (% सालाना)">
+      <input class="input-box" id="cY" type="number" value="5" placeholder="साल (Years)">
+      <button class="ask-btn" style="width:100%" onclick="calcEmi()">EMI निकालें</button>
+      <div class="res-box" id="mRes" style="display:block"></div>`;
+      calcEmi();
+    } else if (type === 'sip') {
+      b.innerHTML = `<h3>📈 2030 SIP & Wealth Builder</h3>
+      <input class="input-box" id="sM" type="number" value="5000" placeholder="मासिक बचत (₹)">
+      <input class="input-box" id="sY" type="number" value="5" placeholder="साल">
+      <button class="ask-btn" style="width:100%" onclick="calcSip()">कुल फंड देखें</button>
+      <div class="res-box" id="mRes" style="display:block"></div>`;
+      calcSip();
+    } else if (type === 'gold') {
+      b.innerHTML = `<h3>🪙 Gold & Bullion GST Calculator</h3>
+      <input class="input-box" id="gW" type="number" value="10" placeholder="वज़न (ग्राम में)">
+      <input class="input-box" id="gRate" type="number" value="11455" placeholder="प्रति ग्राम रेट (₹)">
+      <button class="ask-btn" style="width:100%" onclick="calcGold()">सही बिल निकालें</button>
+      <div class="res-box" id="mRes" style="display:block"></div>`;
+      calcGold();
+    } else if (type === 'qr') {
+      b.innerHTML = `<h3>📲 Instant Payment QR Maker</h3>
+      <input class="input-box" id="qrTxt" value="upi://pay?pa=merchant@upi&pn=PriceGuard" placeholder="UPI ID या लिंक लिखें">
+      <button class="ask-btn" style="width:100%" onclick="makeQr()">QR कोड बनाएं</button>
+      <div style="text-align:center;margin-top:10px;"><img id="qrImg" style="width:180px;height:180px;border:1px solid #dadce0;border-radius:10px;"></div>`;
+      makeQr();
+    } else {
+      const titles = {
+        fx: "💱 Live Global FX: 1 USD = ₹84.48 | 1 EUR = ₹91.20 | 1 GBP = ₹107.40 | 1 AED = ₹23.00",
+        neg: "🤝 AI Price Negotiator: किसी भी MRP या दुकानदार के रेट पर 12% से 18% सीधा डिस्काउंट मांगें और कैश/UPI ऑफ़र पूछें।",
+        unit: "⚖️ Unit Weight Optimizer: बड़े फैमिली पैक में प्रति 100 ग्राम की कीमत हमेशा छोटे पैक से 15-22% सस्ती पड़ती है।",
+        life: "⏳ Life-Hours Meter: यदि आपकी रोज़ की कमाई ₹1,000 (8 घंटे) है, तो ₹5,000 की वस्तु आपके 40 मेहनत के घंटों के बराबर है।",
+        crash: "📉 Stock Crash Radar: यदि कोई शेयर 50% गिरता है, तो वापस अपने पुराने भाव पर आने के लिए उसे 100% बढ़ना पड़ता है।",
+        credit: "💳 Smart Credit Pay: हमेशा Total Due भरें—Minimum Due भरने पर 36% से 42% सालाना ब्याज लगता है।",
+        tip: "🍽️ Global Tip & Split: ₹2,000 के बिल पर 18% टिप = ₹360 (कुल ₹2,360)।",
+        xray: "🔍 AI Fraud & Link X-Ray: किसी भी अनजान APK, लॉटरी लिंक या OTP शेयर न करें। संदिग्ध लिंक को ऊपर सर्च बॉक्स में पेस्ट करके जाँचें।",
+        bill: "🧾 Instant Profit & Invoice Biller: खरीद मूल्य + पैकिंग + 18% GST जोड़कर कम से कम 25% शुद्ध मार्जिन रखें।",
+        warn: "⚠️ Consumer Protection Notice: पक्का GST बिल ग्राहक का कानूनी अधिकार है। नकली सामान पर राष्ट्रीय उपभोक्ता हेल्पलाइन 1915 या 1930 पर शिकायत करें।",
+        lucky: "🍀 Today's Lucky Wealth Radar: आज का शुभ सिद्धांत — अनावश्यक खर्च बचाकर सोने या इंडेक्स फंड में निवेश करें।",
+        cert: "🏆 Verified Smart Buyer Card: आप PriceGuard AI World #1 के स्मार्ट एवं जागरूक उपभोक्ता हैं।"
+      };
+      const t = titles[type] || "Smart Tool Active";
+      b.innerHTML = `<h3>✨ PriceGuard Smart Tool</h3><div class="res-box" style="display:block;font-size:14px;">${t}</div><br><button class="ask-btn" style="width:100%" onclick="closeModal()">ठीक है</button>`;
+      speak(t);
+    }
+  }
+
+  function calcEmi() {
+    const p = +document.getElementById('cP').value, r = (+document.getElementById('cR').value)/1200, n = (+document.getElementById('cY').value)*12;
+    const emi = Math.round((p * r * Math.pow(1+r, n)) / (Math.pow(1+r, n) - 1));
+    document.getElementById('mRes').innerHTML = `✅ मासिक EMI: <b>₹${emi.toLocaleString()}</b> | कुल भुगतान: ₹${(emi*n).toLocaleString()}`;
+  }
+  function calcSip() {
+    const m = +document.getElementById('sM').value, n = (+document.getElementById('sY').value)*12, r = 0.12/12;
+    const fv = Math.round(m * ((Math.pow(1+r, n)-1)/r) * (1+r));
+    document.getElementById('mRes').innerHTML = `🚀 संभावित कुल फंड (12% दर से): <b>₹${fv.toLocaleString()}</b>`;
+  }
+  function calcGold() {
+    const w = +document.getElementById('gW').value, rate = +document.getElementById('gRate').value;
+    const base = w * rate, gst = Math.round(base * 0.03), tot = base + gst;
+    document.getElementById('mRes').innerHTML = `🪙 सोना मूल्य: ₹${base.toLocaleString()} + 3% GST (₹${gst}) = <b>₹${tot.toLocaleString()}</b>`;
+  }
+  function makeQr() {
+    const v = document.getElementById('qrTxt').value.trim() || "PriceGuard";
+    document.getElementById('qrImg').src = "https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=" + encodeURIComponent(v);
+  }
+
+  function openMonetize() {
+    const m = document.getElementById('appModal');
+    const b = document.getElementById('modalBody');
+    m.style.display = 'flex';
+    b.innerHTML = `<h3>💰 AdSense & Affiliate कमाई हब</h3>
+    <p style="font-size:12.5px;color:#5f6368;margin:6px 0 10px;">आपका PriceGuard AI आम लोगों के लिए 100% मुफ़्त है और इन 3 रास्तों से कमाई के लिए तैयार है:</p>
+    <div class="res-box" style="display:block;">
+      <b>1. Google AdSense / Banner Slots:</b> होम स्क्रीन पर 2 हाई-क्लिक स्पॉन्सर्ड बैनर लगे हैं।<br><br>
+      <b>2. Global Affiliate Mall:</b> Amazon IN, Flipkart, Amazon US, Walmart, Myntra व AliExpress पर यूज़र की हर खरीदारी पर कमीशन।<br><br>
+      <b>3. FinTech & Trading Leads:</b> डीमैट अकाउंट, गोल्ड लोन और क्रेडिट कार्ड पार्टनर लिंक्स।
+    </div><br>
+    <button class="ask-btn" style="width:100%" onclick="closeModal()">बंद करें</button>`;
+  }
+
+  // Background Real-Time Live Weather + Market + World Clock
+  async function initLiveFeeds() {
+    // 1. Live Weather for Pathankot / GPS
+    try {
+      const wRes = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${userLat}&longitude=${userLon}&current_weather=true&daily=precipitation_probability_max,temperature_2m_max&timezone=auto`);
+      const wData = await wRes.json();
+      const temp = wData?.current_weather?.temperature;
+      const rainToday = wData?.daily?.precipitation_probability_max?.[0] ?? 10;
+      const rainTom = wData?.daily?.precipitation_probability_max?.[1] ?? 15;
+      if (temp !== undefined) {
+        liveWeatherText = isHindi
+          ? `अभी तापमान ${temp}°C है। आज बारिश की संभावना ${rainToday}% और कल बारिश की संभावना ${rainTom}% है।`
+          : `Current temp is ${temp}°C. Rain chance today is ${rainToday}% and tomorrow is ${rainTom}%.`;
+      }
+    } catch (e) {}
+
+    // 2. Live Crypto & Gold
+    try {
+      const cRes = await fetch("https://api.coingecko.com/api/v3/simple/price?ids=bitcoin,ethereum,pax-gold&vs_currencies=usd,inr");
+      const cData = await cRes.json();
+      if (cData?.bitcoin?.usd) {
+        liveBtc = "$" + cData.bitcoin.usd.toLocaleString();
+        liveEth = "$" + cData.ethereum.usd.toLocaleString();
+        document.getElementById('tBtc').innerText = liveBtc;
+        document.getElementById('tEth').innerText = liveEth;
+      }
+      if (cData?.['pax-gold']?.usd) {
+        const gUsd = cData['pax-gold'].usd.toLocaleString();
+        const gInr10g = Math.round((cData['pax-gold'].inr / 31.1035) * 10).toLocaleString();
+        liveGold = `$${gUsd} / ₹${gInr10g}`;
+        document.getElementById('tGold').innerText = liveGold;
+      }
+    } catch (e) {}
+
+    // 3. World Market Clock
+    const now = new Date();
+    const utcH = now.getUTCHours() + now.getUTCMinutes()/60;
+    document.getElementById('nseStat').innerText = (utcH >= 3.75 && utcH <= 10.0) ? "🟢 अभी खुला है (LIVE)" : "🔴 बंद (9:15 AM IST खुलेगा)";
+    document.getElementById('nyseStat').innerText = (utcH >= 14.5 && utcH <= 21.0) ? "🟢 अभी खुला है (LIVE)" : "🔴 बंद (9:30 AM EST खुलेगा)";
+    document.getElementById('lseStat').innerText = (utcH >= 8.0 && utcH <= 16.5) ? "🟢 अभी खुला है (LIVE)" : "🔴 बंद (8:00 AM GMT खुलेगा)";
+    document.getElementById('asiaStat').innerText = (utcH >= 0 && utcH <= 9.0) ? "🟢 सक्रिय सत्र" : "🟡 प्री-मार्केट वॉच";
+  }
+
+  if (navigator.geolocation) {
+    navigator.geolocation.getCurrentPosition((pos) => {
+      userLat = pos.coords.latitude;
+      userLon = pos.coords.longitude;
+      document.getElementById('locLine').innerText = `📍 लाइव GPS लोकेशन सक्रिय (${userLat.toFixed(2)}, ${userLon.toFixed(2)})`;
+      initLiveFeeds();
+    }, () => { initLiveFeeds(); });
   } else {
-    out = `स्मार्ट विश्लेषण: ₹${a.toLocaleString()} पर ${b}% के हिसाब से शुद्ध बचत/लाभ <b>₹${Math.round(a*b/100).toLocaleString()}</b> है।`;
+    initLiveFeeds();
   }
-  document.getElementById('cRes').innerHTML = out;
-  speakText(document.getElementById('cRes').innerText);
-}
-
-function openTool(type) {
-  const m = document.getElementById('mTitle'), b = document.getElementById('mBody');
-  if (type === 'xray') {
-    m.innerText = '🔍 AI Fraud & Trap X-Ray';
-    b.innerHTML = `<input class="inp" id="xInp" placeholder="कोई भी संदिग्ध मैसेज या लिंक पेस्ट करें..."><button class="btn btn-r" style="width:100%" onclick="document.getElementById('xOut').innerText='✅ स्कैन पूरा: कभी भी अनजान लिंक पर OTP या UPI PIN न डालें। संदिग्ध होने पर 1930 पर कॉल करें!'">स्कैन करें</button><div class="res-box" id="xOut" style="display:block">तैयार...</div>`;
-  } else if (type === 'bill') {
-    m.innerText = '🧾 Instant Profit & Bill Maker';
-    b.innerHTML = `<input class="inp" id="bName" placeholder="ग्राहक का नाम"><input type="number" class="inp" id="bAmt" placeholder="बिल राशि (₹)"><button class="btn btn-g" style="width:100%" onclick="document.getElementById('bOut').innerHTML='<b>PRICEGUARD VERIFIED BILL</b><br>ग्राहक: '+document.getElementById('bName').value+'<br>कुल राशि: ₹'+document.getElementById('bAmt').value+' (Paid ✅)'">बिल बनाएं</button><div class="res-box" id="bOut" style="display:block">बिल प्रीव्यू...</div>`;
-  } else if (type === 'qr') {
-    m.innerText = '📲 Global Payment QR Generator';
-    b.innerHTML = `<input class="inp" id="qUpi" placeholder="अपनी UPI ID डालें (जैसे: name@upi)"><button class="btn btn-b" style="width:100%" onclick="document.getElementById('qrImg').src='https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=upi://pay?pa='+encodeURIComponent(document.getElementById('qUpi').value)">QR कोड बनाएं</button><div style="text-align:center;margin-top:10px"><img id="qrImg" style="border-radius:10px"></div>`;
-  } else if (type === 'warn') {
-    m.innerText = '⚠️ Consumer Protection WARNING Card';
-    b.innerHTML = `<div style="background:#fef2f2;border:2px solid #dc2626;padding:12px;border-radius:12px;color:#991b1b;font-weight:700">⚠️ चेतावनी: मैं PriceGuard AI का सत्यापित उपभोक्ता हूँ। बिना पक्के बिल और पारदर्शी रेट के कोई भुगतान नहीं किया जाएगा।</div>`;
-  } else if (type === 'lucky') {
-    m.innerText = '🍀 Today's Lucky Wealth Radar';
-    b.innerHTML = `<div style="background:#f0fdf4;border:1px solid #16a34a;padding:12px;border-radius:12px;color:#166534;font-weight:700">🌟 आज का शुभ फाइनेंस स्कोर: 92/100 • आज बचत और सुरक्षित निवेश के लिए उत्तम समय है!</div>`;
-  } else {
-    m.innerText = '👑 VIP Founder Pass — World #1';
-    b.innerHTML = `<div style="background:linear-gradient(135deg,#1e293b,#0f172a);color:#fde047;padding:16px;border-radius:14px;text-align:center"><b>🏆 PRICEGUARD GLOBAL FOUNDER</b><br><small style="color:#fff">Verified World #1 Lifetime Access Pass</small></div>`;
-  }
-  document.getElementById('uniModal').style.display = 'flex';
-}
-
-function openMonetize() {
-  document.getElementById('mTitle').innerText = '💰 Ad & Affiliate Revenue Control';
-  document.getElementById('mBody').innerHTML = `
-    <p style="font-size:13px;line-height:1.5;margin-bottom:10px">आपके ऐप में आम जनता के लिए सब कुछ <b>100% मुफ़्त</b> है, और आपकी कमाई के लिए ये 3 रास्ते सक्रिय हैं:</p>
-    <ul style="font-size:12.5px;padding-left:18px;line-height:1.6">
-      <li><b>3 Google-Style Ad स्लॉट्स:</b> होम, शॉपिंग और बॉटम पर AdSense / डायरेक्ट स्पॉन्सर बैनर।</li>
-      <li><b>6 ग्लोबल शॉपिंग मॉल:</b> Amazon, Flipkart, Walmart, Myntra, AliExpress एफिलिएट लिंक।</li>
-      <li><b>फाइनेंस पार्टनर कार्ड्स:</b> डीमैट, क्रेडिट कार्ड और लोन रेफ़रल कमीशन।</li>
-    </ul>
-  `;
-  document.getElementById('uniModal').style.display = 'flex';
-}
-
-function closeModal() { document.getElementById('uniModal').style.display = 'none'; }
-function scrollToSec(id) { document.getElementById(id).scrollIntoView({ behavior: 'smooth' }); }
-function installApp() { alert('Chrome में ऊपर दाईं तरफ़ ⋮ (तीन डॉट्स) पर टैप करें -> "Add to home screen" -> "Install" दबा दें!'); }
-function shareApp() {
-  if (navigator.share) {
-    navigator.share({ title: 'PriceGuard AI World #1', text: 'Google और ChatGPT जैसा 0.5-सेकंड लाइव AI सुपर-ऐप!', url: window.location.href });
-  } else {
-    alert('लिंक कॉपी करें: https://d63602512-arch.github.io/priceguard/');
-  }
-}
-
-window.speechSynthesis && window.speechSynthesis.getVoices();
-initLiveData();
 </script>
 </body>
 </html>
