@@ -2073,60 +2073,45 @@ url: window.location.href
     }, 600);
   });
   setTimeout(addApiKeyBtn, 800);
-  const topControl = document.createElement('div');
-  topControl.style.cssText = 'position:sticky;top:0;z-index:999999;background:#09111e;padding:8px 12px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #1e293b;gap:8px;';
-  topControl.innerHTML = '<button id="pg-force-lang" style="background:#0ea5e9;color:#fff;font-weight:800;border:none;padding:7px 14px;border-radius:20px;font-size:12px;cursor:pointer;">🌐 हिंदी / English</button><button id="pg-top-key" style="background:linear-gradient(135deg,#f59e0b,#d97706);color:#000;font-weight:800;border:none;padding:7px 14px;border-radius:20px;font-size:12px;cursor:pointer;">🔑 API Key लगाएं</button>';
-  document.body.prepend(topControl);
-
-  const extraDict = {
-    'Tap to Speak — 2-Way Voice AI': '🎙️ बोलकर पूछें — ऐप बोलकर जवाब देगा',
-    '2-WAY TALKING AI EDITION': '2-तरफ़ा बोलने वाला AI संस्करण',
-    'Verified App': 'सत्यापित ऐप',
-    'Suite': '⚡ सूट',
-    'X-Ray': '🔍 एक्स-रे',
-    'Crash Live': '📉 क्रैश लाइव',
-    'Vault': '💎 वॉल्ट',
-    'Stock Crash & Market Dip Radar': '📉 शेयर बाज़ार गिरावट रडार',
-    'Smart Credit & Pay Alert': '💳 स्मार्ट क्रेडिट व पे अलर्ट',
-    'Life-Hours Purchasing Meter': '⏳ जीवन-घंटे खरीद मीटर',
-    'AI Price Negotiator Pro': '🤖 AI भाव-तोल विशेषज्ञ',
-    'US Tip Split (18% Tip)': '🍽️ बिल और टिप बंटवारा',
-    '401(k) & Global Index Growth': '📈 ग्लोबल इंडेक्स व रिटायरमेंट ग्रोथ',
-    'Unit Price & Weight Optimizer': '⚖️ सही वज़न और दाम जाँच',
-    'Global Bullion & Tax Calculator': '🪙 सोना-चांदी व टैक्स कैलकुलेटर',
-    'Global Mortgage & Loan EMI': '🏦 होम लोन व EMI कैलकुलेटर',
-    'Live Global FX Converter ($ / € / £ / ₹)': '💱 लाइव करेंसी कन्वर्टर ($ / € / £ / ₹)',
+      '2026 GLOBAL LINK, QR & APK SCAM DETECTOR': '🔗 2026 ग्लोबल लिंक, QR और ऐप स्कैम डिटेक्टर',
+    'INSTALL PRICEGUARD GLOBAL AS MOBILE APP': '📲 PriceGuard Global को मोबाइल ऐप के रूप में इंस्टॉल करें',
+    'Install PriceGuard Global App (1-Click)': '⬇️ PriceGuard Global ऐप इंस्टॉल करें (1-क्लिक)',
+    'Open Demat Account': '📈 मुफ्त डीमैट खाता खोलें',
+    'Digital Gold Savings': '🪙 डिजिटल गोल्ड बचत (₹10 से शुरू)',
+    'Zero-Fee Credit Cards': '💳 ज़ीरो-फीस क्रेडिट कार्ड',
+    'International Transfer': '🌐 अंतर्राष्ट्रीय मनी ट्रांसफर',
+    'Share Free App on WhatsApp': '📲 WhatsApp पर मुफ्त ऐप शेयर करें',
+    'WORLD-FIRST:': 'विश्व में पहली बार:',
     'Home': 'होम',
     'Live FX': 'लाइव रेट',
     'Security': 'सुरक्षा',
     'Share App': 'ऐप शेयर करें'
   };
 
-  function runForceTranslate() {
+  function translateWholePage() {
     pgLang = (pgLang === 'en') ? 'hi' : 'en';
     const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null, false);
     let node;
     while (node = walker.nextNode()) {
-      const parent = node.parentElement;
-      if (!parent || parent.tagName === 'SCRIPT' || parent.tagName === 'STYLE') continue;
-      const raw = node.nodeValue.trim();
-      if (!raw) continue;
+      const p = node.parentElement;
+      if (!p || p.tagName === 'SCRIPT' || p.tagName === 'STYLE') continue;
+      let val = node.nodeValue;
+      if (!val || !val.trim()) continue;
       if (pgLang === 'hi') {
-        for (const [enKey, hiVal] of Object.entries(extraDict)) {
-          if (raw.includes(enKey)) {
-            if (!parent.getAttribute('data-orig-txt')) parent.setAttribute('data-orig-txt', node.nodeValue);
-            node.nodeValue = node.nodeValue.replace(enKey, hiVal);
-          }
+        if (!p.getAttribute('data-orig-full')) p.setAttribute('data-orig-full', val);
+        for (const [k, v] of Object.entries(fullDictHi)) {
+          if (val.includes(k)) val = val.replace(k, v);
         }
-      } else if (parent.getAttribute('data-orig-txt')) {
-        node.nodeValue = parent.getAttribute('data-orig-txt');
+        node.nodeValue = val;
+      } else if (p.getAttribute('data-orig-full')) {
+        node.nodeValue = p.getAttribute('data-orig-full');
       }
     }
     document.getElementById('pg-force-lang').innerText = (pgLang === 'hi') ? '🌐 Switch to English' : '🌐 हिंदी में बदलें';
     pgSpeakNow(pgLang === 'hi' ? 'हिंदी भाषा चालू हो गई है। अब पूरा ऐप हिंदी में दिखेगा और बोलेगा।' : 'English language is active now.');
   }
 
-  document.getElementById('pg-force-lang').onclick = runForceTranslate;
+  document.getElementById('pg-force-lang').onclick = translateWholePage;
   document.getElementById('pg-top-key').onclick = function() {
     const curr = localStorage.getItem('pg_gemini_key') || '';
     const k = prompt('अपनी Gemini API Key यहाँ पेस्ट करें (Paste Gemini API Key):', curr);
@@ -2137,8 +2122,10 @@ url: window.location.href
       pgSpeakNow('ए पी आई चाबी सेव हो गई है। अब असली लाइव ए आई चालू है।');
     }
   };
-       
-        })();
+})();
+</script>
+</body>
+</html>
 </script>
 </body>
 </html>
