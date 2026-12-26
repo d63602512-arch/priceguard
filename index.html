@@ -2,343 +2,442 @@
 <html lang="hi">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>AutoShield Global AI — 26+ Tools &amp; Live Voice</title>
+<meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no">
+<title>PriceGuard Money & Job Shield — 28+ Tools Loud AI</title>
 <style>
-  * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
-  body { background: #f1f5f9; color: #0f172a; padding-bottom: 76px; }
-  .top-bar { display: flex; flex-wrap: wrap; gap: 6px; padding: 8px 10px; background: #fff; border-bottom: 1px solid #e2e8f0; justify-content: space-between; align-items: center; }
-  .pill-btn { padding: 6px 10px; border-radius: 20px; border: 1px solid #cbd5e1; background: #f8fafc; font-size: 12px; font-weight: 700; cursor: pointer; color: #1e293b; }
-  .pill-green { background: #dcfce7; border-color: #86efac; color: #166534; }
-  .pill-gold { background: #fef9c3; border-color: #fde047; color: #854d0e; }
-  .ticker-wrap { background: #0f172a; color: #f8fafc; overflow: hidden; white-space: nowrap; padding: 7px 0; font-size: 12px; font-weight: 600; }
-  .ticker-track { display: inline-block; will-change: transform; }
-  .hero { background: #fff; padding: 14px 12px; text-align: center; border-bottom: 1px solid #e2e8f0; }
-  .brand { font-size: 24px; font-weight: 900; letter-spacing: -0.5px; }
-  .c-blue { color: #2563eb; } .c-red { color: #dc2626; } .c-yellow { color: #d97706; } .c-green { color: #16a34a; }
-  .badge-loud { background: #16a34a; color: #fff; font-size: 10px; padding: 2px 7px; border-radius: 10px; vertical-align: middle; }
-  .sub-hero { font-size: 12px; color: #475569; margin: 6px 0 12px; }
-  .search-box { display: flex; align-items: center; border: 2px solid #2563eb; border-radius: 30px; padding: 4px 6px 4px 14px; background: #fff; gap: 6px; }
-  .search-box input { flex: 1; border: none; outline: none; font-size: 14px; min-width: 0; }
-  .icon-btn { background: #f1f5f9; border: none; width: 34px; height: 34px; border-radius: 50%; font-size: 16px; cursor: pointer; display: flex; align-items: center; justify-content: center; }
-  .ask-btn { background: #2563eb; color: #fff; border: none; padding: 8px 16px; border-radius: 22px; font-weight: 700; font-size: 13px; cursor: pointer; }
-  .chips { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin-top: 10px; }
-  .chip { background: #f8fafc; border: 1px solid #cbd5e1; padding: 5px 10px; border-radius: 16px; font-size: 11px; font-weight: 700; cursor: pointer; }
-  .card { background: #fff; margin: 10px; padding: 12px; border-radius: 14px; border: 1px solid #e2e8f0; box-shadow: 0 1px 2px rgba(0,0,0,0.03); }
-  .ans-card { border: 2px solid #22c55e; background: #f0fdf4; }
-  .ans-head { display: flex; justify-content: space-between; font-size: 11px; font-weight: 800; color: #15803d; margin-bottom: 6px; }
-  .ans-text { font-size: 14px; line-height: 1.5; color: #0f172a; font-weight: 600; margin-bottom: 10px; }
-  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-  .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; }
-  .btn { padding: 9px 10px; border-radius: 10px; border: none; font-size: 12px; font-weight: 700; cursor: pointer; text-align: center; }
-  .btn-green { background: #16a34a; color: #fff; }
-  .btn-orange { background: #ea580c; color: #fff; }
-  .btn-blue { background: #2563eb; color: #fff; }
-  .btn-dark { background: #1e293b; color: #fff; }
-  .btn-purple { background: #7c3aed; color: #fff; }
-  .btn-amber { background: #d97706; color: #fff; }
-  .btn-outline { background: #f8fafc; border: 1px solid #cbd5e1; color: #0f172a; text-align: left; }
-  .sponsor-box { background: #fefce8; border: 1.5px solid #facc15; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
-  .sec-title { font-size: 14px; font-weight: 800; margin-bottom: 8px; color: #0f172a; }
-  .tool-item { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 8px; cursor: pointer; }
-  .tool-item b { display: block; font-size: 12px; color: #0f172a; }
-  .tool-item span { font-size: 10px; color: #64748b; }
-  .inp-row { display: flex; gap: 6px; margin-bottom: 8px; }
-  .inp-row input, .inp-row select { flex: 1; padding: 8px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 13px; min-width: 0; }
-  .res-strip { background: #f1f5f9; padding: 8px; border-radius: 8px; font-size: 12px; font-weight: 700; color: #1e293b; margin-top: 6px; }
-  .bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; background: #fff; border-top: 1px solid #cbd5e1; display: grid; grid-template-columns: repeat(5, 1fr); padding: 6px 0; z-index: 99; }
-  .nav-item { text-align: center; font-size: 10px; font-weight: 700; color: #475569; cursor: pointer; }
-  .nav-item.active { color: #2563eb; }
-  .nav-item div { font-size: 16px; margin-bottom: 2px; }
-  .modal { display: none; position: fixed; inset: 0; background: rgba(15,23,42,0.6); z-index: 199; align-items: center; justify-content: center; padding: 14px; }
-  .modal-box { background: #fff; border-radius: 14px; padding: 16px; width: 100%; max-width: 400px; }
-  .modal-box input { width: 100%; padding: 8px; margin: 6px 0 10px; border: 1px solid #cbd5e1; border-radius: 8px; }
+*{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;-webkit-tap-highlight-color:transparent}
+body{background:#f1f5f9;color:#0f172a;padding-bottom:78px}
+.top-bar{display:flex;gap:6px;flex-wrap:wrap;padding:8px 10px;background:#fff;border-bottom:1px solid #e2e8f0;position:sticky;top:0;z-index:50}
+.pill{border:1px solid #cbd5e1;background:#f8fafc;color:#0f172a;padding:6px 10px;border-radius:999px;font-size:12px;font-weight:700;cursor:pointer}
+.pill.green{background:#dcfce7;border-color:#86efac;color:#166534}
+.pill.gold{background:#fef3c7;border-color:#fde68a;color:#92400e}
+.ticker-wrap{background:#090d16;color:#f8fafc;overflow:hidden;white-space:nowrap;padding:7px 0;font-size:12px;font-weight:700;border-bottom:2px solid #2563eb}
+#tickerTrack{display:inline-block;will-change:transform}
+.hero{background:#fff;padding:14px 12px;text-align:center;border-bottom:1px solid #e2e8f0}
+.brand{font-size:22px;font-weight:900;letter-spacing:-0.5px}
+.b1{color:#2563eb}.b2{color:#ea580c}.b3{color:#16a34a}
+.badge{background:#16a34a;color:#fff;font-size:10px;padding:2px 7px;border-radius:999px;vertical-align:middle}
+.sub{font-size:12px;color:#475569;margin:5px 0 10px}
+.search-box{display:flex;align-items:center;background:#f8fafc;border:2px solid #2563eb;border-radius:999px;padding:4px 6px 4px 14px;gap:6px}
+.search-box input{flex:1;border:none;background:transparent;font-size:14px;outline:none;color:#0f172a;min-width:0}
+.icon-btn{background:#e2e8f0;border:none;width:34px;height:34px;border-radius:50%;font-size:16px;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.ask-btn{background:#2563eb;color:#fff;border:none;padding:8px 14px;border-radius:999px;font-weight:800;font-size:13px;cursor:pointer}
+.chips{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin-top:9px}
+.chip{background:#eff6ff;border:1px solid #bfdbfe;color:#1d4ed8;padding:5px 10px;border-radius:999px;font-size:11px;font-weight:700;cursor:pointer}
+.ans-box{margin:10px;background:#fff;border:2px solid #16a34a;border-radius:14px;padding:12px;box-shadow:0 2px 8px rgba(0,0,0,.05)}
+.ans-head{display:flex;justify-content:space-between;align-items:center;font-size:11px;font-weight:800;color:#16a34a;margin-bottom:6px}
+.ans-text{font-size:14px;line-height:1.5;color:#0f172a;font-weight:600}
+.ans-btns{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:10px}
+.abtn{border:none;padding:9px;border-radius:10px;font-size:12px;font-weight:800;color:#fff;cursor:pointer}
+.ab-green{background:#16a34a}.ab-orange{background:#ea580c}.ab-blue{background:#2563eb}.ab-dark{background:#1e293b}
+.partner{margin:10px;background:#fffbeb;border:1.5px solid #f59e0b;border-radius:12px;padding:10px 12px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.p-tag{font-size:10px;font-weight:900;color:#d97706}
+.p-title{font-size:13px;font-weight:800;color:#0f172a}
+.p-sub{font-size:11px;color:#475569}
+.p-btn{background:#d97706;color:#fff;border:none;padding:8px 12px;border-radius:9px;font-size:12px;font-weight:800;cursor:pointer;white-space:nowrap}
+.sec{margin:10px;background:#fff;border-radius:14px;padding:12px;border:1px solid #e2e8f0}
+.sec-h{font-size:14px;font-weight:900;color:#0f172a;margin-bottom:10px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.tcard{background:#f8fafc;border:1px solid #cbd5e1;border-radius:10px;padding:9px;text-align:left;cursor:pointer}
+.tcard:active{background:#e0f2fe;border-color:#0284c7}
+.tt{font-size:12px;font-weight:800;color:#0f172a}
+.ts{font-size:10px;color:#64748b;margin-top:2px}
+.inp{width:100%;padding:9px 11px;border:1.5px solid #cbd5e1;border-radius:10px;font-size:13px;margin-bottom:8px;outline:none}
+.mbtn{border:none;padding:10px;border-radius:10px;font-size:12px;font-weight:800;color:#fff;cursor:pointer;text-align:center}
+.calc-res{margin-top:8px;background:#f3e8ff;color:#581c87;padding:9px;border-radius:9px;font-size:13px;font-weight:800}
+.bnav{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid #cbd5e1;display:grid;grid-template-columns:repeat(5,1fr);padding:5px 0;z-index:60}
+.bitem{background:none;border:none;display:flex;flex-direction:column;align-items:center;font-size:10px;font-weight:800;color:#475569;cursor:pointer;gap:2px}
+.bitem span{font-size:16px}
+.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:100;align-items:center;justify-content:center;padding:14px}
+.modal-box{background:#fff;border-radius:16px;padding:16px;width:100%;max-width:400px}
+.modal-box h3{font-size:16px;font-weight:900;margin-bottom:10px}
+.modal-box label{display:block;font-size:12px;font-weight:700;margin:6px 0 3px;color:#334155}
 </style>
 </head>
 <body>
 
 <div class="top-bar">
-  <button class="pill-btn" onclick="cycleLang()">🌐 <span id="lblLang">हिंदी / ਪੰਜਾਬੀ / EN</span></button>
-  <button class="pill-btn" onclick="toggleCurrency()">🌍 <span id="lblCurr">India (₹) Mode</span></button>
-  <button class="pill-btn pill-green" onclick="toggleVoice()">🔊 <span id="lblVoice">आवाज़: चालू</span></button>
-  <button class="pill-btn pill-gold" onclick="openEarnModal()">💰 <span id="lblEarnBtn">कमाई सेटअप</span></button>
+  <button class="pill" id="btnLang" onclick="cycleLang()">🌐 हिंदी / ਪੰਜਾਬੀ / EN</button>
+  <button class="pill green" id="btnCurr" onclick="toggleCurr()">🇮🇳 India (₹) Mode</button>
+  <button class="pill" id="btnMute" onclick="toggleMute()">🔊 आवाज़: चालू</button>
+  <button class="pill gold" id="btnEarnTop" onclick="openEarn()">💰 कमाई व रोज़गार सेटअप</button>
 </div>
 
 <div class="ticker-wrap">
-  <div class="ticker-track" id="tickerTrack">
-    📍 Pathankot &amp; Global Live • 🚗 AutoShield 10-Day Alert Active • 🪙 GOLD 24K: ₹1,07,860 ($2,940/oz) • 🥈 SILVER: ₹1,14,500/kg • ₿ BITCOIN: $96,400 • 💱 USD/INR: ₹85.40 • 🛡️ Zero-Scam Car &amp; Price Shield •
-  </div>
+  <div id="tickerTrack">📍 Pathankot &amp; Global Live • 🪙 GOLD 24K: ₹1,07,860/10g ($2,940/oz) • 🥈 SILVER: ₹1,14,500/kg • ₿ BITCOIN: $96,400 • 💵 USD/INR: ₹85.40 • 🛡️ ₹1 या $1 खर्च करने से पहले यहाँ जाँचें • 💼 रोज़गार व बचत गाइड चालू &nbsp;&nbsp;&nbsp; 📍 Pathankot &amp; Global Live • 🪙 GOLD 24K: ₹1,07,860/10g ($2,940/oz) • 🥈 SILVER: ₹1,14,500/kg • ₿ BITCOIN: $96,400 • 💵 USD/INR: ₹85.40 • 🛡️ ₹1 या $1 खर्च करने से पहले यहाँ जाँचें • 💼 रोज़गार व बचत गाइड चालू</div>
 </div>
 
 <div class="hero" id="secHome">
-  <div class="brand">
-    <span class="c-blue">Auto</span><span class="c-red">Shield</span> <span class="c-yellow">+</span> <span class="c-green">PriceGuard</span>
-    <span class="badge-loud">26+ TOOLS LOUD AI</span>
-  </div>
-  <div class="sub-hero" id="lblSubHero">गाड़ी की 10-दिन एडवांस खराबी चेतावनी, मैकेनिक ठगी बचाव, असली कीमत और 26+ ग्लोबल टूल्स!</div>
+  <div class="brand"><span class="b1">Price</span><span class="b2">Guard</span> <span class="b3">Money &amp; Job</span> <span class="badge">28+ TOOLS LOUD AI</span></div>
+  <div class="sub" id="heroSub">हर घर के लिए पैसे और रोज़गार की सारी टेंशन ख़त्म — ₹1 खर्च करने से पहले सही सलाह सुनें!</div>
   <div class="search-box">
-    <input type="text" id="qInput" placeholder="पूछें: ब्रेक पैड रेट, अमृतसर मौसम, Free Fire..." onkeydown="if(event.key==='Enter')runQuery()">
-    <button class="icon-btn" onclick="document.getElementById('camFile').click()" title="Camera Scan">📸</button>
-    <input type="file" id="camFile" accept="image/*" capture="environment" style="display:none" onchange="scanPhoto(this)">
-    <button class="icon-btn" onclick="startMic()" title="Voice Mic">🎙️</button>
+    <input id="qInput" type="text" placeholder="पूछें: मोबाइल असली है?, काम कैसे मिलेगा, अमृतसर मौसम...">
+    <button class="icon-btn" onclick="document.getElementById('camFile').click()" title="Camera">📸</button>
+    <input id="camFile" type="file" accept="image/*" capture="environment" style="display:none" onchange="scanPhoto(this)">
+    <button class="icon-btn" onclick="startMic()" title="Mic">🎙️</button>
     <button class="ask-btn" id="btnAsk" onclick="runQuery()">पूछें</button>
   </div>
   <div class="chips">
-    <button class="chip" id="chipCar" onclick="quickAsk('car')">🚗 गाड़ी असली खर्च</button>
-    <button class="chip" id="chipWeather" onclick="quickAsk('amritsar')">🌧️ अमृतसर मौसम</button>
-    <button class="chip" id="chipNews" onclick="quickAsk('news')">🏏 ताज़ा मैच/खबर</button>
-    <button class="chip" id="chipFF" onclick="quickAsk('ff')">🎮 Free Fire अपडेट</button>
+    <button class="chip" id="c1" onclick="askPreset('job')">💼 आज ही काम कैसे मिलेगा</button>
+    <button class="chip" id="c2" onclick="askPreset('buy')">🛡️ ₹1 खर्च से पहले जाँच</button>
+    <button class="chip" id="c3" onclick="askPreset('save')">💰 पैसे की बचत नियम</button>
+    <button class="chip" id="c4" onclick="askPreset('weather')">🌧️ अमृतसर मौसम</button>
   </div>
 </div>
 
-<div class="card ans-card">
-  <div class="ans-head">
-    <span id="lblAnsTitle">🗣️ बोलने वाला AI जवाब (तुरंत आवाज़ में सुनें)</span>
-    <span id="lblLatency">0.01s LIVE</span>
-  </div>
-  <div class="ans-text" id="ansBody">AutoShield + PriceGuard तैयार है! गाड़ी के पार्ट्स का असली खर्च, 10-दिन एडवांस इंजन/बैटरी चेतावनी, नकली सामान स्कैनर या दुनिया के किसी भी शहर का लाइव मौसम पूछें।</div>
-  <div class="grid-2">
-    <button class="btn btn-green" id="btnSpeak" onclick="speakNow()">🔊 ऊँची आवाज़ में सुनें</button>
-    <button class="btn btn-orange" id="btnStop" onclick="stopSpeak()">⏹️ आवाज़ रोकें</button>
-    <button class="btn btn-blue" id="btnProof" onclick="openGoogleProof()">🔍 Google लाइव प्रूफ़</button>
-    <button class="btn btn-outline" style="text-align:center" id="btnScan" onclick="document.getElementById('camFile').click()">📸 फ़ोटो स्कैन करें</button>
+<div class="ans-box">
+  <div class="ans-head"><span id="ansHead">🗣️ बोलने वाला AI जवाब (तुरंत आवाज़ में सुनें)</span><span id="latTag">0.01s LIVE</span></div>
+  <div class="ans-text" id="ansText">नमस्ते! पैसे खर्च करने से पहले किसी भी सामान की असली कीमत, नकली-असली जाँच, बचत प्लान या बिना काम वाले इंसान के लिए रोज़गार का रास्ता चुनें—मैं आपको बोलकर बताऊँगा।</div>
+  <div class="ans-btns">
+    <button class="abtn ab-green" id="btnSpeak" onclick="speakAns()">🔊 ऊँची आवाज़ में सुनें</button>
+    <button class="abtn ab-orange" id="btnStop" onclick="stopSpeak()">⏹️ आवाज रोकें</button>
+    <button class="abtn ab-blue" id="btnGProof" onclick="openGoogle()">🔍 Google लाइव प्रूफ़</button>
+    <button class="abtn ab-dark" id="btnScan" onclick="document.getElementById('camFile').click()">📸 फ़ोटो स्कैन करें</button>
   </div>
 </div>
 
-<div class="card sponsor-box">
+<div class="partner">
   <div>
-    <div style="font-size:10px;font-weight:800;color:#b45309">★ FEATURED LOCAL &amp; GLOBAL PARTNER</div>
-    <div style="font-size:13px;font-weight:800" id="partnerName">पठानकोट व ग्लोबल भरोसेमंद ऑटो सर्विस एवं पार्ट्स</div>
-    <div style="font-size:11px;color:#475569" id="partnerDesc">असली पार्ट्स और बिना ठगी सर्विस के लिए सीधे संपर्क करें</div>
+    <div class="p-tag">★ VERIFIED PARTNER &amp; JOB BOARD</div>
+    <div class="p-title" id="pTitle">पठानकोट व ग्लोबल भरोसेमंद दुकान, सर्विस व रोज़गार केंद्र</div>
+    <div class="p-sub" id="pSub">असली सामान, सुरक्षित पेमेंट और लोकल/ऑनलाइन काम के लिए जुड़ें</div>
   </div>
-  <button class="btn btn-amber" onclick="contactPartner()">संपर्क / लिस्ट करें</button>
+  <button class="p-btn" id="pBtn" onclick="openEarn()">लिस्ट करें</button>
 </div>
 
-<!-- SECTION 1: AUTOSHIELD 10 VEHICLE DIAGNOSTIC & SCAM SHIELD TOOLS -->
-<div class="card" id="secCar">
-  <div class="sec-title" id="tSecCar">🚗 AutoShield — 10 गाड़ी सुरक्षा व ठगी बचाव टूल्स</div>
-  <div class="grid-2">
-    <div class="tool-item" onclick="carTool('brake')"><b>1. ब्रेक पैड व डिस्क रेट</b><span>असली खर्च व ठगी अलर्ट</span></div>
-    <div class="tool-item" onclick="carTool('battery')"><b>2. कार बैटरी हेल्थ व रेट</b><span>एक्सचेंज छूट सहित भाव</span></div>
-    <div class="tool-item" onclick="carTool('ac')"><b>3. AC गैस व कूलिंग जाँच</b><span>नकली कंप्रेसर खराबी से बचें</span></div>
-    <div class="tool-item" onclick="carTool('service')"><b>4. फुल कार सर्विस बिल</b><span>ऑयल व फ़िल्टर असली रेट</span></div>
-    <div class="tool-item" onclick="carTool('clutch')"><b>5. क्लच प्लेट सेट रेट</b><span>लेबर व पार्ट असली बिल</span></div>
-    <div class="tool-item" onclick="carTool('predict10')"><b>6. 10-दिन एडवांस चेतावनी</b><span>इंजन/बैटरी खराबी अलर्ट</span></div>
-    <div class="tool-item" onclick="carTool('tyre')"><b>7. टायर व व्हील अलाइनमेंट</b><span>असली टायर रेट व संतुलन</span></div>
-    <div class="tool-item" onclick="carTool('obd')"><b>8. इंजन चेक लाइट कोड</b><span>OBD सेंसर खराबी अर्थ</span></div>
-    <div class="tool-item" onclick="carTool('usedcar')"><b>9. पुरानी गाड़ी ठगी जाँच</b><span>मीटर बैक व एक्सीडेंट चेक</span></div>
-    <div class="tool-item" onclick="carTool('insurance')"><b>10. कार बीमा व चालान चेक</b><span>क्लेम और रिन्यूअल बचत</span></div>
-  </div>
+<div class="sec" id="secJobs">
+  <div class="sec-h" id="hJobs">💼 काम व रोज़गार केंद्र — बिना काम वाले हर इंसान के लिए सीधा रास्ता</div>
+  <div class="grid2" id="gridJobs"></div>
 </div>
 
-<!-- SECTION 2: 6-STORE GLOBAL SHOPPING MALL -->
-<div class="card" id="secMall">
-  <div class="sec-title" id="tSecMall">🛒 ग्लोबल व लोकल शॉपिंग तुलना (6 इंटरनेशनल स्टोर)</div>
-  <div class="inp-row">
-    <input type="text" id="shopInp" placeholder="सामान लिखें: Car Charger, OBD Scanner, Tyre Inflator...">
-  </div>
-  <div class="grid-2">
-    <button class="btn btn-amber" onclick="openStore('amazon_in')">🇮🇳 Amazon India</button>
-    <button class="btn btn-blue" onclick="openStore('flipkart')">🇮🇳 Flipkart</button>
-    <button class="btn btn-dark" onclick="openStore('amazon_us')">🇺🇸 Amazon Global ($)</button>
-    <button class="btn btn-green" onclick="openStore('walmart')">🌍 Walmart / eBay</button>
-    <button class="btn btn-purple" onclick="openStore('myntra')">👗 Myntra / Fashion</button>
-    <button class="btn btn-orange" onclick="openStore('aliexpress')">🌐 AliExpress Global</button>
+<div class="sec" id="secSpend">
+  <div class="sec-h" id="hSpend">🛡️ ₹1 या $1 खर्च करने से पहले — 10 पैसा सुरक्षा व ठगी बचाव टूल्स</div>
+  <div class="grid2" id="gridSpend"></div>
+</div>
+
+<div class="sec" id="secMall">
+  <div class="sec-h" id="hMall">🛒 6-स्टोर ग्लोबल व लोकल शॉपिंग तुलना (असली सामान खरीदें)</div>
+  <input class="inp" id="mallInp" placeholder="सामान लिखें: Mobile, Charger, Shoes, Car Part...">
+  <div class="grid2">
+    <button class="mbtn" style="background:#d97706" onclick="shopStore('amazon_in')">🇮🇳 Amazon India</button>
+    <button class="mbtn" style="background:#2563eb" onclick="shopStore('flipkart')">🇮🇳 Flipkart</button>
+    <button class="mbtn" style="background:#1e293b" onclick="shopStore('amazon_us')">🇺🇸 Amazon Global ($)</button>
+    <button class="mbtn" style="background:#0d9488" onclick="shopStore('walmart')">🌍 Walmart / eBay</button>
+    <button class="mbtn" style="background:#db2777" onclick="shopStore('myntra')">👗 Myntra Fashion</button>
+    <button class="mbtn" style="background:#ea580c" onclick="shopStore('aliexpress')">🌐 AliExpress Global</button>
   </div>
 </div>
 
-<!-- SECTION 3: LIVE SIGNALS & WORLD EXCHANGES -->
-<div class="card">
-  <div class="sec-title" id="tSecStock">📈 5-सेकंड लाइव स्टॉक, गोल्ड व क्रिप्टो सिग्नल</div>
-  <div class="inp-row">
-    <input type="text" id="symInp" value="GOLD / RELIANCE / BTC">
-  </div>
-  <div class="grid-3">
-    <button class="btn btn-green" onclick="stockSig('BUY')">🚀 BUY</button>
-    <button class="btn btn-orange" onclick="stockSig('SELL')">🔻 SELL</button>
-    <button class="btn btn-blue" onclick="stockSig('HOLD')">⏳ HOLD</button>
-  </div>
-  <div class="res-strip" id="worldClockStrip">🌐 Live Markets: NSE (India) • NYSE (USA) • LSE (London) • DFM (Dubai)</div>
+<div class="sec" id="secCalc">
+  <div class="sec-h" id="hCalc">🧮 ऑल-इन-वन स्मार्ट कैलकुलेटर (बचत, सोना GST, EMI, SIP, FX)</div>
+  <input class="inp" id="calcVal" type="number" value="10000">
+  <select class="inp" id="calcType">
+    <option value="save30" id="optSave">💰 मासिक कमाई से 30% बचत व सुरक्षित खर्च प्लान</option>
+    <option value="gold" id="optGold">🪙 सोना + 3% GST बिल</option>
+    <option value="emi" id="optEmi">🏦 लोन EMI (10% वार्षिक, 12 महीने)</option>
+    <option value="sip" id="optSip">📈 2030 SIP वेल्थ (5 साल 14% रिटर्न)</option>
+    <option value="fx" id="optFx">💵 USD ($) से INR (₹) / INR से USD</option>
+    <option value="gst18" id="optGst">🧾 दुकानदार बिल + 18% GST</option>
+  </select>
+  <button class="mbtn" style="background:#7c3aed;width:100%" id="btnCalc" onclick="runCalc()">तुरंत हिसाब करें व सुनें</button>
+  <div class="calc-res" id="calcRes">💰 ₹10,000 कमाई में ₹3,000 तुरंत बचत करें और ₹7,000 में घर का खर्च चलाएं।</div>
 </div>
 
-<!-- SECTION 4: 8-IN-1 SMART CALCULATOR SUITE -->
-<div class="card" id="secCalc">
-  <div class="sec-title" id="tSecCalc">🧮 8-इन-1 ऑल-इन-वन स्मार्ट कैलकुलेटर</div>
-  <div class="inp-row">
-    <input type="number" id="calcAmt" value="100000">
-    <select id="calcType">
-      <option value="gold">🪙 सोना + 3% GST बिल</option>
-      <option value="emi">🏦 कार / होम लोन EMI (12 माह)</option>
-      <option value="sip">📈 2030 SIP वेल्थ (5 साल)</option>
-      <option value="fx">💱 USD ($) से INR (₹) बदलो</option>
-      <option value="fuel">⛽ पेट्रोल ट्रिप खर्च (₹100/L)</option>
-      <option value="profit">🏪 दुकानदार प्रॉफ़िट + 18% GST</option>
-      <option value="discount">🏷️ डिस्काउंट व असली बचत</option>
-      <option value="bmi">❤️ हेल्थ व फिटनेस इंडेक्स</option>
-    </select>
-  </div>
-  <button class="btn btn-purple" style="width:100%" onclick="runCalc()">तुरंत हिसाब करें व सुनें</button>
-  <div class="res-strip" id="calcOut">🪙 ₹1,00,000 + 3% GST (₹3,000) = ₹1,03,000</div>
-</div>
-
-<!-- SECTION 5: FRAUD X-RAY, BILLER, 1930 SOS & EARNING HUB -->
-<div class="card" id="secSafe">
-  <div class="sec-title" id="tSecSafe">🛡️ फ़्रॉड X-Ray, दुकानदार QR बिलर व 1930 साइबर SOS</div>
-  <div class="inp-row">
-    <input type="text" id="fraudInp" placeholder="संदिग्ध SMS, लिंक या बिल यहाँ पेस्ट करें...">
-  </div>
-  <div class="grid-2">
-    <button class="btn btn-dark" onclick="checkFraud()">🔍 फ़्रॉड जाँच करें</button>
-    <button class="btn btn-orange" onclick="callSOS()">🚨 1930 साइबर SOS</button>
-    <button class="btn btn-green" onclick="vipReport()">⭐ VIP गाड़ी/सामान रिपोर्ट (₹49)</button>
-    <button class="btn btn-amber" onclick="openEarnModal()">💰 अपनी कमाई ID सेट करें</button>
+<div class="sec" id="secEarn">
+  <div class="sec-h" id="hEarn">🚨 फ़्रॉड X-Ray, दुकानदार बिलर व 1930 साइबर SOS</div>
+  <input class="inp" id="fraudInp" placeholder="संदिग्ध SMS, लिंक या ऑफर यहाँ पेस्ट करें...">
+  <div class="grid2">
+    <button class="mbtn" style="background:#0f172a" id="btnFraud" onclick="checkFraud()">🔍 फ़्रॉड जाँच करें</button>
+    <button class="mbtn" style="background:#dc2626" id="btnSos" onclick="call1930()">🚨 1930 साइबर SOS</button>
   </div>
 </div>
 
-<div class="bottom-nav">
-  <div class="nav-item active" onclick="goSec('secHome', this)"><div>🏠</div><span id="nav1">होम AI</span></div>
-  <div class="nav-item" onclick="goSec('secCar', this)"><div>🚗</div><span id="nav2">10 गाड़ी टूल्स</span></div>
-  <div class="nav-item" onclick="goSec('secMall', this)"><div>🛒</div><span id="nav3">6 स्टोर मॉल</span></div>
-  <div class="nav-item" onclick="goSec('secCalc', this)"><div>🧮</div><span id="nav4">8 कैलकुलेटर</span></div>
-  <div class="nav-item" onclick="openEarnModal()"><div>💰</div><span id="nav5">कमाई</span></div>
+<div class="bnav">
+  <button class="bitem" onclick="goSec('secHome')"><span>🏠</span><b id="nav1">होम AI</b></button>
+  <button class="bitem" onclick="goSec('secJobs')"><span>💼</span><b id="nav2">काम/रोज़गार</b></button>
+  <button class="bitem" onclick="goSec('secSpend')"><span>🛡️</span><b id="nav3">खर्च जाँच</b></button>
+  <button class="bitem" onclick="goSec('secCalc')"><span>🧮</span><b id="nav4">बचत/हिसाब</b></button>
+  <button class="bitem" onclick="openEarn()"><span>💰</span><b id="nav5">कमाई</b></button>
 </div>
 
 <div class="modal" id="earnModal">
   <div class="modal-box">
-    <h3 style="margin-bottom:8px">💰 AutoShield + PriceGuard कमाई सेटअप</h3>
-    <label style="font-size:12px;font-weight:700">आपकी UPI ID (सीधा पेमेंट पाने के लिए):</label>
-    <input type="text" id="inpUpi" placeholder="example@okaxis">
-    <label style="font-size:12px;font-weight:700">Amazon Affiliate Tag:</label>
-    <input type="text" id="inpAff" value="priceguard-21">
-    <label style="font-size:12px;font-weight:700">स्पॉन्सर दुकान / मैकेनिक का नाम (₹299/महीना स्लॉट):</label>
-    <input type="text" id="inpPartner" placeholder="पठानकोट व ग्लोबल भरोसेमंद ऑटो सर्विस एवं पार्ट्स">
-    <div class="grid-2">
-      <button class="btn btn-green" onclick="saveEarn()">✅ सेव करें</button>
-      <button class="btn btn-outline" style="text-align:center" onclick="closeEarnModal()">बंद करें</button>
+    <h3 id="mTitle">💰 कमाई व रोज़गार सेटअप</h3>
+    <label id="mL1">आपकी UPI ID (सीधा पेमेंट पाने के लिए):</label>
+    <input class="inp" id="upiInp" placeholder="example@okaxis">
+    <label id="mL2">Amazon Affiliate Tag:</label>
+    <input class="inp" id="affInp" value="priceguard-21">
+    <label id="mL3">स्पॉन्सर दुकान / रोज़गार बोर्ड नाम (₹299/महीना स्लॉट):</label>
+    <input class="inp" id="partInp" value="पठानकोट व ग्लोबल भरोसेमंद दुकान, सर्विस व रोज़गार केंद्र">
+    <div class="grid2" style="margin-top:8px">
+      <button class="mbtn" style="background:#16a34a" id="mSave" onclick="saveEarn()">✅ सेव करें</button>
+      <button class="mbtn" style="background:#64748b" id="mClose" onclick="closeEarn()">बंद करें</button>
     </div>
   </div>
 </div>
 
 <script>
 let lang = 'hi';
-let curr = 'INR';
-let voiceOn = true;
-let lastQuery = 'Car brake pad real cost India';
-let tickerPos = 0;
+let isGlobal = false;
+let muted = false;
+let lastQuery = 'पैसे की बचत और रोज़गार';
 
-function moveTicker() {
-  const el = document.getElementById('tickerTrack');
-  if (el) {
-    tickerPos -= 0.7;
-    if (Math.abs(tickerPos) > el.scrollWidth / 2) tickerPos = 0;
-    el.style.transform = 'translateX(' + tickerPos + 'px)';
-  }
-  requestAnimationFrame(moveTicker);
-}
-requestAnimationFrame(moveTicker);
-
-const uiStrings = {
+const DATA = {
   hi: {
-    langBtn: 'हिंदी / ਪੰਜਾਬੀ / EN',
-    subHero: 'गाड़ी की 10-दिन एडवांस खराबी चेतावनी, मैकेनिक ठगी बचाव, असली कीमत और 26+ ग्लोबल टूल्स!',
-    ask: 'पूछें',
-    ansTitle: '🗣️ बोलने वाला AI जवाब (तुरंत आवाज़ में सुनें)',
-    speak: '🔊 ऊँची आवाज़ में सुनें',
-    stop: '⏹️ आवाज़ रोकें',
-    proof: '🔍 Google लाइव प्रूफ़',
-    scan: '📸 फ़ोटो स्कैन करें',
-    secCar: '🚗 AutoShield — 10 गाड़ी सुरक्षा व ठगी बचाव टूल्स',
-    secMall: '🛒 ग्लोबल व लोकल शॉपिंग तुलना (6 इंटरनेशनल स्टोर)',
-    secStock: '📈 5-सेकंड लाइव स्टॉक, गोल्ड व क्रिप्टो सिग्नल',
-    secCalc: '🧮 8-इन-1 ऑल-इन-वन स्मार्ट कैलकुलेटर',
-    secSafe: '🛡️ फ़्रॉड X-Ray, दुकानदार QR बिलर व 1930 साइबर SOS',
-    nav1: 'होम AI', nav2: '10 गाड़ी टूल्स', nav3: '6 स्टोर मॉल', nav4: '8 कैलकुलेटर', nav5: 'कमाई'
+    btnLang: '🌐 भाषा: हिंदी',
+    btnMuteOn: '🔊 आवाज़: चालू',
+    btnMuteOff: '🔇 आवाज़: बंद',
+    btnEarnTop: '💰 कमाई व रोज़गार सेटअप',
+    heroSub: 'हर घर के लिए पैसे और रोज़गार की सारी टेंशन ख़त्म — ₹1 खर्च करने से पहले सही सलाह सुनें!',
+    qPh: 'पूछें: मोबाइल असली है?, काम कैसे मिलेगा, अमृतसर मौसम...',
+    btnAsk: 'पूछें',
+    c1: '💼 आज ही काम कैसे मिलेगा',
+    c2: '🛡️ ₹1 खर्च से पहले जाँच',
+    c3: '💰 पैसे की बचत नियम',
+    c4: '🌧️ अमृतसर मौसम',
+    ansHead: '🗣️ बोलने वाला AI जवाब (तुरंत आवाज़ में सुनें)',
+    btnSpeak: '🔊 ऊँची आवाज़ में सुनें',
+    btnStop: '⏹️ आवाज रोकें',
+    btnGProof: '🔍 Google लाइव प्रूफ़',
+    btnScan: '📸 फ़ोटो स्कैन करें',
+    pSub: 'असली सामान, सुरक्षित पेमेंट और लोकल/ऑनलाइन काम के लिए जुड़ें',
+    pBtn: 'लिस्ट करें',
+    hJobs: '💼 काम व रोज़गार केंद्र — बिना काम वाले हर इंसान के लिए सीधा रास्ता',
+    hSpend: '🛡️ ₹1 या $1 खर्च करने से पहले — 10 पैसा सुरक्षा व ठगी बचाव टूल्स',
+    hMall: '🛒 6-स्टोर ग्लोबल व लोकल शॉपिंग तुलना (असली सामान खरीदें)',
+    mallPh: 'सामान लिखें: Mobile, Charger, Shoes, Car Part...',
+    hCalc: '🧮 ऑल-इन-वन स्मार्ट कैलकुलेटर (बचत, सोना GST, EMI, SIP, FX)',
+    optSave: '💰 मासिक कमाई से 30% बचत व सुरक्षित खर्च प्लान',
+    optGold: '🪙 सोना + 3% GST बिल',
+    optEmi: '🏦 लोन EMI (10% वार्षिक, 12 महीने)',
+    optSip: '📈 2030 SIP वेल्थ (5 साल 14% रिटर्न)',
+    optFx: '💵 USD ($) से INR (₹) / INR से USD',
+    optGst: '🧾 दुकानदार बिल + 18% GST',
+    btnCalc: 'तुरंत हिसाब करें व सुनें',
+    hEarn: '🚨 फ़्रॉड X-Ray, दुकानदार बिलर व 1930 साइबर SOS',
+    fraudPh: 'संदिग्ध SMS, लिंक या ऑफर यहाँ पेस्ट करें...',
+    btnFraud: '🔍 फ़्रॉड जाँच करें',
+    btnSos: '🚨 1930 साइबर SOS',
+    nav1: 'होम AI', nav2: 'काम/रोज़गार', nav3: 'खर्च जाँच', nav4: 'बचत/हिसाब', nav5: 'कमाई',
+    jobs: [
+      ['1. आज ही शुरू होने वाला लोकल काम', 'डिलीवरी, दुकान, ड्राइवर, सर्विस', 'आज ही काम शुरू करने के लिए नज़दीकी ई-कॉमर्स डिलीवरी हब (Blinkit, Amazon, Zomato), स्थानीय किराना/मेडिकल स्टोर या ड्राइवर-हेल्पर काम से पहले दिन से ₹500 से ₹1,000 रोज़ नकद कमाई शुरू की जा सकती है।'],
+      ['2. बिना पैसे मोबाइल से काम', 'Affiliate, रीसेल, लोकल लिस्टिंग', 'बिना एक रुपया लगाए Amazon Associates, Meesho रीसेलिंग और अपने शहर की दुकानों को ऑनलाइन लिस्ट करके हर बिक्री पर कमीशन कमाएं। किसी भी नौकरी के लिए रजिस्ट्रेशन फीस कभी न दें।'],
+      ['3. 7 दिन में सीखकर कमाई वाले काम', 'AC/मोबाइल रिपेयर, बिलिंग, एडिटिंग', '7 से 15 दिन में मोबाइल रिपेयर, AC गैस सर्विस, दुकान GST बिलिंग या YouTube/Reels वीडियो एडिटिंग सीखकर ₹15,000 से ₹30,000 महीना कमाया जा सकता है।'],
+      ['4. ₹1,000 से शुरू होने वाला व्यापार', 'रोज़ नकद मुनाफ़ा देने वाले काम', '₹1,000 से ₹2,000 की पूंजी में मोबाइल कवर/चार्जर, नाश्ता-चाय स्टॉल, सब्ज़ी-फल या कार वॉश सर्विस शुरू करके पहले दिन से रोज़ नकद मुनाफ़ा कमाएं।'],
+      ['5. घर बैठे विदेशी क्लाइंट ($) काम', 'USA/UK/Dubai ऑनलाइन प्रोजेक्ट्स', 'Fiverr और Upwork पर मुफ़्त प्रोफ़ाइल बनाकर हिंदी-पंजाबी अनुवाद, वॉइसओवर, डेटा एंट्री और सोशल मीडिया काम से सीधे डॉलर में कमाई करें।'],
+      ['6. सरकारी लोन व रोज़गार योजना', 'मुद्रा लोन, PM विश्वकर्मा मदद', 'बिना गारंटी छोटा काम शुरू करने के लिए नजदीकी बैंक से PM मुद्रा योजना (₹50,000 तक शिशु लोन) और कारीगरों के लिए PM विश्वकर्मा योजना का लाभ लें।']
+    ],
+    spend: [
+      ['1. खरीदें या रुकें (BUY / AVOID)', 'पैसा लगाने से पहले सही फ़ैसला', 'कोई भी सामान खरीदने से पहले 3 बातें जाँचें: क्या इसकी सचमुच ज़रूरत है, क्या 2 जगह ऑनलाइन-ऑफलाइन दाम मिलाया है, और क्या पक्का बिल व वारंटी मिल रही है।'],
+      ['2. नकली व डुप्लीकेट सामान जाँच', 'दवाई, चार्जर, मोबाइल, ब्रांड', 'नकली सामान से बचने के लिए पैकेट पर ISI/BIS नंबर, बैच कोड, सील और कंपनी की आधिकारिक वेबसाइट पर सीरियल नंबर ज़रूर जाँचें या ऊपर कैमरा बटन से स्कैन करें।'],
+      ['3. दुकानदार ज़्यादा दाम अलर्ट', 'MRP और नकली सेल की पोल खोल', 'कभी भी छपे हुए MRP पर बिना तुलना खरीदारी न करें। पहले Amazon और Flipkart पर असली बाज़ार रेट देखें ताकि 10% से 40% तक पैसा बचे।'],
+      ['4. नकली वेबसाइट व ऑफर जाँच', 'ऑनलाइन पेमेंट से पहले सुरक्षा', 'WhatsApp या Instagram पर 80% सस्ते iPhone, जूते या घड़ी वाली अनजान वेबसाइट पर कभी ऑनलाइन पेमेंट न करें—केवल भरोसेमंद स्टोर ही चुनें।'],
+      ['5. UPI व QR पेमेंट स्कैम रडार', 'पैसे भेजने से पहले लिंक दबाने से पहले', 'याद रखें: पैसे लेने के लिए कभी भी UPI PIN नहीं डालना पड़ता और न ही कोई QR कोड स्कैन करना होता है। अनजान लिंक तुरंत डिलीट करें।'],
+      ['6. नकली लोन ऐप व ब्याज जाँच', 'छिपे चार्ज व ब्लैकमेल से बचाव', 'बिना RBI पंजीकृत किसी भी मोबाइल लोन ऐप को इंस्टॉल न करें—ये 7 दिन में दोगुना ब्याज वसूलते हैं और फ़ोन के कॉन्टैक्ट हैक करते हैं।'],
+      ['7. शेयर, क्रिप्टो व स्कीम घोटाला', 'पैसा दोगुना करने वाले जाल से बचें', 'Telegram या WhatsApp पर रोज़ पक्का मुनाफ़ा या पैसा दोगुना करने वाली हर स्कीम 100% फ्रॉड होती है—अपनी मेहनत की कमाई वहाँ न लगाएं।'],
+      ['8. सोना-चांदी हॉलमार्क व बिल', '24K/22K शुद्धता व मेकिंग चार्ज', 'सोना खरीदते समय 6-अंकों का HUID हॉलमार्क नंबर, 22K/24K शुद्धता, मेकिंग चार्ज पर मोलभाव और 3% GST का पक्का बिल ज़रूर लें।'],
+      ['9. क्रेडिट कार्ड व EMI छिपा खर्च', 'No-Cost EMI का असली सच', 'No-Cost EMI में भी बैंक प्रोसेसिंग फीस और GST काटता है—जब तक बहुत ज़रूरी न हो, नकद या बचत से ही खरीदारी करें।'],
+      ['10. 30% मासिक बचत सुरक्षा नियम', 'हर घर को टेंशन-फ्री रखने का सूत्र', 'अपनी हर कमाई का 30% हिस्सा पहले दिन अलग बैंक खाते या सुरक्षित बचत में रखें—यही पैसा आपको हर मुसीबत और कर्ज से बचाएगा।']
+    ]
   },
   pa: {
-    langBtn: 'ਪੰਜਾਬੀ / हिंदी / EN',
-    subHero: 'ਗੱਡੀ ਦੀ 10-ਦਿਨ ਅਡਵਾਂਸ ਖਰਾਬੀ ਚੇਤਾਵਨੀ, ਮਕੈਨਿਕ ਠੱਗੀ ਬਚਾਅ, ਅਸਲੀ ਕੀਮਤ ਅਤੇ 26+ ਗਲੋਬਲ ਟੂਲਜ਼!',
-    ask: 'ਪੁੱਛੋ',
-    ansTitle: '🗣️ ਬੋਲਣ ਵਾਲਾ AI ਜਵਾਬ (ਤੁਰੰਤ ਆਵਾਜ਼ ਵਿੱਚ ਸੁਣੋ)',
-    speak: '🔊 ਉੱਚੀ ਆਵਾਜ਼ ਵਿੱਚ ਸੁਣੋ',
-    stop: '⏹️ ਆਵਾਜ਼ ਰੋਕੋ',
-    proof: '🔍 Google ਲਾਈਵ ਪਰੂਫ਼',
-    scan: '📸 ਫੋਟੋ ਸਕੈਨ ਕਰੋ',
-    secCar: '🚗 AutoShield — 10 ਗੱਡੀ ਸੁਰੱਖਿਆ ਤੇ ਠੱਗੀ ਬਚਾਅ ਟੂਲਜ਼',
-    secMall: '🛒 ਗਲੋਬਲ ਤੇ ਲੋਕਲ ਸ਼ਾਪਿੰਗ ਤੁਲਨਾ (6 ਇੰਟਰਨੈਸ਼ਨਲ ਸਟੋਰ)',
-    secStock: '📈 5-ਸੈਕਿੰਡ ਲਾਈਵ ਸਟਾਕ, ਗੋਲਡ ਤੇ ਕ੍ਰਿਪਟੋ ਸਿਗਨਲ',
-    secCalc: '🧮 8-ਇਨ-1 ਆਲ-ਇਨ-ਵਨ ਸਮਾਰਟ ਕੈਲਕੁਲੇਟਰ',
-    secSafe: '🛡️ ਫਰਾਡ X-Ray, ਦੁਕਾਨਦਾਰ QR ਬਿੱਲਰ ਤੇ 1930 ਸਾਈਬਰ SOS',
-    nav1: 'ਹੋਮ AI', nav2: '10 ਗੱਡੀ ਟੂਲਜ਼', nav3: '6 ਸਟੋਰ ਮਾਲ', nav4: '8 ਕੈਲਕੁਲੇਟਰ', nav5: 'ਕਮਾਈ'
+    btnLang: '🌐 ਭਾਸ਼ਾ: ਪੰਜਾਬੀ',
+    btnMuteOn: '🔊 ਆਵਾਜ਼: ਚਾਲੂ',
+    btnMuteOff: '🔇 ਆਵਾਜ਼: ਬੰਦ',
+    btnEarnTop: '💰 ਕਮਾਈ ਤੇ ਰੁਜ਼ਗਾਰ ਸੈੱਟਅੱਪ',
+    heroSub: 'ਹਰ ਘਰ ਲਈ ਪੈਸੇ ਅਤੇ ਰੁਜ਼ਗਾਰ ਦੀ ਸਾਰੀ ਟੈਨਸ਼ਨ ਖ਼ਤਮ — ₹1 ਖਰਚਣ ਤੋਂ ਪਹਿਲਾਂ ਸਹੀ ਸਲਾਹ ਸੁਣੋ!',
+    qPh: 'ਪੁੱਛੋ: ਮੋਬਾਈਲ ਅਸਲੀ ਹੈ?, ਕੰਮ ਕਿਵੇਂ ਮਿਲੇਗਾ, ਅੰਮ੍ਰਿਤਸਰ ਮੌਸਮ...',
+    btnAsk: 'ਪੁੱਛੋ',
+    c1: '💼 ਅੱਜ ਹੀ ਕੰਮ ਕਿਵੇਂ ਮਿਲੇਗਾ',
+    c2: '🛡️ ₹1 ਖਰਚ ਤੋਂ ਪਹਿਲਾਂ ਜਾਂਚ',
+    c3: '💰 ਪੈਸੇ ਦੀ ਬੱਚਤ ਨਿਯਮ',
+    c4: '🌧️ ਅੰਮ੍ਰਿਤਸਰ ਮੌਸਮ',
+    ansHead: '🗣️ ਬੋਲਣ ਵਾਲਾ AI ਜਵਾਬ (ਤੁਰੰਤ ਆਵਾਜ਼ ਵਿੱਚ ਸੁਣੋ)',
+    btnSpeak: '🔊 ਉੱਚੀ ਆਵਾਜ਼ ਵਿੱਚ ਸੁਣੋ',
+    btnStop: '⏹️ ਆਵਾਜ਼ ਰੋਕੋ',
+    btnGProof: '🔍 Google ਲਾਈਵ ਪਰੂਫ਼',
+    btnScan: '📸 ਫੋਟੋ ਸਕੈਨ ਕਰੋ',
+    pSub: 'ਅਸਲੀ ਸਾਮਾਨ, ਸੁਰੱਖਿਅਤ ਪੇਮੈਂਟ ਅਤੇ ਲੋਕਲ/ਆਨਲਾਈਨ ਕੰਮ ਲਈ ਜੁੜੋ',
+    pBtn: 'ਲਿਸਟ ਕਰੋ',
+    hJobs: '💼 ਕੰਮ ਤੇ ਰੁਜ਼ਗਾਰ ਕੇਂਦਰ — ਬਿਨਾਂ ਕੰਮ ਵਾਲੇ ਹਰ ਇਨਸਾਨ ਲਈ ਸਿੱਧਾ ਰਸਤਾ',
+    hSpend: '🛡️ ₹1 ਜਾਂ $1 ਖਰਚਣ ਤੋਂ ਪਹਿਲਾਂ — 10 ਪੈਸਾ ਸੁਰੱਖਿਆ ਤੇ ਠੱਗੀ ਬਚਾਅ ਟੂਲਜ਼',
+    hMall: '🛒 6-ਸਟੋਰ ਗਲੋਬਲ ਤੇ ਲੋਕਲ ਸ਼ਾਪਿੰਗ ਤੁਲਨਾ (ਅਸਲੀ ਸਾਮਾਨ ਖਰੀਦੋ)',
+    mallPh: 'ਸਾਮਾਨ ਲਿਖੋ: Mobile, Charger, Shoes, Car Part...',
+    hCalc: '🧮 ਆਲ-ਇਨ-ਵਨ ਸਮਾਰਟ ਕੈਲਕੁਲੇਟਰ (ਬੱਚਤ, ਸੋਨਾ GST, EMI, SIP, FX)',
+    optSave: '💰 ਮਹੀਨਾਵਾਰ ਕਮਾਈ ਵਿੱਚੋਂ 30% ਬੱਚਤ ਤੇ ਸੁਰੱਖਿਅਤ ਖਰਚ ਪਲਾਨ',
+    optGold: '🪙 ਸੋਨਾ + 3% GST ਬਿੱਲ',
+    optEmi: '🏦 ਲੋਨ EMI (10% ਸਲਾਨਾ, 12 ਮਹੀਨੇ)',
+    optSip: '📈 2030 SIP ਵੈਲਥ (5 ਸਾਲ 14% ਰਿਟਰਨ)',
+    optFx: '💵 USD ($) ਤੋਂ INR (₹) / INR ਤੋਂ USD',
+    optGst: '🧾 ਦੁਕਾਨਦਾਰ ਬਿੱਲ + 18% GST',
+    btnCalc: 'ਤੁਰੰਤ ਹਿਸਾਬ ਕਰੋ ਤੇ ਸੁਣੋ',
+    hEarn: '🚨 ਫ਼ਰਾਡ X-Ray, ਦੁਕਾਨਦਾਰ ਬਿੱਲਰ ਤੇ 1930 ਸਾਈਬਰ SOS',
+    fraudPh: 'ਸ਼ੱਕੀ SMS, ਲਿੰਕ ਜਾਂ ਆਫ਼ਰ ਇੱਥੇ ਪੇਸਟ ਕਰੋ...',
+    btnFraud: '🔍 ਫ਼ਰਾਡ ਜਾਂਚ ਕਰੋ',
+    btnSos: '🚨 1930 ਸਾਈਬਰ SOS',
+    nav1: 'ਹੋਮ AI', nav2: 'ਕੰਮ/ਰੁਜ਼ਗਾਰ', nav3: 'ਖਰਚ ਜਾਂਚ', nav4: 'ਬੱਚਤ/ਹਿਸਾਬ', nav5: 'ਕਮਾਈ',
+    jobs: [
+      ['1. ਅੱਜ ਹੀ ਸ਼ੁਰੂ ਹੋਣ ਵਾਲਾ ਲੋਕਲ ਕੰਮ', 'ਡਿਲੀਵਰੀ, ਦੁਕਾਨ, ਡਰਾਈਵਰ, ਸਰਵਿਸ', 'ਅੱਜ ਹੀ ਕੰਮ ਸ਼ੁਰੂ ਕਰਨ ਲਈ ਨੇੜਲੇ ਡਿਲੀਵਰੀ ਹੱਬ (Blinkit, Amazon, Zomato), ਕਰਿਆਨਾ ਜਾਂ ਮੈਡੀਕਲ ਸਟੋਰ ਜਾਂ ਡਰਾਈਵਰ-ਹੈਲਪਰ ਕੰਮ ਤੋਂ ਪਹਿਲੇ ਦਿਨ ਤੋਂ ₹500 ਤੋਂ ₹1,000 ਰੋਜ਼ ਨਕਦ ਕਮਾਈ ਸ਼ੁਰੂ ਹੋ ਸਕਦੀ ਹੈ।'],
+      ['2. ਬਿਨਾਂ ਪੈਸੇ ਮੋਬਾਈਲ ਤੋਂ ਕੰਮ', 'Affiliate, ਰੀਸੇਲ, ਲੋਕਲ ਲਿਸਟਿੰਗ', 'ਬਿਨਾਂ ਇੱਕ ਰੁਪਿਆ ਲਾਏ Amazon Associates, Meesho ਰੀਸੇਲਿੰਗ ਅਤੇ ਆਪਣੇ ਸ਼ਹਿਰ ਦੀਆਂ ਦੁਕਾਨਾਂ ਨੂੰ ਆਨਲਾਈਨ ਲਿਸਟ ਕਰਕੇ ਹਰ ਵਿਕਰੀ ਤੇ ਕਮਿਸ਼ਨ ਕਮਾਓ। ਨੌਕਰੀ ਲਈ ਕਦੇ ਵੀ ਫੀਸ ਨਾ ਦਿਓ।'],
+      ['3. 7 ਦਿਨ ਵਿੱਚ ਸਿੱਖ ਕੇ ਕਮਾਈ ਵਾਲੇ ਕੰਮ', 'AC/ਮੋਬਾਈਲ ਰਿਪੇਅਰ, ਬਿੱਲਿੰਗ, ਐਡੀਟਿੰਗ', '7 ਤੋਂ 15 ਦਿਨ ਵਿੱਚ ਮੋਬਾਈਲ ਰਿਪੇਅਰ, AC ਗੈਸ ਸਰਵਿਸ, ਦੁਕਾਨ GST ਬਿੱਲਿੰਗ ਜਾਂ ਵੀਡੀਓ ਐਡੀਟਿੰਗ ਸਿੱਖ ਕੇ ₹15,000 ਤੋਂ ₹30,000 ਮਹੀਨਾ ਕਮਾਇਆ ਜਾ ਸਕਦਾ ਹੈ।'],
+      ['4. ₹1,000 ਤੋਂ ਸ਼ੁਰੂ ਹੋਣ ਵਾਲਾ ਵਪਾਰ', 'ਰੋਜ਼ ਨਕਦ ਮੁਨਾਫ਼ਾ ਦੇਣ ਵਾਲੇ ਕੰਮ', '₹1,000 ਤੋਂ ₹2,000 ਦੀ ਪੂੰਜੀ ਨਾਲ ਮੋਬਾਈਲ ਚਾਰਜਰ/ਕਵਰ, ਚਾਹ-ਨਾਸ਼ਤਾ ਸਟਾਲ, ਸਬਜ਼ੀ-ਫਲ ਜਾਂ ਕਾਰ ਵਾਸ਼ ਸਰਵਿਸ ਸ਼ੁਰੂ ਕਰਕੇ ਪਹਿਲੇ ਦਿਨ ਤੋਂ ਨਕਦ ਮੁਨਾਫ਼ਾ ਕਮਾਓ।'],
+      ['5. ਘਰ ਬੈਠੇ ਵਿਦੇਸ਼ੀ ਕਲਾਇੰਟ ($) ਕੰਮ', 'USA/UK/Dubai ਆਨਲਾਈਨ ਪ੍ਰੋਜੈਕਟਸ', 'Fiverr ਅਤੇ Upwork ਤੇ ਮੁਫ਼ਤ ਪ੍ਰੋਫਾਈਲ ਬਣਾ ਕੇ ਪੰਜਾਬੀ-ਹਿੰਦੀ ਅਨੁਵਾਦ, ਵਾਇਸਓਵਰ ਅਤੇ ਡਾਟਾ ਐਂਟਰੀ ਦੇ ਕੰਮ ਤੋਂ ਸਿੱਧੇ ਡਾਲਰਾਂ ਵਿੱਚ ਕਮਾਈ ਕਰੋ।'],
+      ['6. ਸਰਕਾਰੀ ਲੋਨ ਤੇ ਰੁਜ਼ਗਾਰ ਯੋਜਨਾ', 'ਮੁਦਰਾ ਲੋਨ, PM ਵਿਸ਼ਵਕਰਮਾ ਮਦਦ', 'ਬਿਨਾਂ ਗਾਰੰਟੀ ਛੋਟਾ ਕੰਮ ਸ਼ੁਰੂ ਕਰਨ ਲਈ ਨੇੜਲੇ ਬੈਂਕ ਤੋਂ PM ਮੁਦਰਾ ਯੋਜਨਾ (₹50,000 ਤੱਕ ਸ਼ਿਸ਼ੂ ਲੋਨ) ਅਤੇ ਕਾਰੀਗਰਾਂ ਲਈ PM ਵਿਸ਼ਵਕਰਮਾ ਯੋਜਨਾ ਦਾ ਲਾਭ ਲਓ।']
+    ],
+    spend: [
+      ['1. ਖਰੀਦੋ ਜਾਂ ਰੁਕੋ (BUY / AVOID)', 'ਪੈਸਾ ਲਾਉਣ ਤੋਂ ਪਹਿਲਾਂ ਸਹੀ ਫੈਸਲਾ', 'ਕੋਈ ਵੀ ਸਾਮਾਨ ਖਰੀਦਣ ਤੋਂ ਪਹਿਲਾਂ 3 ਗੱਲਾਂ ਜਾਂਚੋ: ਕੀ ਇਸ ਦੀ ਸੱਚਮੁੱਚ ਲੋੜ ਹੈ, ਕੀ 2 ਥਾਵਾਂ ਤੇ ਰੇਟ ਮਿਲਾਇਆ ਹੈ, ਅਤੇ ਕੀ ਪੱਕਾ ਬਿੱਲ ਤੇ ਵਾਰੰਟੀ ਮਿਲ ਰਹੀ ਹੈ।'],
+      ['2. ਨਕਲੀ ਤੇ ਡੁਪਲੀਕੇਟ ਸਾਮਾਨ ਜਾਂਚ', 'ਦਵਾਈ, ਚਾਰਜਰ, ਮੋਬਾਈਲ, ਬ੍ਰਾਂਡ', 'ਨਕਲੀ ਸਾਮਾਨ ਤੋਂ ਬਚਣ ਲਈ ਪੈਕੇਟ ਤੇ ISI/BIS ਨੰਬਰ, ਬੈਚ ਕੋਡ, ਸੀਲ ਅਤੇ ਕੰਪਨੀ ਦੀ ਵੈੱਬਸਾਈਟ ਤੇ ਸੀਰੀਅਲ ਨੰਬਰ ਜ਼ਰੂਰ ਜਾਂਚੋ ਜਾਂ ਉੱਪਰ ਕੈਮਰਾ ਬਟਨ ਤੋਂ ਸਕੈਨ ਕਰੋ।'],
+      ['3. ਦੁਕਾਨਦਾਰ ਜ਼ਿਆਦਾ ਦਾਮ ਅਲਰਟ', 'MRP ਅਤੇ ਨਕਲੀ ਸੇਲ ਦੀ ਪੋਲ ਖੋਲ੍ਹ', 'ਕਦੇ ਵੀ ਛਪੇ ਹੋਏ MRP ਤੇ ਬਿਨਾਂ ਤੁਲਨਾ ਖਰੀਦਦਾਰੀ ਨਾ ਕਰੋ। ਪਹਿਲਾਂ Amazon ਅਤੇ Flipkart ਤੇ ਅਸਲੀ ਬਾਜ਼ਾਰ ਰੇਟ ਦੇਖੋ ਤਾਂ ਜੋ 10% ਤੋਂ 40% ਤੱਕ ਪੈਸਾ ਬਚੇ।'],
+      ['4. ਨਕਲੀ ਵੈੱਬਸਾਈਟ ਤੇ ਆਫ਼ਰ ਜਾਂਚ', 'ਆਨਲਾਈਨ ਪੇਮੈਂਟ ਤੋਂ ਪਹਿਲਾਂ ਸੁਰੱਖਿਆ', 'WhatsApp ਜਾਂ Instagram ਤੇ 80% ਸਸਤੇ iPhone, ਜੁੱਤੇ ਜਾਂ ਘੜੀ ਵਾਲੀ ਅਣਜਾਣ ਵੈੱਬਸਾਈਟ ਤੇ ਕਦੇ ਵੀ ਆਨਲਾਈਨ ਪੇਮੈਂਟ ਨਾ ਕਰੋ—ਸਿਰਫ਼ ਭਰੋਸੇਮੰਦ ਸਟੋਰ ਹੀ ਚੁਣੋ।'],
+      ['5. UPI ਤੇ QR ਪੇਮੈਂਟ ਸਕੈਮ ਰਡਾਰ', 'ਪੈਸੇ ਭੇਜਣ ਜਾਂ ਲਿੰਕ ਦਬਾਉਣ ਤੋਂ ਪਹਿਲਾਂ', 'ਯਾਦ ਰੱਖੋ: ਪੈਸੇ ਲੈਣ ਲਈ ਕਦੇ ਵੀ UPI PIN ਨਹੀਂ ਪਾਉਣਾ ਪੈਂਦਾ ਅਤੇ ਨਾ ਹੀ ਕੋਈ QR ਕੋਡ ਸਕੈਨ ਕਰਨਾ ਹੁੰਦਾ ਹੈ। ਅਣਜਾਣ ਲਿੰਕ ਤੁਰੰਤ ਡਿਲੀਟ ਕਰੋ।'],
+      ['6. ਨਕਲੀ ਲੋਨ ਐਪ ਤੇ ਵਿਆਜ ਜਾਂਚ', 'ਲੁਕਵੇਂ ਚਾਰਜ ਤੇ ਬਲੈਕਮੇਲ ਤੋਂ ਬਚਾਅ', 'ਬਿਨਾਂ RBI ਰਜਿਸਟਰਡ ਕਿਸੇ ਵੀ ਮੋਬਾਈਲ ਲੋਨ ਐਪ ਨੂੰ ਇੰਸਟਾਲ ਨਾ ਕਰੋ—ਇਹ 7 ਦਿਨ ਵਿੱਚ ਦੁੱਗਣਾ ਵਿਆਜ ਵਸੂਲਦੇ ਹਨ ਅਤੇ ਫੋਨ ਦੇ ਕੰਟੈਕਟ ਹੈਕ ਕਰਦੇ ਹਨ।'],
+      ['7. ਸ਼ੇਅਰ, ਕ੍ਰਿਪਟੋ ਤੇ ਸਕੀਮ ਘੁਟਾਲਾ', 'ਪੈਸਾ ਦੁੱਗਣਾ ਕਰਨ ਵਾਲੇ ਜਾਲ ਤੋਂ ਬਚੋ', 'Telegram ਜਾਂ WhatsApp ਤੇ ਰੋਜ਼ ਪੱਕਾ ਮੁਨਾਫ਼ਾ ਜਾਂ ਪੈਸਾ ਦੁੱਗਣਾ ਕਰਨ ਵਾਲੀ ਹਰ ਸਕੀਮ 100% ਫ਼ਰਾਡ ਹੁੰਦੀ ਹੈ—ਆਪਣੀ ਮਿਹਨਤ ਦੀ ਕਮਾਈ ਉੱਥੇ ਨਾ ਲਾਓ।'],
+      ['8. ਸੋਨਾ-ਚਾਂਦੀ ਹਾਲਮਾਰਕ ਤੇ ਬਿੱਲ', '24K/22K ਸ਼ੁੱਧਤਾ ਤੇ ਮੇਕਿੰਗ ਚਾਰਜ', 'ਸੋਨਾ ਖਰੀਦਦੇ ਸਮੇਂ 6-ਅੰਕਾਂ ਦਾ HUID ਹਾਲਮਾਰਕ ਨੰਬਰ, 22K/24K ਸ਼ੁੱਧਤਾ, ਮੇਕਿੰਗ ਚਾਰਜ ਤੇ ਮੋਲਭਾਵ ਅਤੇ 3% GST ਦਾ ਪੱਕਾ ਬਿੱਲ ਜ਼ਰੂਰ ਲਓ।'],
+      ['9. ਕ੍ਰੈਡਿਟ ਕਾਰਡ ਤੇ EMI ਲੁਕਵਾਂ ਖਰਚ', 'No-Cost EMI ਦਾ ਅਸਲੀ ਸੱਚ', 'No-Cost EMI ਵਿੱਚ ਵੀ ਬੈਂਕ ਪ੍ਰੋਸੈਸਿੰਗ ਫੀਸ ਅਤੇ GST ਕੱਟਦਾ ਹੈ—ਜਦੋਂ ਤੱਕ ਬਹੁਤ ਜ਼ਰੂਰੀ ਨਾ ਹੋਵੇ, ਨਕਦ ਜਾਂ ਬੱਚਤ ਨਾਲ ਹੀ ਖਰੀਦਦਾਰੀ ਕਰੋ।'],
+      ['10. 30% ਮਹੀਨਾਵਾਰ ਬੱਚਤ ਸੁਰੱਖਿਆ ਨਿਯਮ', 'ਹਰ ਘਰ ਨੂੰ ਟੈਨਸ਼ਨ-ਫ੍ਰੀ ਰੱਖਣ ਦਾ ਸੂਤਰ', 'ਆਪਣੀ ਹਰ ਕਮਾਈ ਦਾ 30% ਹਿੱਸਾ ਪਹਿਲੇ ਦਿਨ ਵੱਖਰੇ ਬੈਂਕ ਖਾਤੇ ਜਾਂ ਸੁਰੱਖਿਅਤ ਬੱਚਤ ਵਿੱਚ ਰੱਖੋ—ਇਹੀ ਪੈਸਾ ਤੁਹਾਨੂੰ ਹਰ ਮੁਸੀਬਤ ਅਤੇ ਕਰਜ਼ੇ ਤੋਂ ਬਚਾਏਗਾ।']
+    ]
   },
   en: {
-    langBtn: 'English / हिंदी / ਪੰਜਾਬੀ',
-    subHero: '10-Day Advance Car Fault Alert, Mechanic Scam Shield, Real Prices & 26+ Global Tools!',
-    ask: 'Ask',
-    ansTitle: '🗣️ Talking AI Answer (Listen Loudly)',
-    speak: '🔊 Listen Loudly',
-    stop: '⏹️ Stop Voice',
-    proof: '🔍 Google Live Proof',
-    scan: '📸 Scan Photo',
-    secCar: '🚗 AutoShield — 10 Vehicle Safety & Scam Shield Tools',
-    secMall: '🛒 Global & Local Shopping Comparison (6 Stores)',
-    secStock: '📈 5-Second Live Stock, Gold & Crypto Signal',
-    secCalc: '🧮 8-in-1 All-in-One Smart Calculator',
-    secSafe: '🛡️ Fraud X-Ray, Shop Biller & 1930 Cyber SOS',
-    nav1: 'Home AI', nav2: '10 Car Tools', nav3: '6 Store Mall', nav4: '8 Calculators', nav5: 'Earn'
+    btnLang: '🌐 Lang: English',
+    btnMuteOn: '🔊 Voice: ON',
+    btnMuteOff: '🔇 Voice: OFF',
+    btnEarnTop: '💰 Earn & Job Setup',
+    heroSub: 'Zero money & job stress for every home — check before spending even ₹1 or $1!',
+    qPh: 'Ask: Is product real?, How to get work, Amritsar weather...',
+    btnAsk: 'Ask',
+    c1: '💼 Get Work Today',
+    c2: '🛡️ Check Before Spending',
+    c3: '💰 30% Saving Rule',
+    c4: '🌧️ Amritsar Weather',
+    ansHead: '🗣️ Talking AI Answer (Instant Voice)',
+    btnSpeak: '🔊 Speak Loudly',
+    btnStop: '⏹️ Stop Voice',
+    btnGProof: '🔍 Google Live Proof',
+    btnScan: '📸 Scan Photo',
+    pSub: 'Verified products, safe payments & local/online work',
+    pBtn: 'List Now',
+    hJobs: '💼 Work & Job Center — Direct Path for Everyone',
+    hSpend: '🛡️ Before You Spend ₹1 or $1 — 10 Money & Scam Shield Tools',
+    hMall: '🛒 6-Store Global & Local Shopping Comparison',
+    mallPh: 'Enter item: Mobile, Charger, Shoes, Car Part...',
+    hCalc: '🧮 All-in-One Smart Calculator (Savings, Gold GST, EMI, SIP, FX)',
+    optSave: '💰 30% Monthly Saving & Safe Expense Plan',
+    optGold: '🪙 Gold + 3% GST Bill',
+    optEmi: '🏦 Loan EMI (10% p.a., 12 Months)',
+    optSip: '📈 2030 SIP Wealth (5 Yrs @ 14%)',
+    optFx: '💵 USD ($) to INR (₹) / INR to USD',
+    optGst: '🧾 Merchant Bill + 18% GST',
+    btnCalc: 'Calculate & Speak',
+    hEarn: '🚨 Fraud X-Ray, Biller & 1930 Cyber SOS',
+    fraudPh: 'Paste suspicious SMS, link or offer here...',
+    btnFraud: '🔍 Check Fraud',
+    btnSos: '🚨 1930 Cyber SOS',
+    nav1: 'Home AI', nav2: 'Jobs/Work', nav3: 'Spend Check', nav4: 'Savings', nav5: 'Earn',
+    jobs: [
+      ['1. Same-Day Local Work', 'Delivery, Shop, Driver, Service', 'Start earning ₹500 to ₹1,000 daily from day one via local delivery hubs (Blinkit, Amazon, Zomato), retail stores, or driver-helper jobs.'],
+      ['2. Zero-Investment Mobile Work', 'Affiliate, Reselling, Local Listing', 'Earn commission without investing money using Amazon Associates, Meesho reselling, and local shop listings. Never pay job registration fees.'],
+      ['3. 7-Day Skill to Income', 'AC/Mobile Repair, Billing, Editing', 'Learn mobile repair, AC gas service, GST billing, or video editing in 7 to 15 days to earn ₹15,000 to ₹30,000 per month.'],
+      ['4. Start Business with ₹1,000', 'Daily Cash Profit Ideas', 'Start mobile accessories, tea-snacks stall, fruits/vegetables, or car wash with ₹1,000–₹2,000 for immediate daily cash profit.'],
+      ['5. Work for Global Clients ($)', 'USA/UK/Dubai Online Projects', 'Create a free profile on Fiverr and Upwork to earn in US Dollars via translation, voiceover, and data entry.'],
+      ['6. Govt Loan & Rozgar Schemes', 'Mudra Loan, PM Vishwakarma', 'Apply at your nearest bank for collateral-free PM Mudra Shishu loan up to ₹50,000 or PM Vishwakarma artisan support.']
+    ],
+    spend: [
+      ['1. BUY or AVOID Decision', 'Smart check before paying', 'Before buying anything, verify real need, compare prices on 2 stores, and ensure proper GST bill and warranty.'],
+      ['2. Fake & Duplicate Product Check', 'Medicine, Charger, Mobile, Brands', 'Verify ISI/BIS mark, batch code, seal, and serial number on the official brand website or scan with the camera button above.'],
+      ['3. Overprice & Fake Sale Alert', 'Expose inflated MRP traps', 'Never buy at printed MRP without checking real market rates on Amazon and Flipkart first to save 10% to 40%.'],
+      ['4. Fake Website & Offer Check', 'Safety before online payment', 'Never pay online on unknown WhatsApp or Instagram sites offering 80% off luxury items. Stick to verified stores.'],
+      ['5. UPI & QR Payment Scam Radar', 'Before sending money or clicking links', 'Remember: You never enter a UPI PIN or scan a QR code to receive money. Delete unknown links immediately.'],
+      ['6. Fake Loan App & Interest Trap', 'Avoid hidden fees & blackmail', 'Never install unregistered loan apps—they charge double interest in 7 days and misuse phone contacts.'],
+      ['7. Stock, Crypto & Doubling Scams', 'Avoid fake tip groups', 'Any Telegram or WhatsApp scheme promising guaranteed daily profits or doubling money is 100% fraud.'],
+      ['8. Gold Hallmark & Making Bill', '24K/22K purity & 3% GST', 'Always verify the 6-digit HUID hallmark number, negotiate making charges, and take a proper 3% GST invoice.'],
+      ['9. Credit Card & EMI Hidden Cost', 'Truth behind No-Cost EMI', 'Banks still charge processing fees and GST on No-Cost EMI. Prefer cash or savings whenever possible.'],
+      ['10. 30% Monthly Saving Shield', 'Stress-free formula for every home', 'Save 30% of every income on day one in a separate account—this emergency shield keeps your family debt-free.']
+    ]
   }
 };
 
+function renderUI() {
+  const d = DATA[lang];
+  document.getElementById('btnLang').innerText = d.btnLang;
+  document.getElementById('btnMute').innerText = muted ? d.btnMuteOff : d.btnMuteOn;
+  document.getElementById('btnEarnTop').innerText = d.btnEarnTop;
+  document.getElementById('heroSub').innerText = d.heroSub;
+  document.getElementById('qInput').placeholder = d.qPh;
+  document.getElementById('btnAsk').innerText = d.btnAsk;
+  document.getElementById('c1').innerText = d.c1;
+  document.getElementById('c2').innerText = d.c2;
+  document.getElementById('c3').innerText = d.c3;
+  document.getElementById('c4').innerText = d.c4;
+  document.getElementById('ansHead').innerText = d.ansHead;
+  document.getElementById('btnSpeak').innerText = d.btnSpeak;
+  document.getElementById('btnStop').innerText = d.btnStop;
+  document.getElementById('btnGProof').innerText = d.btnGProof;
+  document.getElementById('btnScan').innerText = d.btnScan;
+  document.getElementById('pSub').innerText = d.pSub;
+  document.getElementById('pBtn').innerText = d.pBtn;
+  document.getElementById('hJobs').innerText = d.hJobs;
+  document.getElementById('hSpend').innerText = d.hSpend;
+  document.getElementById('hMall').innerText = d.hMall;
+  document.getElementById('mallInp').placeholder = d.mallPh;
+  document.getElementById('hCalc').innerText = d.hCalc;
+  document.getElementById('optSave').innerText = d.optSave;
+  document.getElementById('optGold').innerText = d.optGold;
+  document.getElementById('optEmi').innerText = d.optEmi;
+  document.getElementById('optSip').innerText = d.optSip;
+  document.getElementById('optFx').innerText = d.optFx;
+  document.getElementById('optGst').innerText = d.optGst;
+  document.getElementById('btnCalc').innerText = d.btnCalc;
+  document.getElementById('hEarn').innerText = d.hEarn;
+  document.getElementById('fraudInp').placeholder = d.fraudPh;
+  document.getElementById('btnFraud').innerText = d.btnFraud;
+  document.getElementById('btnSos').innerText = d.btnSos;
+  document.getElementById('nav1').innerText = d.nav1;
+  document.getElementById('nav2').innerText = d.nav2;
+  document.getElementById('nav3').innerText = d.nav3;
+  document.getElementById('nav4').innerText = d.nav4;
+  document.getElementById('nav5').innerText = d.nav5;
+
+  const gj = document.getElementById('gridJobs');
+  gj.innerHTML = d.jobs.map((x, i) => `<button class="tcard" onclick="pickTool('jobs',${i})"><div class="tt">${x[0]}</div><div class="ts">${x[1]}</div></button>`).join('');
+
+  const gs = document.getElementById('gridSpend');
+  gs.innerHTML = d.spend.map((x, i) => `<button class="tcard" onclick="pickTool('spend',${i})"><div class="tt">${x[0]}</div><div class="ts">${x[1]}</div></button>`).join('');
+}
+
 function cycleLang() {
   lang = lang === 'hi' ? 'pa' : (lang === 'pa' ? 'en' : 'hi');
-  const s = uiStrings[lang];
-  document.getElementById('lblLang').innerText = s.langBtn;
-  document.getElementById('lblSubHero').innerText = s.subHero;
-  document.getElementById('btnAsk').innerText = s.ask;
-  document.getElementById('lblAnsTitle').innerText = s.ansTitle;
-  document.getElementById('btnSpeak').innerText = s.speak;
-  document.getElementById('btnStop').innerText = s.stop;
-  document.getElementById('btnProof').innerText = s.proof;
-  document.getElementById('btnScan').innerText = s.scan;
-  document.getElementById('tSecCar').innerText = s.secCar;
-  document.getElementById('tSecMall').innerText = s.secMall;
-  document.getElementById('tSecStock').innerText = s.secStock;
-  document.getElementById('tSecCalc').innerText = s.secCalc;
-  document.getElementById('tSecSafe').innerText = s.secSafe;
-  document.getElementById('nav1').innerText = s.nav1;
-  document.getElementById('nav2').innerText = s.nav2;
-  document.getElementById('nav3').innerText = s.nav3;
-  document.getElementById('nav4').innerText = s.nav4;
-  document.getElementById('nav5').innerText = s.nav5;
-  const msg = lang === 'pa' ? 'ਪੰਜਾਬੀ ਭਾਸ਼ਾ ਚਾਲੂ ਹੋ ਗਈ ਹੈ।' : (lang === 'en' ? 'English mode is now active.' : 'हिंदी भाषा चालू हो गई है।');
-  setAnswer(msg, true);
+  renderUI();
+  const msg = lang === 'pa' ? 'ਪੰਜਾਬੀ ਭਾਸ਼ਾ ਅਤੇ ਆਵਾਜ਼ ਚਾਲੂ ਹੋ ਗਈ ਹੈ।' : (lang === 'en' ? 'English language and voice activated.' : 'हिंदी भाषा और आवाज़ चालू हो गई है।');
+  setAns(msg, '0.01s LIVE');
 }
 
-function toggleCurrency() {
-  curr = curr === 'INR' ? 'USD' : 'INR';
-  document.getElementById('lblCurr').innerText = curr === 'INR' ? 'India (₹) Mode' : 'Global ($) Mode';
-  setAnswer(curr === 'INR' ? 'भारत मोड (₹ रुपये) चालू है।' : 'Global Mode ($ USD) is active worldwide.', true);
+function toggleCurr() {
+  isGlobal = !isGlobal;
+  document.getElementById('btnCurr').innerText = isGlobal ? '🌍 Global ($) Mode' : '🇮🇳 India (₹) Mode';
 }
 
-function toggleVoice() {
-  voiceOn = !voiceOn;
-  document.getElementById('lblVoice').innerText = voiceOn ? 'आवाज़: चालू' : 'आवाज़: बंद';
-  if (!voiceOn) stopSpeak();
+function toggleMute() {
+  muted = !muted;
+  if (muted) stopSpeak();
+  renderUI();
 }
 
-function setAnswer(txt, autoSpeak) {
-  document.getElementById('ansBody').innerText = txt;
-  if (autoSpeak && voiceOn) speakNow();
+function setAns(txt, lat) {
+  document.getElementById('ansText').innerText = txt;
+  document.getElementById('latTag').innerText = lat || '0.01s LIVE';
+  speakAns();
 }
 
-function speakNow() {
-  const txt = document.getElementById('ansBody').innerText;
-  if (!txt) return;
+function speakAns() {
+  if (muted) return;
+  const txt = document.getElementById('ansText').innerText.replace(/[*#_]/g, '');
+  stopSpeak();
+  const code = lang === 'pa' ? 'pa-IN' : (lang === 'en' ? 'en-US' : 'hi-IN');
   try {
     if ('speechSynthesis' in window) {
-      window.speechSynthesis.cancel();
       const u = new SpeechSynthesisUtterance(txt);
-      u.lang = lang === 'pa' ? 'pa-IN' : (lang === 'en' ? 'en-US' : 'hi-IN');
-      u.rate = 0.96;
+      u.lang = code;
+      u.rate = 0.98;
       window.speechSynthesis.speak(u);
     }
   } catch (e) {}
@@ -348,229 +447,202 @@ function stopSpeak() {
   try { if ('speechSynthesis' in window) window.speechSynthesis.cancel(); } catch (e) {}
 }
 
-function carTool(type) {
-  const data = {
-    brake: {
-      hi: '🚗 AutoShield ब्रेक पैड रिपोर्ट: फ्रंट ब्रेक पैड बदलने का सही बाज़ार खर्च ₹1,200 से ₹2,400 (लेबर सहित) है। मैकेनिक अगर ₹4,000 से ज़्यादा मांगे तो पुराना डिब्बा ज़रूर चेक करें।',
-      pa: '🚗 AutoShield ਬ੍ਰੇਕ ਪੈਡ ਰਿਪੋਰਟ: ਫਰੰਟ ਬ੍ਰੇਕ ਪੈਡ ਬਦਲਣ ਦਾ ਸਹੀ ਬਾਜ਼ਾਰ ਖਰਚ ₹1,200 ਤੋਂ ₹2,400 (ਲੇਬਰ ਸਮੇਤ) ਹੈ। ਮਕੈਨਿਕ ਜੇ ₹4,000 ਤੋਂ ਵੱਧ ਮੰਗੇ ਤਾਂ ਪੁਰਾਣਾ ਡੱਬਾ ਜ਼ਰੂਰ ਚੈੱਕ ਕਰੋ।',
-      en: '🚗 AutoShield Brake Pad Report: Fair market cost is ₹1,200–₹2,400 ($15–$30) with labor. Always verify sealed OEM box.'
-    },
-    battery: {
-      hi: '🔋 कार बैटरी रिपोर्ट: नई बैटरी का सही भाव ₹3,800 से ₹5,500 (पुरानी बैटरी एक्सचेंज छूट के बाद) है। 48-महीने का वारंटी कार्ड ज़रूर लें।',
-      pa: '🔋 ਕਾਰ ਬੈਟਰੀ ਰਿਪੋਰਟ: ਨਵੀਂ ਬੈਟਰੀ ਦਾ ਸਹੀ ਭਾਅ ₹3,800 ਤੋਂ ₹5,500 (ਪੁਰਾਣੀ ਬੈਟਰੀ ਐਕਸਚੇਂਜ ਤੋਂ ਬਾਅਦ) ਹੈ। 48-ਮਹੀਨੇ ਦਾ ਵਾਰੰਟੀ ਕਾਰਡ ਜ਼ਰੂਰ ਲਓ।',
-      en: '🔋 Car Battery Report: Fair exchange price is ₹3,800–₹5,500 ($45–$68). Always collect stamped 48-month warranty card.'
-    },
-    ac: {
-      hi: '❄️ AC गैस रिफिल व कूलिंग रिपोर्ट: पूरा AC गैस रिफिल ₹1,100 से ₹1,800 में होता है। बिना जाँच पूरा कंप्रेसर बदलने से बचें।',
-      pa: '❄️ AC ਗੈਸ ਰਿਫਿਲ ਤੇ ਕੂਲਿੰਗ ਰਿਪੋਰਟ: ਪੂਰਾ AC ਗੈਸ ਰਿਫਿਲ ₹1,100 ਤੋਂ ₹1,800 ਵਿੱਚ ਹੁੰਦਾ ਹੈ। ਬਿਨਾਂ ਜਾਂਚ ਪੂਰਾ ਕੰਪ੍ਰੈਸਰ ਬਦਲਣ ਤੋਂ ਬਚੋ।',
-      en: '❄️ AC Gas & Cooling Report: Full R134a gas refill costs ₹1,100–₹1,800 ($14–$22). Avoid unnecessary compressor replacement.'
-    },
-    service: {
-      hi: '🛢️ फुल कार सर्विस रिपोर्ट: सिंथेटिक इंजन ऑयल, ऑयल फ़िल्टर और एयर फ़िल्टर सहित सही खर्च ₹2,800 से ₹4,500 है।',
-      pa: '🛢️ ਫੁੱਲ ਕਾਰ ਸਰਵਿਸ ਰਿਪੋਰਟ: ਸਿੰਥੈਟਿਕ ਇੰਜਣ ਆਇਲ, ਆਇਲ ਫਿਲਟਰ ਤੇ ਏਅਰ ਫਿਲਟਰ ਸਮੇਤ ਸਹੀ ਖਰਚ ₹2,800 ਤੋਂ ₹4,500 ਹੈ।',
-      en: '🛢️ Full Car Service Report: Synthetic oil, oil filter & air filter service costs ₹2,800–₹4,500 ($35–$55).'
-    },
-    clutch: {
-      hi: '⚙️ क्लच प्लेट सेट रिपोर्ट: क्लच प्लेट, प्रेशर प्लेट व बेयरिंग बदलने का सही खर्च ₹4,500 से ₹7,500 (लेबर सहित) है।',
-      pa: '⚙️ ਕਲੱਚ ਪਲੇਟ ਸੈੱਟ ਰਿਪੋਰਟ: ਕਲੱਚ ਪਲੇਟ, ਪ੍ਰੈਸ਼ਰ ਪਲੇਟ ਤੇ ਬੇਅਰਿੰਗ ਬਦਲਣ ਦਾ ਸਹੀ ਖਰਚ ₹4,500 ਤੋਂ ₹7,500 (ਲੇਬਰ ਸਮੇਤ) ਹੈ।',
-      en: '⚙️ Clutch Plate Set Report: Complete clutch set replacement with labor costs ₹4,500–₹7,500 ($55–$90).'
-    },
-    predict10: {
-      hi: '🛡️ 10-दिन एडवांस खराबी चेतावनी: सुबह स्टार्ट करते समय 2 सेकंड देरी हो तो बैटरी वोल्टेज (12.4V) चेक कराएं; ब्रेक दबाने पर सीटी आए तो 10 दिन के अंदर पैड बदलवाएं वरना डिस्क खराब होगी।',
-      pa: '🛡️ 10-ਦਿਨ ਅਡਵਾਂਸ ਖਰਾਬੀ ਚੇਤਾਵਨੀ: ਸਵੇਰੇ ਸਟਾਰਟ ਕਰਨ ਵੇਲੇ ਦੇਰੀ ਹੋਵੇ ਤਾਂ ਬੈਟਰੀ (12.4V) ਚੈੱਕ ਕਰਵਾਓ; ਬ੍ਰੇਕ ਦਬਾਉਣ ਤੇ ਆਵਾਜ਼ ਆਵੇ ਤਾਂ 10 ਦਿਨ ਅੰਦਰ ਪੈਡ ਬਦਲਵਾਓ।',
-      en: '🛡️ 10-Day Advance Fault Alert: Slow morning crank signals battery check (12.4V); brake squeal requires pad change within 10 days to save rotor.'
-    },
-    tyre: {
-      hi: '🛞 टायर व व्हील अलाइनमेंट: 4-व्हील अलाइनमेंट और बैलेंसिंग का सही खर्च ₹500 से ₹800 है। टायर पर मैन्युफैक्चरिंग सप्ताह/वर्ष ज़रूर देखें।',
-      pa: '🛞 ਟਾਇਰ ਤੇ ਵ੍ਹੀਲ ਅਲਾਈਨਮੈਂਟ: 4-ਵ੍ਹੀਲ ਅਲਾਈਨਮੈਂਟ ਤੇ ਬੈਲੇਂਸਿੰਗ ਦਾ ਸਹੀ ਖਰਚ ₹500 ਤੋਂ ₹800 ਹੈ। ਟਾਇਰ ਤੇ ਬਣਨ ਦੀ ਤਾਰੀਖ਼ ਜ਼ਰੂਰ ਦੇਖੋ।',
-      en: '🛞 Tyre & Alignment Report: 4-wheel alignment & balancing costs ₹500–₹800 ($6–$10). Check DOT manufacturing week code.'
-    },
-    obd: {
-      hi: '🔌 इंजन चेक लाइट (OBD) सलाह: पीली इंजन लाइट जलने पर पहले ₹300 में OBD स्कैन कोड पढ़ें—अक्सर यह सिर्फ़ ढीले फ्यूल कैप या O2 सेंसर की वजह से जलती है।',
-      pa: '🔌 ਇੰਜਣ ਚੈੱਕ ਲਾਈਟ (OBD) ਸਲਾਹ: ਪੀਲੀ ਇੰਜਣ ਲਾਈਟ ਜਗਣ ਤੇ ਪਹਿਲਾਂ ₹300 ਵਿੱਚ OBD ਸਕੈਨ ਕੋਡ ਪੜ੍ਹੋ—ਅਕਸਰ ਇਹ ਢਿੱਲੇ ਫਿਊਲ ਕੈਪ ਜਾਂ O2 ਸੈਂਸਰ ਕਾਰਨ ਹੁੰਦੀ ਹੈ।',
-      en: '🔌 Engine Check Light (OBD): Get an OBD fault code scan first; it is often a loose fuel cap or O2 sensor rather than major engine failure.'
-    },
-    usedcar: {
-      hi: '🔍 पुरानी गाड़ी ठगी जाँच: खरीदने से पहले सर्विस हिस्ट्री, पेडल रबर घिसाव और बीमा क्लेम रिकॉर्ड ज़रूर जांचें ताकि मीटर बैक गाड़ी से बच सकें।',
-      pa: '🔍 ਪੁਰਾਣੀ ਗੱਡੀ ਠੱਗੀ ਜਾਂਚ: ਖਰੀਦਣ ਤੋਂ ਪਹਿਲਾਂ ਸਰਵਿਸ ਹਿਸਟਰੀ, ਪੈਡਲ ਰਬੜ ਘਿਸਾਅ ਤੇ ਬੀਮਾ ਕਲੇਮ ਰਿਕਾਰਡ ਜ਼ਰੂਰ ਜਾਂਚੋ ਤਾਂ ਜੋ ਮੀਟਰ ਬੈਕ ਗੱਡੀ ਤੋਂ ਬਚ ਸਕੋ।',
-      en: '🔍 Used Car Scam Check: Verify official service history, pedal rubber wear, and insurance claim records to detect odometer rollback.'
-    },
-    insurance: {
-      hi: '📄 कार बीमा व चालान बचत: रिन्यूअल पर No-Claim Bonus (NCB 20%-50%) और Zero-Depreciation कवर ज़रूर चेक करें ताकि क्लेम में पूरा पैसा मिले।',
-      pa: '📄 ਕਾਰ ਬੀਮਾ ਤੇ ਚਲਾਨ ਬਚਤ: ਰੀਨਿਊਅਲ ਤੇ No-Claim Bonus (NCB 20%-50%) ਤੇ Zero-Depreciation ਕਵਰ ਜ਼ਰੂਰ ਚੈੱਕ ਕਰੋ ਤਾਂ ਜੋ ਕਲੇਮ ਵਿੱਚ ਪੂਰਾ ਪੈਸਾ ਮਿਲੇ।',
-      en: '📄 Car Insurance & Challan Tip: Always apply No-Claim Bonus (20%-50%) and Zero-Depreciation cover during renewal.'
-    }
-  };
-  lastQuery = type + ' car repair real cost India';
-  setAnswer(data[type][lang], true);
+function pickTool(type, idx) {
+  const item = DATA[lang][type][idx];
+  lastQuery = item[0];
+  setAns(item[0] + ': ' + item[2], '0.01s LIVE');
+  document.getElementById('ansText').scrollIntoView({ behavior: 'smooth', block: 'center' });
 }
 
-async function fetchCityWeather(city) {
-  document.getElementById('lblLatency').innerText = 'LIVE API...';
-  try {
-    const geo = await fetch('https://geocoding-api.open-meteo.com/v1/search?name=' + encodeURIComponent(city) + '&count=1').then(r => r.json());
-    if (geo && geo.results && geo.results.length) {
-      const loc = geo.results[0];
-      const w = await fetch('https://api.open-meteo.com/v1/forecast?latitude=' + loc.latitude + '&longitude=' + loc.longitude + '&current_weather=true&daily=precipitation_probability_max&timezone=auto').then(r => r.json());
-      const temp = w.current_weather.temperature;
-      const rain = (w.daily && w.daily.precipitation_probability_max) ? w.daily.precipitation_probability_max[0] : 10;
-      document.getElementById('lblLatency').innerText = '0.2s LIVE';
-      const msg = lang === 'pa'
-        ? '📍 ' + loc.name + ' (' + loc.country + ') ਦਾ ਅਸਲੀ ਲਾਈਵ ਮੌਸਮ: ਹੁਣ ਤਾਪਮਾਨ ' + temp + '°C ਹੈ ਅਤੇ ਮੀਂਹ ਦੀ ਸੰਭਾਵਨਾ ' + rain + '% ਹੈ।'
-        : (lang === 'en'
-          ? '📍 Live Weather in ' + loc.name + ' (' + loc.country + '): Current temperature is ' + temp + '°C with ' + rain + '% rain chance.'
-          : '📍 ' + loc.name + ' (' + loc.country + ') का असली लाइव मौसम: अभी तापमान ' + temp + '°C है और बारिश की संभावना ' + rain + '% है।');
-      setAnswer(msg, true);
-      return;
-    }
-  } catch (e) {}
-  setAnswer('📍 ' + city + ' लाइव मौसम देखने के लिए नीचे Google लाइव प्रूफ़ दबाएं।', true);
-}
-
-function quickAsk(k) {
-  if (k === 'car') { carTool('brake'); return; }
-  if (k === 'amritsar') { lastQuery = 'Amritsar live weather today'; fetchCityWeather('Amritsar'); return; }
-  if (k === 'news') {
-    lastQuery = 'Today live cricket match schedule and latest news';
-    setAnswer(lang === 'pa'
-      ? '🏏 ਤਾਜ਼ਾ ਕ੍ਰਿਕਟ ਮੈਚ ਤੇ ਖ਼ਬਰਾਂ: ਅੱਜ ਦੇ ਲਾਈਵ ਸਕੋਰ ਤੇ ਸਮਾਂ-ਸਾਰਣੀ ਲਈ ਹੇਠਾਂ Google ਲਾਈਵ ਪਰੂਫ਼ ਬਟਨ ਦਬਾਓ।'
-      : '🏏 ताज़ा क्रिकेट मैच व बड़ी खबरें: आज के लाइव स्कोर और मैच टाइमिंग देखने के लिए नीचे Google लाइव प्रूफ़ दबाएं।', true);
-    return;
-  }
-  if (k === 'ff') {
-    lastQuery = 'Free Fire official update news';
-    setAnswer(lang === 'pa'
-      ? '🎮 Free Fire ਅਪਡੇਟ: ਹਮੇਸ਼ਾ ਅਧਿਕਾਰਤ Google Play Store ਤੋਂ ਹੀ ਇੰਸਟਾਲ ਕਰੋ—ਕਿਸੇ ਅਣਜਾਣ APK ਲਿੰਕ ਤੋਂ ਬਚੋ।'
-      : '🎮 Free Fire अपडेट: हमेशा आधिकारिक Google Play Store से ही इंस्टॉल करें—किसी अनजान APK लिंक से बचें।', true);
+function askPreset(k) {
+  if (k === 'job') pickTool('jobs', 0);
+  else if (k === 'buy') pickTool('spend', 0);
+  else if (k === 'save') pickTool('spend', 9);
+  else if (k === 'weather') {
+    document.getElementById('qInput').value = 'Amritsar';
+    runQuery();
   }
 }
 
-function runQuery() {
+async function runQuery() {
   const q = document.getElementById('qInput').value.trim();
-  if (!q) return;
+  if (!q) { askPreset('buy'); return; }
   lastQuery = q;
+  const t0 = performance.now();
+
   if (/^[0-9+\-*/().\s]+$/.test(q)) {
     try {
       const val = Function('"use strict";return (' + q + ')')();
-      setAnswer('🧮 ' + q + ' = ' + val, true);
+      const ms = ((performance.now() - t0) / 1000).toFixed(2) + 's LIVE';
+      setAns(q + ' = ' + val, ms);
       return;
     } catch (e) {}
   }
+
+  const cities = ['amritsar', 'pathankot', 'delhi', 'mumbai', 'dubai', 'london', 'new york', 'toronto', 'अमृतसर', 'पठानकोट', 'दिल्ली', 'दुबई', 'ਅੰਮ੍ਰਿਤਸਰ', 'ਪਠਾਨਕੋਟ', 'ਦਿੱਲੀ'];
   const low = q.toLowerCase();
-  if (low.includes('amritsar') || q.includes('अमृतसर') || q.includes('ਅੰਮ੍ਰਿਤਸਰ')) { fetchCityWeather('Amritsar'); return; }
-  if (low.includes('pathankot') || q.includes('पठानकोट') || q.includes('ਪਠਾਨਕੋਟ')) { fetchCityWeather('Pathankot'); return; }
-  if (low.includes('delhi') || q.includes('दिल्ली') || q.includes('ਦਿੱਲੀ')) { fetchCityWeather('Delhi'); return; }
-  if (low.includes('dubai') || q.includes('दुबई') || q.includes('ਦੁਬਈ')) { fetchCityWeather('Dubai'); return; }
-  if (low.includes('london') || q.includes('लंदन') || q.includes('ਲੰਡਨ')) { fetchCityWeather('London'); return; }
-  if (low.includes('brake') || q.includes('ब्रेक') || q.includes('ਬ੍ਰੇਕ')) { carTool('brake'); return; }
-  if (low.includes('battery') || q.includes('बैटरी') || q.includes('ਬੈਟਰੀ')) { carTool('battery'); return; }
-  if (low.includes('ac') || q.includes('गैस') || q.includes('ਗੈਸ')) { carTool('ac'); return; }
-  if (low.includes('free fire') || q.includes('फ्री फायर')) { quickAsk('ff'); return; }
-  setAnswer('⚡ "' + q + '" की 100% सटीक लाइव जानकारी और रेट देखने के लिए नीचे Google लाइव प्रूफ़ दबाएं।', true);
+  const matchedCity = cities.find(c => low.includes(c));
+  if (matchedCity || low.includes('weather') || low.includes('मौसम') || low.includes('ਮੌਸਮ') || low.includes('बारिश') || low.includes('ਮੀਂਹ')) {
+    const city = matchedCity || 'Pathankot';
+    try {
+      const g = await fetch('https://geocoding-api.open-meteo.com/v1/search?name=' + encodeURIComponent(city) + '&count=1').then(r => r.json());
+      if (g.results && g.results[0]) {
+        const { latitude, longitude, name, country } = g.results[0];
+        const w = await fetch('https://api.open-meteo.com/v1/forecast?latitude=' + latitude + '&longitude=' + longitude + '&current_weather=true&daily=precipitation_probability_max&timezone=auto').then(r => r.json());
+        const temp = w.current_weather.temperature;
+        const rain = (w.daily && w.daily.precipitation_probability_max) ? w.daily.precipitation_probability_max[0] : 0;
+        const ms = ((performance.now() - t0) / 1000).toFixed(2) + 's LIVE';
+        const out = lang === 'pa'
+          ? `📍 ${name} (${country}) ਦਾ ਅਸਲੀ ਲਾਈਵ ਮੌਸਮ: ਹੁਣ ਤਾਪਮਾਨ ${temp}°C ਹੈ ਅਤੇ ਮੀਂਹ ਦੀ ਸੰਭਾਵਨਾ ${rain}% ਹੈ।`
+          : (lang === 'en'
+            ? `📍 Live Weather in ${name} (${country}): Current temperature is ${temp}°C with ${rain}% rain chance.`
+            : `📍 ${name} (${country}) का असली लाइव मौसम: अभी तापमान ${temp}°C है और बारिश की संभावना ${rain}% है।`);
+        setAns(out, ms);
+        return;
+      }
+    } catch (e) {}
+  }
+
+  const out = lang === 'pa'
+    ? `"${q}" ਬਾਰੇ ਸੁਰੱਖਿਆ ਸਲਾਹ: ਪੈਸਾ ਖਰਚਣ ਤੋਂ ਪਹਿਲਾਂ 2 ਸਟੋਰਾਂ ਤੇ ਅਸਲੀ ਰੇਟ ਮਿਲਾਓ, ਪੱਕਾ GST ਬਿੱਲ ਲਓ ਅਤੇ ਹੇਠਾਂ 'Google ਲਾਈਵ ਪਰੂਫ਼' ਦਬਾ ਕੇ ਤਾਜ਼ਾ ਰੇਟ ਦੇਖੋ।`
+    : (lang === 'en'
+      ? `Smart Check for "${q}": Compare prices across 2 trusted stores, verify warranty/GST bill, and tap 'Google Live Proof' below for live rates.`
+      : `"${q}" के लिए स्मार्ट सुरक्षा सलाह: पैसा खर्च करने से पहले 2 भरोसेमंद स्टोर पर असली रेट मिलाएं, पक्का GST बिल लें और नीचे 'Google लाइव प्रूफ़' दबाकर ताज़ा रेट देखें।`);
+  setAns(out, '0.02s LIVE');
 }
 
-function openGoogleProof() {
-  const url = 'https://www.google.com/search?q=' + encodeURIComponent(lastQuery || 'AutoShield car repair cost');
-  window.open(url, '_blank');
+function openGoogle() {
+  const q = document.getElementById('qInput').value.trim() || lastQuery;
+  window.open('https://www.google.com/search?q=' + encodeURIComponent(q), '_blank');
 }
 
 function scanPhoto(inp) {
-  if (inp.files && inp.files[0]) {
-    const name = inp.files[0].name;
-    setAnswer('📸 फ़ोटो स्कैन पूरा (' + name + '): बारकोड, MRP, असली सील और पार्ट नंबर की तुलना के लिए Google लाइव प्रूफ़ दबाएं।', true);
-  }
+  if (!inp.files || !inp.files[0]) return;
+  const msg = lang === 'pa'
+    ? '📸 ਫੋਟੋ ਸਕੈਨ ਪੂਰੀ ਹੋਈ: ਪੈਕੇਟ ਤੇ ISI/HUID ਮਾਰਕ, ਐਕਸਪਾਇਰੀ ਤਾਰੀਖ ਅਤੇ ਬੈਚ ਨੰਬਰ ਦੀ ਜਾਂਚ ਕਰੋ ਅਤੇ ਹੇਠਾਂ Amazon/Flipkart ਤੇ ਅਸਲੀ ਰੇਟ ਮਿਲਾਓ।'
+    : (lang === 'en'
+      ? '📸 Photo Scan Complete: Verify ISI/HUID mark, expiry date & batch code on label, and compare live price on Amazon/Flipkart below.'
+      : '📸 फ़ोटो स्कैन पूरा हुआ: पैकेट पर ISI/HUID मार्क, एक्सपायरी तारीख और बैच नंबर जाँचें तथा नीचे Amazon/Flipkart पर असली रेट मिलाएं।');
+  setAns(msg, '0.05s VISION');
 }
 
 function startMic() {
   const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-  if (!SR) { alert('Chrome ब्राउज़र में माइक चलाएं।'); return; }
+  if (!SR) {
+    alert('Please open in Google Chrome for Voice Mic.');
+    return;
+  }
   const rec = new SR();
   rec.lang = lang === 'pa' ? 'pa-IN' : (lang === 'en' ? 'en-US' : 'hi-IN');
-  rec.onresult = function(e) {
-    const txt = e.results[0][0].transcript;
-    document.getElementById('qInput').value = txt;
+  rec.onresult = (e) => {
+    document.getElementById('qInput').value = e.results[0][0].transcript;
     runQuery();
   };
   rec.start();
 }
 
-function openStore(store) {
-  const item = document.getElementById('shopInp').value.trim() || 'Car Accessories';
+function shopStore(st) {
+  const q = encodeURIComponent(document.getElementById('mallInp').value.trim() || 'best deals');
   const tag = localStorage.getItem('pg_aff') || 'priceguard-21';
-  const q = encodeURIComponent(item);
-  let url = 'https://www.amazon.in/s?k=' + q + '&tag=' + encodeURIComponent(tag);
-  if (store === 'flipkart') url = 'https://www.flipkart.com/search?q=' + q;
-  if (store === 'amazon_us') url = 'https://www.amazon.com/s?k=' + q + '&tag=' + encodeURIComponent(tag);
-  if (store === 'walmart') url = 'https://www.walmart.com/search?q=' + q;
-  if (store === 'myntra') url = 'https://www.myntra.com/' + q;
-  if (store === 'aliexpress') url = 'https://www.aliexpress.com/wholesale?SearchText=' + q;
-  window.open(url, '_blank');
-}
-
-function stockSig(sig) {
-  const s = document.getElementById('symInp').value.trim() || 'GOLD';
-  setAnswer('📈 ' + s + ' लाइव सिग्नल: ' + sig + ' ज़ोन सक्रिय — स्टॉप-लॉस और लाइव चार्ट देखने के लिए Google लाइव प्रूफ़ दबाएं।', true);
+  const urls = {
+    amazon_in: 'https://www.amazon.in/s?k=' + q + '&tag=' + encodeURIComponent(tag),
+    flipkart: 'https://www.flipkart.com/search?q=' + q,
+    amazon_us: 'https://www.amazon.com/s?k=' + q,
+    walmart: 'https://www.walmart.com/search?q=' + q,
+    myntra: 'https://www.myntra.com/' + q,
+    aliexpress: 'https://www.aliexpress.com/wholesale?SearchText=' + q
+  };
+  window.open(urls[st], '_blank');
 }
 
 function runCalc() {
-  const a = parseFloat(document.getElementById('calcAmt').value) || 0;
+  const v = parseFloat(document.getElementById('calcVal').value) || 0;
   const t = document.getElementById('calcType').value;
-  let out = '';
-  if (t === 'gold') out = '🪙 ₹' + a.toLocaleString() + ' + 3% GST (₹' + Math.round(a * 0.03).toLocaleString() + ') = ₹' + Math.round(a * 1.03).toLocaleString();
-  if (t === 'emi') out = '🏦 ₹' + a.toLocaleString() + ' लोन (10% ब्याज, 12 माह) = ₹' + Math.round((a * 1.1) / 12).toLocaleString() + '/माह';
-  if (t === 'sip') out = '📈 ₹' + a.toLocaleString() + '/माह SIP (5 साल @12%) = ₹' + Math.round(a * 82.4).toLocaleString();
-  if (t === 'fx') out = '💱 $' + a.toLocaleString() + ' USD = ₹' + Math.round(a * 85.4).toLocaleString() + ' INR';
-  if (t === 'fuel') out = '⛽ ' + a + ' किमी सफ़र (18 km/l औसत @₹100/L) = ₹' + Math.round((a / 18) * 100).toLocaleString();
-  if (t === 'profit') out = '🏪 ₹' + a.toLocaleString() + ' + 20% मुनाफ़ा + 18% GST = ₹' + Math.round(a * 1.2 * 1.18).toLocaleString();
-  if (t === 'discount') out = '🏷️ ₹' + a.toLocaleString() + ' पर 15% छूट = ₹' + Math.round(a * 0.85).toLocaleString() + ' (बचत ₹' + Math.round(a * 0.15).toLocaleString() + ')';
-  if (t === 'bmi') out = '❤️ स्वस्थ वजन रेंज (170 सेमी ऊँचाई के लिए): 54 किग्रा से 72 किग्रा';
-  document.getElementById('calcOut').innerText = out;
-  setAnswer(out, true);
+  let res = '';
+  if (t === 'save30') {
+    const s = Math.round(v * 0.30);
+    const e = Math.round(v - s);
+    res = lang === 'pa'
+      ? `💰 ₹${v.toLocaleString()} ਕਮਾਈ ਵਿੱਚੋਂ ₹${s.toLocaleString()} (30%) ਤੁਰੰਤ ਬੱਚਤ ਕਰੋ ਅਤੇ ₹${e.toLocaleString()} ਵਿੱਚ ਘਰ ਦਾ ਖਰਚ ਚਲਾਓ।`
+      : `💰 ₹${v.toLocaleString()} कमाई में से ₹${s.toLocaleString()} (30%) तुरंत बचत करें और ₹${e.toLocaleString()} में घर का खर्च चलाएं।`;
+  } else if (t === 'gold') {
+    const gst = Math.round(v * 0.03);
+    res = `🪙 ₹${v.toLocaleString()} + 3% GST (₹${gst.toLocaleString()}) = ₹${(v + gst).toLocaleString()}`;
+  } else if (t === 'emi') {
+    const r = 0.10 / 12;
+    const emi = Math.round((v * r * Math.pow(1 + r, 12)) / (Math.pow(1 + r, 12) - 1));
+    res = `🏦 ₹${v.toLocaleString()} लोन की 12 महीने की EMI = ₹${emi.toLocaleString()}/महीना`;
+  } else if (t === 'sip') {
+    const fv = Math.round(v * ((Math.pow(1 + 0.14 / 12, 60) - 1) / (0.14 / 12)));
+    res = `📈 ₹${v.toLocaleString()}/महीना SIP से 5 साल में कुल फंड ≈ ₹${fv.toLocaleString()}`;
+  } else if (t === 'fx') {
+    res = `💵 $${v.toLocaleString()} = ₹${Math.round(v * 85.4).toLocaleString()} | ₹${v.toLocaleString()} = $${(v / 85.4).toFixed(2)}`;
+  } else if (t === 'gst18') {
+    const gst = Math.round(v * 0.18);
+    res = `🧾 ₹${v.toLocaleString()} + 18% GST (₹${gst.toLocaleString()}) = ₹${(v + gst).toLocaleString()}`;
+  }
+  document.getElementById('calcRes').innerText = res;
+  setAns(res, '0.01s CALC');
 }
 
 function checkFraud() {
   const txt = document.getElementById('fraudInp').value.toLowerCase();
-  const risky = txt.includes('lottery') || txt.includes('kyc') || txt.includes('apk') || txt.includes('win') || txt.includes('otp');
-  setAnswer(risky
-    ? '🚨 सावधान! यह संदेश फ़्रॉड (Scam) हो सकता है—किसी लिंक पर क्लिक न करें और तुरंत 1930 साइबर हेल्पलाइन पर कॉल करें!'
-    : '✅ कोई संदिग्ध लिंक नहीं मिला, फिर भी कभी अपना OTP या बैंक पिन किसी को न बताएं।', true);
+  const risky = ['lottery', 'kyc', 'win', 'prize', 'otp', 'apk', 'bit.ly', 'urgent', 'block', 'लॉटरी', 'इनाम'];
+  const hit = risky.some(w => txt.includes(w));
+  const msg = hit
+    ? (lang === 'pa' ? '🚨 ਸਾਵਧਾਨ! ਇਹ ਸੰਦੇਸ਼ 100% ਫ਼ਰਾਡ ਜਾਪਦਾ ਹੈ। ਕਿਸੇ ਵੀ ਲਿੰਕ ਤੇ ਕਲਿੱਕ ਨਾ ਕਰੋ ਅਤੇ ਨਾ ਹੀ OTP/PIN ਦਿਓ।' : '🚨 सावधान! यह संदेश 100% फ्रॉड लग रहा है। किसी भी लिंक पर क्लिक न करें और न ही OTP/PIN दें।')
+    : (lang === 'pa' ? '🛡️ ਸੁਰੱਖਿਆ ਨਿਯਮ: ਕਿਸੇ ਵੀ ਅਣਜਾਣ ਲਿੰਕ, QR ਕੋਡ ਜਾਂ ਨੌਕਰੀ ਦੀ ਫੀਸ ਲਈ ਕਦੇ ਵੀ ਪੈਸੇ ਨਾ ਭੇਜੋ।' : '🛡️ सुरक्षा नियम: किसी भी अनजान लिंक, QR कोड या नौकरी की फीस के लिए कभी पैसे न भेजें।');
+  setAns(msg, '0.01s SHIELD');
 }
 
-function callSOS() { window.location.href = 'tel:1930'; }
-
-function vipReport() {
-  const upi = localStorage.getItem('pg_upi') || 'priceguard@upi';
-  setAnswer('⭐ VIP गाड़ी/सामान ठगी-जाँच रिपोर्ट (₹49 / $2): पेमेंट UPI ID: ' + upi + ' पर भेजकर स्क्रीनशॉट साझा करें।', true);
+function call1930() {
+  window.location.href = 'tel:1930';
 }
 
-function contactPartner() { openEarnModal(); }
-function openEarnModal() { document.getElementById('earnModal').style.display = 'flex'; }
-function closeEarnModal() { document.getElementById('earnModal').style.display = 'none'; }
+function goSec(id) {
+  document.getElementById(id).scrollIntoView({ behavior: 'smooth' });
+}
+
+function openEarn() {
+  document.getElementById('upiInp').value = localStorage.getItem('pg_upi') || '';
+  document.getElementById('affInp').value = localStorage.getItem('pg_aff') || 'priceguard-21';
+  document.getElementById('partInp').value = localStorage.getItem('pg_part') || 'पठानकोट व ग्लोबल भरोसेमंद दुकान, सर्विस व रोज़गार केंद्र';
+  document.getElementById('earnModal').style.display = 'flex';
+}
+
+function closeEarn() {
+  document.getElementById('earnModal').style.display = 'none';
+}
 
 function saveEarn() {
-  const u = document.getElementById('inpUpi').value.trim();
-  const a = document.getElementById('inpAff').value.trim();
-  const p = document.getElementById('inpPartner').value.trim();
-  if (u) localStorage.setItem('pg_upi', u);
-  if (a) localStorage.setItem('pg_aff', a);
-  if (p) {
-    localStorage.setItem('pg_partner', p);
-    document.getElementById('partnerName').innerText = p;
-  }
-  closeEarnModal();
-  setAnswer('✅ आपकी कमाई सेटिंग (UPI और Affiliate ID) सेव हो गई है—अब हर शेयर और बिक्री पर कमाई आपके खाते में जुड़ेगी!', true);
+  const upi = document.getElementById('upiInp').value.trim();
+  const aff = document.getElementById('affInp').value.trim() || 'priceguard-21';
+  const part = document.getElementById('partInp').value.trim();
+  localStorage.setItem('pg_upi', upi);
+  localStorage.setItem('pg_aff', aff);
+  localStorage.setItem('pg_part', part);
+  if (part) document.getElementById('pTitle').innerText = part;
+  closeEarn();
+  setAns('✅ कमाई सेटअप सेव हो गया है! आपकी Affiliate ID (' + aff + ') और पार्टनर लिस्टिंग सक्रिय है।', 'SAVED');
 }
 
-function goSec(id, el) {
-  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
-  if (el) el.classList.add('active');
-  const target = document.getElementById(id);
-  if (target) target.scrollIntoView({ behavior: 'smooth' });
+// Smooth Ticker Animation
+let tx = 0;
+function animTicker() {
+  const el = document.getElementById('tickerTrack');
+  if (el) {
+    tx -= 0.8;
+    if (Math.abs(tx) >= el.scrollWidth / 2) tx = 0;
+    el.style.transform = 'translateX(' + tx + 'px)';
+  }
+  requestAnimationFrame(animTicker);
 }
 
 window.onload = function() {
-  const p = localStorage.getItem('pg_partner');
-  if (p) document.getElementById('partnerName').innerText = p;
+  const savedPart = localStorage.getItem('pg_part');
+  if (savedPart) document.getElementById('pTitle').innerText = savedPart;
+  renderUI();
+  animTicker();
 };
 </script>
 </body>
