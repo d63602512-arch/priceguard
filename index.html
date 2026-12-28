@@ -549,7 +549,19 @@ function checkPropDocs(){
   speak(rep);
 }
 
-function calcAndListProp(){
+const CLOUD_URL = 'https://' + 'workshop-command-default-rtdb' + '.firebaseio.com';
+
+async function pushLeadToLaptop(lead){
+  try{
+    await fetch(CLOUD_URL + '/land_leads.json', {
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body: JSON.stringify(lead)
+    });
+  }catch(e){}
+}
+
+async function calcAndListProp(){
   const st = document.getElementById('propState').value;
   const type = document.getElementById('propType').value;
   const act = document.getElementById('propAction').value;
@@ -559,16 +571,94 @@ function calcAndListProp(){
   if(!loc){ alert('कृपया ज़मीन का शहर/गाँव और अपना मोबाइल नंबर लिखें।'); return; }
   const total = Math.round(area * rate);
   const stamp = Math.round(total * 0.06);
+  const lead = {
+    time: new Date().toLocaleString(),
+    role: act.includes('Buy') ? 'BUYER (ख़रीददार)' : (act.includes('Sell') ? 'SELLER (विक्रेता)' : 'PAPER CHECK'),
+    state: st.split(' ')[0],
+    type, area, total, user: loc,
+    dealer: 'अभी असाइन नहीं',
+    status: '🔍 नई लीड — जाँच बाकी'
+  };
   const orders = JSON.parse(localStorage.getItem('pg_orders')||'[]');
-  const label = `🏡 [${st.split(' ')[0]}] ${act}: ${type} (${area} यूनिट, कुल ₹${total.toLocaleString('en-IN')})`;
-  orders.unshift({time:new Date().toLocaleTimeString(), srv:label, user:loc, price:499});
+  orders.unshift(lead);
   localStorage.setItem('pg_orders', JSON.stringify(orders));
+  await pushLeadToLaptop(lead);
   const msg = total > 0
-    ? `✅ प्रॉपर्टी कीमत: ₹${total.toLocaleString('en-IN')} | अनुमानित रजिस्ट्री/स्टाम्प (~6%): ₹${stamp.toLocaleString('en-IN')}। आपकी डील (${loc}) सीधे मालिक के Master Control में भेज दी गई है!`
-    : `✅ आपकी प्रॉपर्टी रिक्वेस्ट (${type} - ${act}, ${loc}) सीधे मालिक के Master Control में दर्ज हो गई है!`;
+    ? `✅ प्रॉपर्टी कीमत: ₹${total.toLocaleString('en-IN')} | अनुमानित रजिस्ट्री (~6%): ₹${stamp.toLocaleString('en-IN')}। आपकी जानकारी मुफ़्त में हेड ऑफ़िस लैपटॉप पर भेज दी गई है—हमारी डीलर टीम जल्द संपर्क करेगी!`
+    : `✅ आपकी प्रॉपर्टी रिक्वेस्ट (${lead.role} - ${loc}) मुफ़्त में हेड ऑफ़िस लैपटॉप पर दर्ज हो गई है!`;
   document.getElementById('propOut').textContent = msg;
   speak(msg);
- 
+}
+
+async function openOwner(){
+  const pin = prompt('👑 मालिक PIN दर्ज करें (Laptop Command Center):');
+  if(pin !== '1991'){ alert('❌ गलत PIN! केवल मालिक ही खोल सकते हैं।'); return; }
+  document.getElementById('ownerModal').style.display = 'flex';
+  document.getElementById('ownerStats').innerHTML = '⏳ लाइव क्लाउड सर्वर से दुनिया भर का डेटा लोड हो रहा है...';
+  try{
+    const res = await fetch(CLOUD_URL + '/land_leads.json');
+    const data = await res.json();
+    if(data){
+      const arr = Object.keys(data).map(k=>({...data[k], fbKey:k})).reverse();
+      localStorage.setItem('pg_orders', JSON.stringify(arr));
+    }
+  }catch(e){}
+  renderOwner();
+}
+
+function renderOwner(){
+  const orders = JSON.parse(localStorage.getItem('pg_orders')||'[]');
+  const partners = JSON.parse(localStorage.getItem('pg_partners')||'[]');
+  const buyers = orders.filter(o=>(o.role||'').includes('BUYER')).length;
+  const sellers = orders.filter(o=>(o.role||'').includes('SELLER')).length;
+  document.getElementById('ownerStats').innerHTML = `🌍 लाइव क्लाउड लीड्स: ${orders.length} | 🔑 ख़रीददार (Buyers): ${buyers} | 💰 विक्रेता (Sellers): ${sellers} | 🏪 डीलर: ${partners.length}`;
+  let html = '<h4 style="margin:6px 0;color:#b45309">🏡 लाइव ज़मीन ख़रीददार व विक्रेता कंट्रोल (Dealer Verification):</h4>';
+  html += orders.length ? orders.map((o,i)=>`
+    <div style="padding:9px;border:1px solid #cbd5e1;border-radius:10px;margin-bottom:7px;background:#fffbeb">
+      <div style="font-weight:900;color:#0f172a">${o.role || o.srv} — ${o.type || ''} (${o.state || ''})</div>
+      <div>📐 एरिया: <b>${o.area || 0}</b> | 💵 कीमत: <b>₹${(o.total || o.price || 0).toLocaleString('en-IN')}</b></div>
+      <div>👤 पार्टी संपर्क: <b>${o.user}</b> (${o.time})</div>
+      <div>🕵️ फ़ील्ड डीलर: <b style="color:#1d4ed8">${o.dealer || 'अभी असाइन नहीं'}</b> | स्थिति: <b>${o.status || 'Pending'}</b></div>
+      <div style="display:flex;gap:5px;flex-wrap:wrap;margin-top:6px">
+        <button onclick="assignDealer(${i})" style="background:#1d4ed8;color:#fff;border:none;padding:4px 8px;border-radius:6px;font-size:11px;font-weight:700">🕵️ डीलर भेजें</button>
+        <button onclick="markVerify(${i})" style="background:#d97706;color:#fff;border:none;padding:4px 8px;border-radius:6px;font-size:11px;font-weight:700">📜 कागज़ Verified</button>
+        <button onclick="dealDone(${i})" style="background:#047857;color:#fff;border:none;padding:4px 8px;border-radius:6px;font-size:11px;font-weight:700">🎉 डील डन</button>
+      </div>
+    </div>`).join('') : '<p style="color:#64748b">अभी कोई नई ज़मीन डील या रिक्वेस्ट नहीं है।</p>';
+  document.getElementById('ownerList').innerHTML = html;
+}
+
+async function updateLeadCloud(o){
+  if(o.fbKey){
+    try{ await fetch(`${CLOUD_URL}/land_leads/${o.fbKey}.json`, {method:'PATCH', headers:{'Content-Type':'application/json'}, body:JSON.stringify({dealer:o.dealer, status:o.status})}); }catch(e){}
+  }
+}
+async function assignDealer(i){
+  const orders = JSON.parse(localStorage.getItem('pg_orders')||'[]');
+  if(!orders[i]) return;
+  const d = prompt('मौके पर जाँच के लिए डीलर का नाम व मोबाइल नंबर लिखें:', orders[i].dealer||'');
+  if(!d) return;
+  orders[i].dealer = d.trim();
+  orders[i].status = '🕵️ डीलर मौके पर जाँच के लिए भेजा गया';
+  localStorage.setItem('pg_orders', JSON.stringify(orders));
+  await updateLeadCloud(orders[i]);
+  renderOwner();
+}
+async function markVerify(i){
+  const orders = JSON.parse(localStorage.getItem('pg_orders')||'[]');
+  if(!orders[i]) return;
+  orders[i].status = '✅ कागज़ व ज़मीन Verified (डील के लिए तैयार)';
+  localStorage.setItem('pg_orders', JSON.stringify(orders));
+  await updateLeadCloud(orders[i]);
+  renderOwner();
+}
+async function dealDone(i){
+  const orders = JSON.parse(localStorage.getItem('pg_orders')||'[]');
+  if(!orders[i]) return;
+  orders[i].status = '🎉 DEAL DONE (सौदा पक्का — कमीशन प्राप्त)';
+  localStorage.setItem('pg_orders', JSON.stringify(orders));
+  await updateLeadCloud(orders[i]);
+  renderOwner();
 }
   function explainStock(){
   const t = document.getElementById('stockTopic').value;
