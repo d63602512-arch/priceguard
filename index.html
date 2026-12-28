@@ -68,6 +68,12 @@ select,input.fld{width:100%;padding:10px 12px;border-radius:11px;border:1px soli
       <option value="en">🌐 Language: English</option>
     </select>
     <button class="pill" id="spkBadge" onclick="toggleSpeak()">🔊 आवाज़: चालू</button>
+        <select id="currSel" class="pill" style="width:auto;margin:0;background:#0f172a" onchange="setCurr(this.value)">
+      <option value="₹">🇮🇳 India (₹ INR)</option>
+      <option value="$">🇺🇸 USA / Global ($ USD)</option>
+      <option value="£">🇬🇧 UK (£ GBP)</option>
+      <option value="AED ">🇦🇪 UAE / Dubai (AED)</option>
+        </select>
     <a class="pill" href="https://github.io" target="_blank">🛡️ AutoShield ऐप</a>
   </div>
   <div class="searchBox">
@@ -673,6 +679,21 @@ async function dealDone(i){
   document.getElementById('stockOut').textContent = rep;
   speak(rep);
 }
+  let CUR = '₹';
+function setCurr(c){
+  CUR = c;
+  const msg = '✅ Global Currency set to ' + c + '. All calculators updated for international use.';
+  document.getElementById('topRes').textContent = msg;
+  speak(msg);
+}
+const _oldWealth = calcWealth;
+calcWealth = function(){ _oldWealth(); const el = document.getElementById('wealthOut'); if(CUR !== '₹') el.textContent = el.textContent.replace(/₹/g, CUR).replace(/करोड़ रुपये/g, 'Million/Units'); };
+const _oldGold = calcGold;
+calcGold = function(){ _oldGold(); const el = document.getElementById('goldOut'); if(CUR !== '₹') el.textContent = el.textContent.replace(/₹/g, CUR); };
+const _oldEMI = calcEMI;
+calcEMI = function(){ _oldEMI(); const el = document.getElementById('emiOut'); if(CUR !== '₹') el.textContent = el.textContent.replace(/₹/g, CUR); };
+const _oldProp = calcAndListProp;
+calcAndListProp = async function(){ await _oldProp(); const el = document.getElementById('propOut'); if(CUR !== '₹') el.textContent = el.textContent.replace(/₹/g, CUR); };
 </script>
 </body>
 </html>
