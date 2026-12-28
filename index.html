@@ -695,6 +695,11 @@ const _oldEMI = calcEMI;
 calcEMI = function(){ _oldEMI(); const el = document.getElementById('emiOut'); if(CUR !== '₹') el.textContent = el.textContent.replace(/₹/g, CUR); };
 const _oldProp = calcAndListProp;
 calcAndListProp = async function(){ await _oldProp(); const el = document.getElementById('propOut'); if(CUR !== '₹') el.textContent = el.textContent.replace(/₹/g, CUR); };
+  function shareApp(){
+  const link = 'https://' + 'd63602512-arch.github.io' + '/priceguard/';
+  const txt = encodeURIComponent('🛡️ ₹1 खर्च करने से पहले पेमेंट ठगी, सोना मेकिंग चार्ज, सरकारी ज़मीन व स्टॉक फ्रॉड इस मुफ़्त AI ऐप से जाँचें: ' + link);
+  window.open('https://' + 'api.whatsapp' + '.com/send?text=' + txt, '_blank');
+  }
 </script>
 </body>
 </html>
