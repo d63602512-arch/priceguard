@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://d63602512-arch.github.io/priceguard/sitemap.xml
