@@ -670,6 +670,7 @@ async function dealDone(i){
   function explainStock(){
   const t = document.getElementById('stockTopic').value;
   const map = {
+
     step1: '1️⃣ Zero से शुरुआत: शेयर बाज़ार वह जगह है जहाँ आप भारत की बड़ी कंपनियों में छोटा हिस्सा खरीदते हैं। इसके लिए केवल SEBI-रजिस्टर्ड ब्रोकर के पास Demat और Trading खाता खुलता है—कभी भी किसी व्यक्ति के निजी बैंक खाते में पैसा न भेजें।',
     step2: '2️⃣ Nifty 50 व Sensex नियम: किसी एक कंपनी में सारा पैसा लगाने का जोखिम लेने के बजाय, भारत की शीर्ष 50 कंपनियों के समूह (Nifty 50 Index) को समझना शुरुआती निवेशकों के लिए सबसे सरल और पारदर्शी तरीका माना जाता है।',
     step3: '3️⃣ SIP का जादू: हर महीने एक तय तारीख को छोटी राशि (जैसे ₹500 या ₹2000) लंबे समय (10–20 साल) तक अनुशासन से लगाने पर बाज़ार के उतार-चढ़ाव का औसत मिल जाता है और कंपाउंडिंग काम करती है।',
@@ -698,8 +699,25 @@ calcAndListProp = async function(){ await _oldProp(); const el = document.getEle
   function shareApp(){
   const link = 'https://' + 'd63602512-arch.github.io' + '/priceguard/';
   const txt = encodeURIComponent('🛡️ ₹1 खर्च करने से पहले पेमेंट ठगी, सोना मेकिंग चार्ज, सरकारी ज़मीन व स्टॉक फ्रॉड इस मुफ़्त AI ऐप से जाँचें: ' + link);
-  window.open('https://' + 'api.whatsapp' + '.com/send?text=' + txt, '_blank');
+  
+window.open('https://' + 'api.whatsapp' + '.com/send?text=' + txt, '_blank');
   }
+const SHEET_URL = 'https://' + 'script.google' + '.com/macros/s/AKfycbwqmFp83XinxqHKho4YI1uZrWjNpxxmx72zFefeF5-tk1qUvH9QgDRdknep33ADYJPWMQ/exec';
+function logToSheet(role, user, detail, total, status) {
+  fetch(SHEET_URL, {
+    method: 'POST',
+    mode: 'no-cors',
+    body: JSON.stringify({
+      time: new Date().toLocaleString('en-IN'),
+      app: 'PriceGuard World',
+      role: role,
+      user: user,
+      detail: detail,
+      total: total,
+      status: status
+    })
+  });
+}  
 </script>
 </body>
 </html>
